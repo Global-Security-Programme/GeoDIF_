@@ -33,8 +33,6 @@
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
      .dot { width: 8px; height: 8px; margin: 0 6px; border-radius: 50%; background: transparent; border: 2px solid #e6e6e6; flex-shrink: 0; }
-    .ramp { width: 22px; height: 10px; border-radius: 2px; flex-shrink: 0;
-            background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
@@ -299,11 +297,13 @@
         showSeizures = !showSeizures; applyFilters(); return showSeizures;
       }));
 
-      legend.insertAdjacentHTML("beforeend", "<h4>Conflict events (UCDP, 2015–2025)</h4>");
-      legend.appendChild(legendItem('<div class="ramp"></div><span>Organised violence</span>', () => {
+      legend.insertAdjacentHTML("beforeend", "<h4>Conflict events<br>UCDP (2015–2025)</h4>");
+      // The colour bar itself is the on/off switch for the conflict layer
+      const conflictItem = legendItem('<div><div class="ramp-wide"></div><div class="ramp-labels"><span>Fewer</span><span>More / deadlier</span></div></div>', () => {
         showConflict = !showConflict; applyFilters(); return showConflict;
-      }));
-      legend.insertAdjacentHTML("beforeend", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Fewer</span><span>More / deadlier</span></div>');
+      });
+      conflictItem.style.display = "block";
+      legend.appendChild(conflictItem);
 
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
