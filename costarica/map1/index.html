@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Costa Rica Illicit Flow Map</title>
+
+  <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
+       A copy lives in this repo under /vendor, so the page needs no CDN,
+       no access token and no paid tile service. -->
+  <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+
+  <style>
+    /* ---- Colours, in one place so every map in the series can share them ---- */
+    :root {
+      --space: #010b19;   /* near-black space around the globe */
+      --ocean: #132f55;   /* deep navy sea */
+      --land: #3e5a55;    /* dark green-grey land */
+      --border: #b98a96;  /* muted pink borders */
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--space);
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+
+    #legend {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      background: #ffffff;
+      padding: 14px 18px;
+      border-radius: 6px;
+      color: #000;
+      font-family: sans-serif;
+      font-size: 13px;
+      z-index: 1;
+      min-width: 180px;
+    }
+
+    #legend h4 {
+      margin: 0 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #333;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.2s;
+    }
+
+    .legend-item.off { opacity: 0.3; }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #ffffff;
+      color: #000;
+      font-family: sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      max-width: 280px;
+      z-index: 2;
+      display: none;
+    }
+
+    #tooltip b { display: block; margin-bottom: 3px; font-size: 13px; }
+    #tooltip .row { margin-top: 2px; }
+    #tooltip .label { color: #777; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Small source credit, bottom right (MapLibre's own attribution box) */
+    .maplibregl-ctrl-attrib { font-family: sans-serif; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style> * { font-family: "EB Garamond", Garamond, Georgia, serif !important; } </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <div id="legend"><h4>Illicit Flow Type</h4></div>
+  <div id="tooltip"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // I. Data files (all in this repo, no external services)
+    // ------------------------------------------------------------------
+    const CONNECTIONS_URL = "../data/connections.geojson";               // origin -> destination arcs
+    const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
+    const FOCUS_ISO3      = "CRI";                                        // country to outline
+    const LABELS_URL      = "../../data/world-labels.geojson";           // country, city and sea names (Natural Earth)
+    const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
+
+    // Legend order / colours, kept consistent with the rest of the series
+    const ORDER = ["drugs", "weapons", "people", "other"];
+    const COLOR_BY_TYPE = {
+      "drugs":   "#ff0000",  // red
+      "weapons": "#ff8800",  // orange
+      "people":  "#ffff00",  // yellow
+      "other":   "#cccccc"   // grey
+    };
+
+    // Read the CSS colours so they only need changing in one place
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      space:  css.getPropertyValue("--space").trim(),
+      ocean:  css.getPropertyValue("--ocean").trim(),
+      land:   css.getPropertyValue("--land").trim(),
+      border: css.getPropertyValue("--border").trim()
+    };
+
+    // ------------------------------------------------------------------
+    // II. The basemap: a style we write ourselves instead of a Mapbox style URL.
+    //     Ocean = background layer, land and borders = one GeoJSON of countries.
+    // ------------------------------------------------------------------
+    const style = {
+      version: 8,
+      glyphs: FONTS_URL,
+      projection: { type: "globe" },
+      // Solid navy sky, no atmosphere glow (same idea as setFog in the Mapbox version)
+      sky: {
+        "sky-color": COLORS.space,
+        "horizon-color": COLORS.space,
+        "fog-color": COLORS.space,
+        "atmosphere-blend": 0
+      },
+      sources: {
+        countries: {
+          type: "geojson",
+          data: COUNTRIES_URL,
+          attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
+        },
+        labels: { type: "geojson", data: LABELS_URL }
+      },
+      layers: [
+        { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+        { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+        { id: "borders", type: "line", source: "countries",
+          paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
+        { id: "focus-outline", type: "line", source: "countries",
+          filter: ["==", ["get", "iso_a3"], FOCUS_ISO3],
+          paint: { "line-color": "#ffffff", "line-width": 3 } },
+
+        // ---- Labels (all appear gradually as you zoom in) ----
+        // Oceans and seas: light blue italics
+        { id: "sea-labels", type: "symbol", source: "labels",
+          filter: ["all", ["==", ["get", "kind"], "sea"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          layout: {
+            "text-field": ["get", "name"], "text-font": ["OpenSans-Italic"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 1, 10, 5, 14],
+            "text-letter-spacing": 0.15, "text-max-width": 6, "symbol-sort-key": ["get", "rank"]
+          },
+          paint: { "text-color": "#6f93c4" }
+        },
+        // Countries: white, semibold
+        { id: "country-labels", type: "symbol", source: "labels",
+          filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          layout: {
+            "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11, 5, 15, 8, 18],
+            "text-max-width": 8, "symbol-sort-key": ["get", "rank"]
+          },
+          paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+        },
+        // Cities: small white dot + name beside it
+        { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+          filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          layout: {
+            "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+            "text-anchor": "bottom", "text-offset": [0, -0.4], "symbol-sort-key": ["get", "rank"]
+          },
+          paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+        },
+        { id: "city-dots", type: "circle", source: "labels", minzoom: 3,
+          filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          paint: { "circle-radius": 2.2, "circle-color": "#ffffff", "circle-stroke-color": "#1b2b2a", "circle-stroke-width": 0.8 }
+        }
+      ]
+    };
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: style,
+      center: [-83.5, 9.9],
+      zoom: 2
+    });
+
+    // ------------------------------------------------------------------
+    // III. Legend and filtering (unchanged from the Mapbox version)
+    // ------------------------------------------------------------------
+    let activeTypes = new Set();
+    let colorMap = {};
+    let allTypes = [];
+
+    function buildLineColorExpression() {
+      const expr = ["match", ["get", "flow_type"]];
+      allTypes.forEach(t => expr.push(t, colorMap[t]));
+      expr.push("#ffffff");
+      return expr;
+    }
+
+    function buildLineFilter() {
+      if (activeTypes.size === 0) return ["==", "1", "0"];
+      if (activeTypes.size === allTypes.length) return null;
+      return ["in", ["get", "flow_type"], ["literal", [...activeTypes]]];
+    }
+
+    function applyFilter() {
+      if (map.getLayer("animated-line")) map.setFilter("animated-line", buildLineFilter());
+    }
+
+    const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+    function buildLegend() {
+      const legend = document.getElementById("legend");
+      legend.querySelectorAll(".legend-item").forEach(el => el.remove());
+
+      allTypes.forEach(type => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `
+          <div class="swatch" style="background:${colorMap[type]};"></div>
+          <span>${capitalise(type)}</span>
+        `;
+        item.addEventListener("click", () => {
+          if (activeTypes.has(type)) {
+            activeTypes.delete(type);
+            item.classList.add("off");
+          } else {
+            activeTypes.add(type);
+            item.classList.remove("off");
+          }
+          applyFilter();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // IV. Load the connections and draw them
+    // ------------------------------------------------------------------
+    map.on("load", async () => {
+      const data = await fetch(CONNECTIONS_URL).then(r => r.json());
+
+      // Flow types present in the data, sorted by ORDER
+      const typesSet = new Set();
+      data.features.forEach(f => {
+        const t = f.properties && f.properties.flow_type;
+        if (t) typesSet.add(t.toLowerCase());
+      });
+      allTypes = [...typesSet].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+      allTypes.forEach(t => {
+        colorMap[t] = COLOR_BY_TYPE[t] || "#ffffff";
+        activeTypes.add(t);
+      });
+
+      map.addSource("connections", { type: "geojson", data: data });
+
+      map.addLayer({
+        id: "animated-line",
+        type: "line",
+        source: "connections",
+        paint: {
+          "line-width": 1.2,
+          "line-dasharray": [0, 4, 3],
+          "line-color": buildLineColorExpression(),
+          "line-opacity": 1
+        }
+      });
+
+      buildLegend();
+      applyFilter();
+
+      // ---- Tooltips ----
+      const tooltip = document.getElementById("tooltip");
+      const row = (label, value) =>
+        value ? `<div class="row"><span class="label">${label}:</span> ${value}</div>` : "";
+
+      map.on("mousemove", "animated-line", (e) => {
+        if (!e.features.length) return;
+        const p = e.features[0].properties;
+        map.getCanvas().style.cursor = "pointer";
+        tooltip.style.display = "block";
+        tooltip.style.left = (e.point.x + 12) + "px";
+        tooltip.style.top = (e.point.y + 12) + "px";
+        tooltip.innerHTML =
+          `<b>${p.FROM_location || "?"} &rarr; ${p.TO_location || "?"}</b>` +
+          row("Illicit flow type", p.flow_type ? capitalise(p.flow_type) : "") +
+          row("Illicit flow description", p.flow_specific) +
+          row("Mode of transport", p.transportation_mode) +
+          row("Means of transport", p.means_of_transport);
+      });
+      map.on("mouseleave", "animated-line", () => {
+        map.getCanvas().style.cursor = "";
+        tooltip.style.display = "none";
+      });
+
+      // ---- Animated dashes: cycle through dash patterns so lines appear to flow ----
+      const dashArraySequence = [
+        [0,4,3],[0.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,0.5],[3,4,0],
+        [0,0.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,0.5]
+      ];
+      let step = 0;
+      function animateDashArray(timestamp) {
+        const newStep = Math.floor((timestamp / 50) % dashArraySequence.length);
+        if (newStep !== step) {
+          map.setPaintProperty("animated-line", "line-dasharray", dashArraySequence[newStep]);
+          step = newStep;
+        }
+        requestAnimationFrame(animateDashArray);
+      }
+      animateDashArray(0);
+    });
+  </script>
+</body>
+</html>

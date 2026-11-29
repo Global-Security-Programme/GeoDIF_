@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Costa Rica: Socioeconomic and Security Correlates</title>
+
+  <!-- MapLibre (open source), shared copy in /vendor -->
+  <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+
+  <style>
+    /* ---- Basemap colours (same as maps 2 and 3) ---- */
+    :root {
+      --ocean: #132f55;   /* deep navy sea (same as map 1) */
+      --land: #3e5a55;    /* dark green-grey land */
+      --border: #b98a96;  /* muted pink borders */
+    }
+
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--ocean); }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style> * { font-family: "EB Garamond", Garamond, Georgia, serif !important; } </style>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // I. Settings
+    // ------------------------------------------------------------------
+    const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+
+    // Area to show at start: Costa Rica (this map works at canton level).
+    // The map zooms to fit this box, whatever the size of the panel.
+    const START_BOUNDS = [[-86.0, 8.0], [-82.5, 11.25]];   // [west, south], [east, north]
+
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      ocean:  css.getPropertyValue("--ocean").trim(),
+      land:   css.getPropertyValue("--land").trim(),
+      border: css.getPropertyValue("--border").trim()
+    };
+
+    // ------------------------------------------------------------------
+    // II. Basemap: ocean (background), land (fill), borders (line)
+    // ------------------------------------------------------------------
+    const map = new maplibregl.Map({
+      container: "map",
+      bounds: START_BOUNDS,
+      renderWorldCopies: false,
+      style: {
+        version: 8,
+        glyphs: FONTS_URL,
+        sources: {
+          countries: {
+            type: "geojson",
+            data: COUNTRIES_URL,
+            attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
+          },
+          labels: { type: "geojson", data: LABELS_URL }
+        },
+        layers: [
+          { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+          { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+          { id: "borders", type: "line", source: "countries",
+            paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
+
+          // Country names: spaced capitals, appear when zoomed in enough (min_zoom from Natural Earth)
+          { id: "country-labels", type: "symbol", source: "labels",
+            filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+            layout: {
+              "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
+              "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
+              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
+              "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
+            },
+            paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+          },
+
+          // City names: smaller, grey, more appear as you zoom in
+          { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+            filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+            layout: {
+              "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+              "symbol-sort-key": ["get", "rank"]
+            },
+            paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+          }
+        ]
+      }
+    });
+
+    // Controls: zoom + compass, and a "home" button
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+    class HomeControl {
+      onAdd(map) {
+        const div = document.createElement("div");
+        div.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        div.innerHTML = '<button type="button" title="Back to start" style="font-size:16px">&#8962;</button>';
+        div.querySelector("button").onclick = () => map.fitBounds(START_BOUNDS);
+        return div;
+      }
+      onRemove() {}
+    }
+    map.addControl(new HomeControl(), "top-left");
+
+    // ------------------------------------------------------------------
+    // III. Next step: canton polygons (IPM and PUB), then flows + seizures, then the swipe slider
+    // ------------------------------------------------------------------
+  </script>
+</body>
+</html>
