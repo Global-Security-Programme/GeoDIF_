@@ -35,46 +35,18 @@
       width: 100%;
     }
 
+    /* ---- Legend (bottom left), same as map 2 ---- */
     #legend {
-      position: absolute;
-      bottom: 30px;
-      left: 20px;
-      background: #222222;  /* dark legend box */
-      padding: 14px 18px;
-      border-radius: 6px;
-      color: #ffffff;
-      font-family: sans-serif;
-      font-size: 13px;
-      z-index: 1;
-      min-width: 180px;
+      position: absolute; bottom: 30px; left: 12px; z-index: 1;
+      background: #222222;  /* dark legend box */ color: #ffffff;
+      padding: 14px 18px; border-radius: 6px;
+      font-family: Arial, sans-serif; font-size: 13px; min-width: 150px;
     }
-
-    #legend h4 {
-      margin: 0 0 10px;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #e6e6e6;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      user-select: none;
-      transition: opacity 0.2s;
-    }
-
-    .legend-item.off { opacity: 0.3; }
-
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    #legend h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
+    .legend-item.off { opacity: .35; }
+    .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
     #tooltip {
       position: absolute;
@@ -121,10 +93,10 @@
     // Legend order / colours, kept consistent with the rest of the series
     const ORDER = ["drugs", "weapons", "people", "other"];
     const COLOR_BY_TYPE = {
-      "drugs":   "#ff0000",  // red
-      "weapons": "#ff8800",  // orange
-      "people":  "#ffff00",  // yellow
-      "other":   "#cccccc"   // grey
+      "drugs":   "#8b0000",  // dark red   (same as map 2)
+      "weapons": "#ff7a00",  // orange     (same as map 2)
+      "people":  "#ffff00",  // yellow     (not in the Costa Rica data)
+      "other":   "#6a1b9a"   // purple     (same as map 2)
     };
 
     // Read the CSS colours so they only need changing in one place
@@ -241,7 +213,7 @@
 
     function buildLegend() {
       const legend = document.getElementById("legend");
-      legend.querySelectorAll(".legend-item").forEach(el => el.remove());
+      legend.querySelectorAll(".legend-item, .legend-note").forEach(el => el.remove());
 
       allTypes.forEach(type => {
         const item = document.createElement("div");
@@ -262,6 +234,7 @@
         });
         legend.appendChild(item);
       });
+      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Click to hide / show</div>');
     }
 
     // ------------------------------------------------------------------
