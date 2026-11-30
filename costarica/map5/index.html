@@ -35,7 +35,9 @@
      .dot { width: 8px; height: 8px; margin: 0 6px; border-radius: 50%; background: transparent; border: 2px solid #e6e6e6; flex-shrink: 0; }
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
-    .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
+    .steps { display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 2px 0 2px; }
+    .steps div { flex: 1; }
+    .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
     /* ---- Hover box ---- */
@@ -67,6 +69,7 @@
     const CONFLICT_URL    = "../data/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, 2015-2025 (same as map 3),
                                                                          // grouped into ~25 km cells (events, deaths, weight)
     const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3), made from CR_seizures.csv
+    const CANTONS_URL     = "../data/cantons.geojson";                  // cantons with "ipm" and "pub" (map 4)
 
     // Brown ramp for conflict intensity: light (few events) -> dark (many / deadlier events)
     const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
@@ -80,6 +83,17 @@
       { key: "weapons", label: "Weapons", color: "#ff7a00" },
       { key: "other",   label: "Other",   color: "#6a1b9a" }
     ];
+
+    // The two canton indicators. Five classes each; "breaks" are where a new class starts.
+    // IPM: same classes as the original ArcGIS map. PUB: natural breaks (Jenks) of the 84 values.
+    const INDICATORS = {
+      ipm: { field: "ipm", name: "Poverty (IPM)", title: "Multidimensional<br>Poverty Index (IPM)",
+             breaks: [0.03, 0.04, 0.06, 0.11], min: 0.01, max: 0.19,
+             colors: ["#f4c7c3", "#e09a95", "#c2737c", "#965a76", "#6b3d66"] },   // light pink -> plum
+      pub: { field: "pub", name: "Public safety (PUB)", title: "Public Safety<br>Index (PUB)",
+             breaks: [0.70, 0.82, 0.89, 0.95], min: 0.60, max: 0.99,
+             colors: ["#dcd6ec", "#b6a9d6", "#8f7bbd", "#6a4ea3", "#45207f"] }    // light lavender -> deep purple
+    };
 
     const css = getComputedStyle(document.documentElement);
     const COLORS = {
@@ -191,13 +205,15 @@
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
     let showSeizures = true;
     let showConflict = true;
+    let cantonLayer = null;        // which canton indicator is shown: null, "ipm" or "pub"
     const colorExpr = ["match", ["get", "flow_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     map.on("load", async () => {
-      const [flows, seizures, conflict] = await Promise.all([
+      const [flows, seizures, conflict, cantons] = await Promise.all([
         fetch(CONNECTIONS_URL).then(r => r.json()),
         fetch(SEIZURES_URL).then(r => r.json()),
-        fetch(CONFLICT_URL).then(r => r.json())
+        fetch(CONFLICT_URL).then(r => r.json()),
+        fetch(CANTONS_URL).then(r => r.json())
       ]);
 
       // Bend each flow into an arc, with an arrowhead at the destination
@@ -214,7 +230,15 @@
       map.addSource("seizures", { type: "geojson", data: seizures });
       map.addSource("conflict", { type: "geojson", data: conflict,
         attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
+      map.addSource("cantons", { type: "geojson", data: cantons,
+        attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
       map.addImage("arrow", arrowImage(), { sdf: true });
+
+      // Cantons (hidden at start; picked in the legend): coloured by class, under the conflict heatmap
+      map.addLayer({ id: "cantons", type: "fill", source: "cantons",
+        layout: { visibility: "none" }, paint: { "fill-opacity": 0.92 } }, "borders");
+      map.addLayer({ id: "canton-lines", type: "line", source: "cantons",
+        layout: { visibility: "none" }, paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
 
       // UCDP conflict events as a heatmap, under the place names and the flows.
       // Each cell's weight "w" adds up its events, each counting more when it
@@ -279,6 +303,15 @@
       map.setFilter("heads", f);
       map.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
       map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
+      ["cantons", "canton-lines"].forEach(l => map.setLayoutProperty(l, "visibility", cantonLayer ? "visible" : "none"));
+      if (cantonLayer) map.setPaintProperty("cantons", "fill-color", classColor(INDICATORS[cantonLayer]));
+    }
+
+    // Colour each canton by the class its value falls in
+    function classColor(ind) {
+      const expr = ["step", ["get", ind.field], ind.colors[0]];
+      ind.breaks.forEach((b, i) => expr.push(b, ind.colors[i + 1]));
+      return expr;
     }
 
     function legendItem(html, onToggle) {
@@ -287,6 +320,12 @@
       item.innerHTML = html;
       item.onclick = () => item.classList.toggle("off", !onToggle());
       return item;
+    }
+
+    // A stepped colour bar with the class limits underneath
+    function stepsHtml(ind) {
+      return `<div class="steps">${ind.colors.map(c => `<div style="background:${c}"></div>`).join("")}</div>` +
+             `<div class="ramp-labels">${[ind.min, ...ind.breaks, ind.max].map(v => `<span>${v.toFixed(2)}</span>`).join("")}</div>`;
     }
 
     function buildLegend() {
@@ -304,6 +343,23 @@
       });
       conflictItem.style.display = "block";
       legend.appendChild(conflictItem);
+
+      // Cantons: pick one indicator at a time (click again to hide it)
+      legend.insertAdjacentHTML("beforeend", "<h4>Cantons (Costa Rica)</h4>");
+      const cantonItems = {};
+      ["ipm", "pub"].forEach(key => {
+        const ind = INDICATORS[key];
+        const item = legendItem(`<div style="width:100%"><span>${ind.name}</span>${stepsHtml(ind)}</div>`, () => {
+          cantonLayer = cantonLayer === key ? null : key;
+          Object.entries(cantonItems).forEach(([k, el]) => el.classList.toggle("off", k !== cantonLayer));
+          applyFilters();
+          return cantonLayer === key;
+        });
+        item.style.display = "block";
+        item.classList.add("off");                 // hidden at start
+        cantonItems[key] = item;
+        legend.appendChild(item);
+      });
 
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
@@ -361,6 +417,16 @@
           row("Source ref.", p.source));
       });
 
+      map.on("mousemove", "cantons", e => {
+        if (map.queryRenderedFeatures(e.point, { layers: ["seizures", "flows"] }).length) return;
+        const p = e.features[0].properties;
+        show(e, `<b>${p.canton}</b>` +
+          row(INDICATORS.ipm.name, p.ipm.toFixed(3)) +
+          row(INDICATORS.pub.name, p.pub.toFixed(3)));
+        map.getCanvas().style.cursor = "";
+      });
+
+      map.on("mouseleave", "cantons", hide);
       map.on("mouseleave", "seizures", hide);
       map.on("mouseleave", "flows", hide);
     }
