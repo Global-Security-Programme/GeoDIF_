@@ -1,7 +1,7 @@
 """
 Turn the three GeoDIF spreadsheets for Costa Rica into the GeoJSON files the maps read.
 
-  CR_Unique_connections.xlsx -> connections_unique.geojson   (flows: maps 1, 2, 3, 4, 5)
+  CR_Unique_connections.csv  -> connections_unique.geojson   (flows: maps 1, 2, 3, 4, 5)
   CR_locations.xlsx          -> locations.geojson            (locations: map 2)
   CR_seizures.xlsx           -> seizures.geojson             (seizures: maps 3, 4, 5)
 
@@ -12,12 +12,26 @@ One extra field, "_type", is the flow type in lower case: the maps colour by it.
 Run from the repo root:   python scripts/make_map_data.py
 Needs: openpyxl  (uv pip install openpyxl)
 """
+import csv
 import json
 import openpyxl
 
 DATA = "costarica/data/"
 
 # I. Helpers ---------------------------------------------------------------
+def read_csv(path):
+    """CSV as a list of dicts. Works for UTF-8 files and for Excel's Windows encoding."""
+    raw = open(path, "rb").read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    rows = [r for r in csv.DictReader(text.splitlines()) if any((v or "").strip() for v in r.values())]
+    return [{k.strip(): v for k, v in r.items()} for r in rows]
+
+def read_table(path):
+    return read_csv(path) if path.lower().endswith(".csv") else read_xlsx(path)
+
 def read_xlsx(path):
     """First sheet as a list of dicts, skipping empty rows."""
     ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
@@ -51,7 +65,7 @@ def write(features, name):
 # II. Points: locations and seizures ---------------------------------------
 def points(xlsx, out):
     features, skipped = [], []
-    for row in read_xlsx(DATA + xlsx):
+    for row in read_table(DATA + xlsx):
         lon, lat = number(row.get("longitude")), number(row.get("latitude"))
         if None in (lon, lat):
             skipped.append(row); continue
@@ -68,7 +82,7 @@ COORDS = ("From_latitude", "From_longitude", "To_latitude", "To_longitude")
 
 def connections(xlsx, out):
     features, skipped = [], []
-    for row in read_xlsx(DATA + xlsx):
+    for row in read_table(DATA + xlsx):
         a = (number(row["From_longitude"]), number(row["From_latitude"]))
         b = (number(row["To_longitude"]), number(row["To_latitude"]))
         if None in a or None in b:
@@ -82,6 +96,6 @@ def connections(xlsx, out):
         print("     skipped (missing coordinates):", "; ".join(skipped))
 
 if __name__ == "__main__":
-    connections("CR_Unique_connections.xlsx", "connections_unique.geojson")
+    connections("CR_Unique_connections.csv", "connections_unique.geojson")
     points("CR_locations.xlsx", "locations.geojson")
     points("CR_seizures.xlsx", "seizures.geojson")

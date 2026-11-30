@@ -1,0 +1,103 @@
+Case,Flow status,origin,Illicit flow type,Simultaneous Illicit Flows,From,From_latitude,From_longitude,From Geographic Level,To,To_latitude,To_longitude,To Geographic Level,Illicit flow description,Mode of transport,Means of transport
+Costa Rica,illicit,Colombia,drugs,,"Bogotá, Colombia",4.6068824,-74.071837,locality,"Juan Santamaría International Airport, Alajuela, Costa Rica",9.99386,-84.20881,locality,cocaine,air,airplanes
+Costa Rica,illicit,Colombia,drugs,no,"Cauca, Colombia",2.397437924,-76.83454668,state/province,Costa Rica,9.972837179,-84.19631844,country,marijuana,maritime,
+Costa Rica,illicit,Colombia,drugs,no,"Cauca, Colombia",2.397437924,-76.83454668,state/province,Panama,8.93960446,-79.97292614,country,cocaine,maritime,
+Costa Rica,illicit,Colombia; Costa Rica,drugs,no,Colombia,3.901115804,-73.07575492,country,Costa Rica,9.972837179,-84.19631844,country,creepy Marijuana; cocaine; cannabis,,
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,Costa Rica,9.972837179,-84.19631844,country,cocaine,air,plane
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,Costa Rica,9.972837179,-84.19631844,country,cocaine,land,
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,Costa Rica,9.972837179,-84.19631844,country,cocaine,maritime,go-fast boats and drug-submarines
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,"Golfito, Costa Rica",8.814075467,-83.16217703,state/province,cocaine,maritime,speed boats
+Costa Rica,illicit,Colombia,drugs,yes,Colombia,3.901115804,-73.07575492,country,"Limón, Costa Rica",9.99445,-83.0307,locality,marijuana; cocaine,maritime,
+Costa Rica,illicit,Colombia,drugs,,Colombia,3.901115804,-73.07575492,country,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,cocaine,maritime,shipment container
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,"Osa Peninsula, Costa Rica",8.55,-83.5,state/province,cocaine,maritime,Speed boats
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,Panama,8.93960446,-79.97292614,country,cocaine,,
+Costa Rica,illicit,,drugs,no,Colombia,3.901115804,-73.07575492,country,Panama,8.93960446,-79.97292614,country,cocaine,land,
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,"Puerto Limón, Limón, Costa Rica",9.99074,-83.03596,locality,cocaine,,
+Costa Rica,illicit,,drugs,no,Colombia,3.901115804,-73.07575492,country,"Puerto Limón, Limón, Costa Rica",9.99074,-83.03596,locality,cocaine,maritime,
+Costa Rica,illicit,Colombia,drugs,yes,Colombia,3.901115804,-73.07575492,country,"Puntarenas, Costa Rica",9.151158031,-83.72093003,state/province,marijuana; cocaine,maritime,
+Costa Rica,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,country,"Quepos, Costa Rica",9.4303,-84.1651,locality,cocaine,maritime,Speed boats
+Costa Rica,illicit,Colombia,drugs,yes,Colombia,3.901115804,-73.07575492,country,"Sierpe, Costa Rica",8.85841,-83.4715,locality,"marijuana, cocaine, firearms",maritime,
+Costa Rica,illicit,Colombia,weapons,yes,Colombia,3.901115804,-73.07575492,country,"Sierpe, Costa Rica",8.85841,-83.4715,locality,small arms,maritime,
+Costa Rica,illicit,,drugs,no,Costa Rica,9.972837179,-84.19631844,country,"Antwerp, Belgium",51.25948831,4.371699895,locality,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Belgium,50.64068294,4.661070427,country,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Belgium,50.64068294,4.661070427,country,cocaine,maritime,shipment container
+Costa Rica,illicit,Costa Rica,other,no,Costa Rica,9.972837179,-84.19631844,country,China,36.5673484,103.930027,country,timber: cocobolo/chilamate,,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Croatia,45.11867959,15.43562383,country,cocaine,maritime,shipment container
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Dominican Republic,18.89668483,-70.49003617,country,cocaine,air,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,France,46.55941704,2.550539953,country,cocaine,maritime,shipment container
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Italy,42.83333,12.83333,country,cocaine,maritime,shipment container
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Jamaica,18.15769529,-77.31110641,country,cocaine,air,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Mexico,23.95282499,-102.5483534,country,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Mexico,23.95282499,-102.5483534,country,cocaine,air,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Nicaragua,12.93445577,-85.00621251,country,cocaine,,
+Costa Rica,illicit,,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Nicaragua,12.93445577,-85.00621251,country,cocaine,land,
+Costa Rica,illicit,Costa Rica,other,no,Costa Rica,9.972837179,-84.19631844,country,Nicaragua,12.93445577,-85.00621251,country,gold,,
+Costa Rica,illicit,Costa Rica,other,no,Costa Rica,9.972837179,-84.19631844,country,Panama,8.93960446,-79.97292614,country,gold,,
+Costa Rica,illicit,Colombia,drugs,,Costa Rica,9.972837179,-84.19631844,country,Republic of Guatemala,15.69723796,-90.36397946,country,cocaine,,
+Costa Rica,illicit,,drugs,,Costa Rica,9.972837179,-84.19631844,country,"Rotterdam, Netherlands",51.9183372,4.493769337,locality,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Spain,40.22794966,-3.646063105,country,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,Spain,40.22794966,-3.646063105,country,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,no,Costa Rica,9.972837179,-84.19631844,country,The Netherlands,52.24937529,5.616126398,country,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,The Netherlands,52.24937529,5.616126398,country,cocaine,maritime,shipment container
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,United States,39.39870316,-99.41461919,country,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,Costa Rica,9.972837179,-84.19631844,country,United States,39.39870316,-99.41461919,country,cocaine,air,
+Costa Rica,illicit,,drugs,no,Costa Rica,9.972837179,-84.19631844,country,United States,39.39870316,-99.41461919,country,cocaine,maritime,
+Costa Rica,illicit,Costa Rica,other,no,Costa Rica,9.972837179,-84.19631844,country,United States,39.39870316,-99.41461919,country,"precursor chemicals; wild life: glass frogs, butterflies and birds",,
+Costa Rica,illicit,Ecuador,drugs,yes,Ecuador,-1.428836291,-78.77523855,country,"Limón, Costa Rica",9.99445,-83.0307,locality,marijuana; cocaine,maritime,
+Costa Rica,illicit,Ecuador,drugs,,Ecuador,-1.428836291,-78.77523855,country,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,cocaine,maritime,shipment container
+Costa Rica,illicit,Ecuador,drugs,yes,Ecuador,-1.428836291,-78.77523855,country,"Puntarenas, Costa Rica",9.151158031,-83.72093003,state/province,marijuana; cocaine,maritime,
+Costa Rica,illicit,Colombia,drugs,no,"Golfito, Costa Rica",8.814075467,-83.16217703,state/province,"Central Valley, Costa Rica",9.95799,-83.8226,locality,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,"Golfito, Costa Rica",8.814075467,-83.16217703,state/province,"Puntarenas, Costa Rica",9.151158031,-83.72093003,state/province,cocaine,,
+Costa Rica,illicit,,drugs,no,"Golfito, Costa Rica",8.814075467,-83.16217703,state/province,"San José, Costa Rica",9.9331345,-84.0797794,locality,cocaine,,
+Costa Rica,illicit,Haiti,drugs,no,Haiti,19,-72.41667,country,Costa Rica,9.972837179,-84.19631844,country,cannabis,maritime,
+Costa Rica,illicit,,weapons,no,Honduras,14.82417397,-86.60026424,country,Costa Rica,9.972837179,-84.19631844,country,small arms,,
+Costa Rica,illicit,,drugs,no,Honduras,14.82417397,-86.60026424,country,"Limón, Costa Rica",9.99445,-83.0307,locality,,,
+Costa Rica,illicit,,weapons,,Honduras,14.82417397,-86.60026424,country,"Limón, Costa Rica",9.99445,-83.0307,locality,small arms,,
+Costa Rica,illicit,,drugs,no,Honduras,14.82417397,-86.60026424,country,Republic of Guatemala,15.69723796,-90.36397946,country,cocaine,,
+Costa Rica,illicit,,drugs,no,Honduras,14.82417397,-86.60026424,country,Republic of Guatemala,15.69723796,-90.36397946,country,cocaine,land,
+Costa Rica,illicit,Jamaica,drugs,no,Jamaica,18.15769529,-77.31110641,country,"San Andreas and Providencia archipelago, Colombia",12.54308,-81.71752,state/province,high red used for cannabis,maritime,dhows/boats
+Costa Rica,illicit,Costa Rica,other,no,"Las Crucitas, Costa Rica",9.9982,-84.0786,locality,United States,39.39870316,-99.41461919,country,gold,,
+Costa Rica,illicit,,drugs,no,"Limón, Costa Rica",9.99445,-83.0307,locality,"Antwerp, Belgium",51.25948831,4.371699895,locality,cocaine,maritime,
+Costa Rica,illicit,,drugs,no,"Limón, Costa Rica",9.99445,-83.0307,locality,United States,39.39870316,-99.41461919,country,cocaine,maritime,
+Costa Rica,illicit,,weapons,no,Mexico,23.95282499,-102.5483534,country,Costa Rica,9.972837179,-84.19631844,country,small arms,,
+Costa Rica,illicit,Mexico,drugs,no,Mexico,23.95282499,-102.5483534,country,"Puerto Limón, Limón, Costa Rica",9.99074,-83.03596,locality,cocaine,,
+Costa Rica,illicit,,drugs,no,Mexico,23.95282499,-102.5483534,country,United States,39.39870316,-99.41461919,country,cocaine,,
+Costa Rica,illicit,,drugs,no,Mexico,23.95282499,-102.5483534,country,United States,39.39870316,-99.41461919,country,cocaine,land,
+Costa Rica,illicit,,drugs,,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,"Antwerp, Belgium",51.25948831,4.371699895,locality,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,Belgium,50.64068294,4.661070427,country,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,no,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,Costa Rica,9.972837179,-84.19631844,country,marijuana,,
+Costa Rica,illicit,,drugs,,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,Germany,51.11063105,10.39227793,country,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,Portugal,39.59313905,-8.51981299,country,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,Spain,40.22794966,-3.646063105,country,cocaine,maritime,shipment container
+Costa Rica,illicit,,drugs,,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,The Netherlands,52.24937529,5.616126398,country,cocaine,maritime,shipment container
+Costa Rica,illicit,Colombia,drugs,no,"Nariño, Colombia",1.570812353,-77.87370598,state/province,Panama,8.93960446,-79.97292614,country,cocaine,maritime,
+Costa Rica,illicit,,drugs,,Nicaragua,12.93445577,-85.00621251,country,"Boca San Carlos, Cutris de San Carlos, Alajuela, Costa Rica",10.7812611,-84.2003823,locality,ketamine,land,vehicle
+Costa Rica,illicit,Nicaragua,drugs,yes,Nicaragua,12.93445577,-85.00621251,country,Costa Rica,9.972837179,-84.19631844,country,,,
+Costa Rica,illicit,Nicaragua,other,no,Nicaragua,12.93445577,-85.00621251,country,Costa Rica,9.972837179,-84.19631844,country,counterfit pharmaceuticals,,
+Costa Rica,illicit,,drugs,no,Nicaragua,12.93445577,-85.00621251,country,Honduras,14.82417397,-86.60026424,country,cocaine,land,
+Costa Rica,illicit,Colombia,drugs,no,"Osa Peninsula, Costa Rica",8.55,-83.5,state/province,"Central Valley, Costa Rica",9.95799,-83.8226,locality,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,"Osa Peninsula, Costa Rica",8.55,-83.5,state/province,"Puntarenas, Costa Rica",9.151158031,-83.72093003,state/province,cocaine,,
+Costa Rica,illicit,,drugs,no,"Osa Peninsula, Costa Rica",8.55,-83.5,state/province,"San José, Costa Rica",9.9331345,-84.0797794,locality,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,Panama,8.93960446,-79.97292614,country,Costa Rica,9.972837179,-84.19631844,country,cocaine,,
+Costa Rica,illicit,,drugs,no,Panama,8.93960446,-79.97292614,country,Costa Rica,9.972837179,-84.19631844,country,cocaine,land,
+Costa Rica,illicit,Colombia,drugs,no,Panama,8.93960446,-79.97292614,country,"Golfito, Costa Rica",8.814075467,-83.16217703,state/province,cocaine,maritime,
+Costa Rica,illicit,Colombia,drugs,no,Panama,8.93960446,-79.97292614,country,"Osa Peninsula, Costa Rica",8.55,-83.5,state/province,cocaine,maritime,
+Costa Rica,illicit,Colombia,drugs,no,Panama,8.93960446,-79.97292614,country,"Puerto Jiménez, Costa Rica",8.53599,-83.3048,locality,cocaine,maritime,
+Costa Rica,illicit,,drugs,no,"Pococí, Costa Rica",10.46522534,-83.67845013,state/province,Nicaragua,12.93445577,-85.00621251,country,cocaine,,
+Costa Rica,illicit,,drugs,no,"Pococí, Costa Rica",10.46522534,-83.67845013,state/province,"Puerto Limón, Limón, Costa Rica",9.99074,-83.03596,locality,cocaine,,
+Costa Rica,illicit,,drugs,no,"Puerto Jiménez, Costa Rica",8.53599,-83.3048,locality,,,,,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,"Puerto Jiménez, Costa Rica",8.53599,-83.3048,locality,"Central Valley, Costa Rica",9.95799,-83.8226,locality,cocaine,,
+Costa Rica,illicit,Colombia,drugs,no,"Puerto Limón, Limón, Costa Rica",8.53599,-83.3048,locality,"Puntarenas, Costa Rica",9.151158031,-83.72093003,state/province,cocaine,,
+Costa Rica,illicit,,drugs,no,"Puerto Limón, Limón, Costa Rica",9.99074,-83.03596,locality,Honduras,14.82417397,-86.60026424,country,cocaine,,
+Costa Rica,illicit,,drugs,no,"Quepos, Costa Rica",9.4303,-84.1651,locality,"San José, Costa Rica",9.9331345,-84.0797794,locality,cocaine,,
+Costa Rica,illicit,,weapons,no,Republic of Guatemala,15.69723796,-90.36397946,country,Costa Rica,9.972837179,-84.19631844,country,small arms,,
+Costa Rica,illicit,,drugs,no,Republic of Guatemala,15.69723796,-90.36397946,country,Mexico,23.95282499,-102.5483534,country,cocaine,,
+Costa Rica,illicit,,drugs,no,Republic of Guatemala,15.69723796,-90.36397946,country,Mexico,23.95282499,-102.5483534,country,cocaine,land,
+Costa Rica,illicit,Jamaica,drugs,no,"San Andreas and Providencia archipelago, Colombia",12.54308,-81.71752,state/province,Costa Rica,9.972837179,-84.19631844,country,high red used for cannabis,maritime,dhows/boats
+Costa Rica,illicit,,drugs,no,"San Carlos, Costa Rica",10.58978049,-84.43534197,state/province,"Puerto Limón, Limón, Costa Rica",9.99074,-83.03596,locality,cocaine,land,trucks/vans
+Costa Rica,illicit,,drugs,no,"San José, Costa Rica",9.9331345,-84.0797794,locality,"Limón, Costa Rica",9.99445,-83.0307,locality,cocaine,,
+Costa Rica,illicit,,drugs,yes,"Sierpe, Costa Rica",8.85841,-83.4715,locality,"Turrúcares, Costa Rica",9.95887,-84.3179,locality,"marijuana, cocaine, firearms",,
+Costa Rica,illicit,,weapons,yes,"Sierpe, Costa Rica",8.85841,-83.4715,locality,"Turrúcares, Costa Rica",9.95887,-84.3179,locality,small arms,,
+Costa Rica,illicit,,drugs,,"Turbo, Colombia",8.09804,-76.73169,locality,"Moín, Limón, Costa Rica",9.9988,-83.0809,locality,cocaine,maritime,shipment container
+Costa Rica,illicit,United States,drugs,,United States,39.39870316,-99.41461919,country,Costa Rica,9.972837179,-84.19631844,country,synthetic drugs: ecstasy/LSD/K2,,
+Costa Rica,illicit,,weapons,no,United States,39.39870316,-99.41461919,country,Costa Rica,9.972837179,-84.19631844,country,small arms,,
