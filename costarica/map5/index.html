@@ -36,6 +36,9 @@
      .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
     .steps { display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 2px 0 2px; }
     .steps div { flex: 1; }
+    .ldot { border-radius: 50%; border: 1.5px solid #ffffff; background: #5f5f5f; flex-shrink: 0; }
+    .ldot.big { width: 11px; height: 11px; margin: 0 5px; }
+    .ldot.small { width: 7px; height: 7px; margin: 0 7px; }
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
@@ -73,6 +76,7 @@
     const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
     const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3), from CR_seizures.xlsx
+    const LOCATIONS_URL   = "../data/locations.geojson";                // locations (map 2), from CR_locations.xlsx
     const CONFLICT_URL    = "../data/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
                                                                          // grouped into ~25 km cells (events, deaths, weight)
     const CANTONS_URL     = "../data/cantons.geojson";                  // cantons with "ipm" and "pub" (map 4)
@@ -210,16 +214,18 @@
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
     let showSeizures = true;
+    const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
     let showConflict = true;
     let cantonLayer = null;        // which canton indicator is shown: null, "ipm" or "pub"
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     map.on("load", async () => {
-      const [flows, seizures, conflict, cantons] = await Promise.all([
+      const [flows, seizures, conflict, cantons, locations] = await Promise.all([
         fetch(CONNECTIONS_URL).then(r => r.json()),
         fetch(SEIZURES_URL).then(r => r.json()),
         fetch(CONFLICT_URL).then(r => r.json()),
-        fetch(CANTONS_URL).then(r => r.json())
+        fetch(CANTONS_URL).then(r => r.json()),
+        fetch(LOCATIONS_URL).then(r => r.json())
       ]);
 
       // Bend each flow into an arc, with an arrowhead at the destination
@@ -234,6 +240,7 @@
       map.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
       map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
       map.addSource("seizures", { type: "geojson", data: seizures });
+      map.addSource("locations", { type: "geojson", data: locations });
       map.addSource("cantons", { type: "geojson", data: cantons,
         attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
       map.addSource("conflict", { type: "geojson", data: conflict,
@@ -284,6 +291,20 @@
         paint: { "icon-color": colorExpr }
       });
 
+      // Locations (as in map 2): dark grey dots with a white ring,
+      // size = location type (trafficking hubs bigger than single-flow sites)
+      map.addLayer({
+        id: "locations", type: "circle", source: "locations",
+        paint: {
+          "circle-color": "#5f5f5f",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"],
+            3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
+            8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1.2
+        }
+      });
+
       // Seizures on top: white dots (thin dark outline) that grow a little as you zoom in
       map.addLayer({
         id: "seizures", type: "circle", source: "seizures",
@@ -308,6 +329,7 @@
       map.setFilter("flows", f);
       map.setFilter("heads", f);
       map.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
+      map.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
       map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
       ["cantons", "canton-lines"].forEach(l => map.setLayoutProperty(l, "visibility", cantonLayer ? "visible" : "none"));
       if (cantonLayer) map.setPaintProperty("cantons", "fill-color", classColor(INDICATORS[cantonLayer]));
@@ -341,6 +363,15 @@
       legend.appendChild(legendItem('<div class="dot"></div><span>Seizure location</span>', () => {
         showSeizures = !showSeizures; applyFilters(); return showSeizures;
       }));
+
+      // Locations: one item per location type (dot size)
+      legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
+      [["trafficking hub", "Trafficking hub", "big"], ["single-flow site", "Single-flow site", "small"]].forEach(([key, label, size]) => {
+        legend.appendChild(legendItem(`<div class="ldot ${size}"></div><span>${label}</span>`, () => {
+          activeLocTypes.has(key) ? activeLocTypes.delete(key) : activeLocTypes.add(key);
+          applyFilters(); return activeLocTypes.has(key);
+        }));
+      });
 
       legend.insertAdjacentHTML("beforeend", "<h4>Conflict events<br>UCDP (2015–2025)</h4>");
       // The colour bar itself is the on/off switch for the conflict layer
@@ -405,13 +436,13 @@
 
       map.on("mousemove", "flows", e => {
         // seizure dots sit on top: if the mouse is on one, show that instead
-        if (map.queryRenderedFeatures(e.point, { layers: ["seizures"] }).length) return;
+        if (map.queryRenderedFeatures(e.point, { layers: ["seizures", "locations"] }).length) return;
         const p = e.features[0].properties;
         show(e, flowInfo(p));
       });
 
       map.on("mousemove", "cantons", e => {
-        if (map.queryRenderedFeatures(e.point, { layers: ["seizures", "flows"] }).length) return;
+        if (map.queryRenderedFeatures(e.point, { layers: ["seizures", "locations", "flows"] }).length) return;
         const p = e.features[0].properties;
         show(e, `<b>${p.canton}</b>` +
           row(INDICATORS.ipm.name, p.ipm.toFixed(3)) +
@@ -420,6 +451,12 @@
       });
 
       map.on("mouseleave", "cantons", hide);
+      map.on("mousemove", "locations", e => {
+        if (map.queryRenderedFeatures(e.point, { layers: ["seizures"] }).length) return;   // seizures sit on top
+        show(e, locationInfo(e.features[0].properties));
+      });
+
+      map.on("mouseleave", "locations", hide);
       map.on("mouseleave", "seizures", hide);
       map.on("mouseleave", "flows", hide);
     }
