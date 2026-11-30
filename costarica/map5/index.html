@@ -36,6 +36,8 @@
      .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
     .steps { display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 2px 0 2px; }
     .steps div { flex: 1; }
+    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
+                 background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
@@ -71,7 +73,12 @@
     const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
     const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3), from CR_seizures.xlsx
+    const CONFLICT_URL    = "../data/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
+                                                                         // grouped into ~25 km cells (events, deaths, weight)
     const CANTONS_URL     = "../data/cantons.geojson";                  // cantons with "ipm" and "pub" (map 4)
+
+    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
+    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
 
     // Area to show at start: from southern Mexico to Ecuador / Colombia (same as map 3).
     // The map zooms to fit this box, whatever the size of the panel.
@@ -203,13 +210,15 @@
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
     let showSeizures = true;
+    let showConflict = true;
     let cantonLayer = null;        // which canton indicator is shown: null, "ipm" or "pub"
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     map.on("load", async () => {
-      const [flows, seizures, cantons] = await Promise.all([
+      const [flows, seizures, conflict, cantons] = await Promise.all([
         fetch(CONNECTIONS_URL).then(r => r.json()),
         fetch(SEIZURES_URL).then(r => r.json()),
+        fetch(CONFLICT_URL).then(r => r.json()),
         fetch(CANTONS_URL).then(r => r.json())
       ]);
 
@@ -227,13 +236,37 @@
       map.addSource("seizures", { type: "geojson", data: seizures });
       map.addSource("cantons", { type: "geojson", data: cantons,
         attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
+      map.addSource("conflict", { type: "geojson", data: conflict,
+        attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
       map.addImage("arrow", arrowImage(), { sdf: true });
 
-      // Cantons (hidden at start; picked in the legend): coloured by class, under the borders and names
+      // Cantons (hidden at start; picked in the legend): coloured by class, under the conflict heatmap, borders and names
       map.addLayer({ id: "cantons", type: "fill", source: "cantons",
         layout: { visibility: "none" }, paint: { "fill-opacity": 0.92 } }, "borders");
       map.addLayer({ id: "canton-lines", type: "line", source: "cantons",
         layout: { visibility: "none" }, paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
+
+      // UCDP conflict events as a heatmap, under the place names and the flows.
+      // Each ~25 km cell is weighted by its number of events ("events").
+      // (The intensity is scaled so the colours stay readable at every zoom.)
+      map.addLayer({
+        id: "conflict", type: "heatmap", source: "conflict",
+        paint: {
+          "heatmap-weight": ["get", "events"],
+          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
+          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
+          "heatmap-opacity": 0.85,
+          "heatmap-color": [
+            "interpolate", ["linear"], ["heatmap-density"],
+            0,    "rgba(0, 0, 0, 0)",
+            0.1,  CONFLICT_RAMP[0],
+            0.3,  CONFLICT_RAMP[1],
+            0.55, CONFLICT_RAMP[2],
+            0.8,  CONFLICT_RAMP[3],
+            1,    CONFLICT_RAMP[4]
+          ]
+        }
+      }, "country-labels");
 
       // Flow lines (curved, solid)
       map.addLayer({
@@ -275,6 +308,7 @@
       map.setFilter("flows", f);
       map.setFilter("heads", f);
       map.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
+      map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
       ["cantons", "canton-lines"].forEach(l => map.setLayoutProperty(l, "visibility", cantonLayer ? "visible" : "none"));
       if (cantonLayer) map.setPaintProperty("cantons", "fill-color", classColor(INDICATORS[cantonLayer]));
     }
@@ -307,6 +341,14 @@
       legend.appendChild(legendItem('<div class="dot"></div><span>Seizure location</span>', () => {
         showSeizures = !showSeizures; applyFilters(); return showSeizures;
       }));
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Conflict events<br>UCDP (2015–2025)</h4>");
+      // The colour bar itself is the on/off switch for the conflict layer
+      const conflictItem = legendItem('<div><div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div></div>', () => {
+        showConflict = !showConflict; applyFilters(); return showConflict;
+      });
+      conflictItem.style.display = "block";
+      legend.appendChild(conflictItem);
 
       // Cantons: pick one indicator at a time (click again to hide it)
       legend.insertAdjacentHTML("beforeend", "<h4>Cantons (Costa Rica)</h4>");

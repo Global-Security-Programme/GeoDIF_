@@ -1,7 +1,8 @@
 # =====================================================================
 # Download UCDP Georeferenced Event Dataset (GED) v26.1, keep 2015-2025
 # Source: Uppsala Conflict Data Program, https://ucdp.uu.se/downloads/
-# Produces costarica/data/ucdp_grid_2015_2025.geojson for map 3 (section VII)
+# Produces costarica/data/ucdp_grid_2015_2025.geojson for maps 2 and 5 (section VII);
+# the maps colour each cell by its number of events ("events")
 # Cite: Sundberg & Melander (2013), JPR 50(4); always state "UCDP GED 26.1"
 # =====================================================================
 
@@ -64,7 +65,7 @@ ged1525Sf |>
   select(id, year, country, region, violenceType, best, wherePrec) |>
   st_write(file.path(outDir, "ucdpGed261_2015_2025.geojson"), delete_dsn = TRUE)
 
-# VII. Grid for the web map (map 3) ----------------------------------------
+# VII. Grid for the web maps (maps 2 and 5) ----------------------------------------
 # The full 2015-2025 file is ~54 MB: too heavy for a web page.
 # We group events into 0.25-degree cells (~25 km) and keep one point per cell,
 # placed at the average location of its events. For each cell we keep:

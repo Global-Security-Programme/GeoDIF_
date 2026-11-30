@@ -78,7 +78,7 @@
     const CONFLICT_URL    = "../data/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
                                                                          // grouped into ~25 km cells (events, deaths, weight)
 
-    // Brown ramp for conflict intensity: light (few events) -> dark (many / deadlier events)
+    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
     const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
 
     const START_VIEW = { center: [-30, 28], zoom: 1.7 };                   // Americas + Europe in view
@@ -226,13 +226,13 @@
         attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
 
       // UCDP conflict events as a heatmap, under the place names and the flows.
-      // Each cell's weight "w" adds up its events, each counting more when it
-      // caused more deaths (log scale, so one massacre does not drown everything else).
+      // Each ~25 km cell is weighted by its number of events ("events").
+      // (The intensity is scaled so the colours stay readable at every zoom.)
       map.addLayer({
         id: "conflict", type: "heatmap", source: "conflict",
         paint: {
-          "heatmap-weight": ["get", "w"],
-          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 8, 2],
+          "heatmap-weight": ["get", "events"],
+          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
           "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
           "heatmap-opacity": 0.85,
           "heatmap-color": [
@@ -315,7 +315,7 @@
       const conflictItem = document.createElement("div");
       conflictItem.className = "legend-item";
       conflictItem.style.display = "block";
-      conflictItem.innerHTML = '<div class="ramp-wide"></div><div class="ramp-labels"><span>Fewer</span><span>More / deadlier</span></div>';
+      conflictItem.innerHTML = '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>';
       conflictItem.onclick = () => {
         showConflict = !showConflict;
         conflictItem.classList.toggle("off", !showConflict);
