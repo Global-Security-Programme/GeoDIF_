@@ -19,7 +19,7 @@
     }
 
     html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--ocean); }
-    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+    #map-left, #map-right { position: absolute; top: 0; bottom: 0; width: 100%; }
 
     /* ---- Legend (bottom left) ---- */
     #legend {
@@ -44,6 +44,23 @@
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
+    /* ---- Swipe: the right map sits on top, clipped to the right of the divider ---- */
+    #map-right { clip-path: inset(0 0 0 50%); }
+    #divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 3;
+      background: #ffffff; box-shadow: 0 0 4px rgba(0,0,0,.5); cursor: ew-resize; touch-action: none;
+    }
+    #divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: -10px; width: 22px; }  /* easier to grab */
+    #divider .handle {
+      position: absolute; top: 50%; left: -16px; width: 30px; height: 30px; margin-top: -16px;
+      background: #222222; color: #ffffff; border: 2px solid #ffffff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; user-select: none;
+    }
+    #divider .side { position: absolute; top: 12px; white-space: nowrap; font-size: 13px; color: #fff;
+      background: #222222; padding: 3px 9px; border-radius: 3px; user-select: none; }
+    #divider .side.left  { right: 10px; }
+    #divider .side.right { left: 10px; }
+
     /* ---- Hover box ---- */
     #tooltip {
       position: absolute; pointer-events: none; z-index: 2; display: none;
@@ -63,7 +80,13 @@
 </head>
 
 <body>
-  <div id="map"></div>
+  <div id="map-left"></div>
+  <div id="map-right"></div>
+  <div id="divider">
+    <div class="side left">&#9664; Poverty (IPM)</div>
+    <div class="handle">&#10094;&#10095;</div>
+    <div class="side right">Public safety (PUB) &#9654;</div>
+  </div>
   <div id="legend"></div>
   <div id="tooltip"></div>
 
@@ -75,18 +98,19 @@
     const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
     const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
-    const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3), from CR_seizures.xlsx
-    const LOCATIONS_URL   = "../data/locations.geojson";                // locations (map 2), from CR_locations.xlsx
+    const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3)
+    const LOCATIONS_URL   = "../data/locations.geojson";                // locations (map 2)
     const CONFLICT_URL    = "../data/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
                                                                          // grouped into ~25 km cells (events, deaths, weight)
-    const CANTONS_URL     = "../data/cantons.geojson";                  // cantons with "ipm" and "pub" (map 4)
-
-    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
-    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
+    const CANTONS_URL     = "../data/cantons.geojson";                  // 84 cantons with "ipm" and "pub",
+                                                                         // made by scripts/make_cantons.py
 
     // Area to show at start: from southern Mexico to Ecuador / Colombia (same as map 3).
     // The map zooms to fit this box, whatever the size of the panel.
     const START_BOUNDS = [[-100, -3], [-64, 23]];   // [west, south], [east, north]
+
+    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
+    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
 
     const FLOW_TYPES = [
       { key: "drugs",   label: "Drugs",   color: "#8b0000" },
@@ -113,71 +137,110 @@
     };
 
     // ------------------------------------------------------------------
-    // II. Basemap: ocean (background), land (fill), borders (line)
+    // II. Two identical basemaps (left and right), kept in step
     // ------------------------------------------------------------------
-    const map = new maplibregl.Map({
-      container: "map",
-      bounds: START_BOUNDS,
-      renderWorldCopies: false,
-      style: {
-        version: 8,
-        glyphs: FONTS_URL,
-        sources: {
-          countries: {
-            type: "geojson",
-            data: COUNTRIES_URL,
-            attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
-          },
-          labels: { type: "geojson", data: LABELS_URL }
-        },
-        layers: [
-          { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
-          { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
-          { id: "borders", type: "line", source: "countries",
-            paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
-
-          // Country names: spaced capitals, appear when zoomed in enough (min_zoom from Natural Earth)
-          { id: "country-labels", type: "symbol", source: "labels",
-            filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
-            layout: {
-              "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
-              "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
-              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
-              "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
+    function makeMap(container) {
+      return new maplibregl.Map({
+        container,
+        bounds: START_BOUNDS,
+        renderWorldCopies: false,
+        style: {
+          version: 8,
+          glyphs: FONTS_URL,
+          sources: {
+            countries: {
+              type: "geojson",
+              data: COUNTRIES_URL,
+              attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
             },
-            paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+            labels: { type: "geojson", data: LABELS_URL }
           },
+          layers: [
+            { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+            { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+            { id: "borders", type: "line", source: "countries",
+              paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
 
-          // City names: smaller, grey, more appear as you zoom in
-          { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
-            filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
-            layout: {
-              "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
-              "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
-              "symbol-sort-key": ["get", "rank"]
+            // Country names: spaced capitals, appear when zoomed in enough (min_zoom from Natural Earth)
+            { id: "country-labels", type: "symbol", source: "labels",
+              filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+              layout: {
+                "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
+                "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
+                "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
+                "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
+              },
+              paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
             },
-            paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
-          }
-        ]
-      }
-    });
 
-    // Controls: zoom + compass, and a "home" button
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+            // City names: smaller, grey, more appear as you zoom in
+            { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+              filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+              layout: {
+                "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+                "symbol-sort-key": ["get", "rank"]
+              },
+              paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+            }
+          ]
+        }
+      });
+    }
+
+    const left  = makeMap("map-left");
+    const right = makeMap("map-right");
+    const maps  = [left, right];
+
+    // When one map moves, move the other to exactly the same view
+    let syncing = false;
+    maps.forEach(m => m.on("move", () => {
+      if (syncing) return;
+      syncing = true;
+      const other = m === left ? right : left;
+      other.jumpTo({ center: m.getCenter(), zoom: m.getZoom(), bearing: m.getBearing(), pitch: m.getPitch() });
+      syncing = false;
+    }));
+
+    // Controls (zoom, compass, home) on both maps, so they are there whichever side shows
     class HomeControl {
-      onAdd(map) {
+      constructor(map) { this.map = map; }
+      onAdd() {
         const div = document.createElement("div");
         div.className = "maplibregl-ctrl maplibregl-ctrl-group";
         div.innerHTML = '<button type="button" title="Back to start" style="font-size:16px">&#8962;</button>';
-        div.querySelector("button").onclick = () => map.fitBounds(START_BOUNDS);
+        div.querySelector("button").onclick = () => this.map.fitBounds(START_BOUNDS);
         return div;
       }
       onRemove() {}
     }
-    map.addControl(new HomeControl(), "top-left");
+    maps.forEach(m => {
+      m.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+      m.addControl(new HomeControl(m), "top-left");
+    });
 
     // ------------------------------------------------------------------
-    // III. Geometry helpers: bend each straight line into an arc
+    // III. The divider: drag it to show more of the left or the right map
+    // ------------------------------------------------------------------
+    const divider = document.getElementById("divider");
+    let dividerShare = 0.5;                       // where the divider is, as a share of the width
+    function setDivider(x) {
+      x = Math.max(0, Math.min(window.innerWidth, x));
+      dividerShare = x / window.innerWidth;
+      divider.style.left = x + "px";
+      document.getElementById("map-right").style.clipPath = `inset(0 0 0 ${x}px)`;
+    }
+    divider.addEventListener("pointerdown", e => {
+      divider.setPointerCapture(e.pointerId);
+      const move = ev => setDivider(ev.clientX);
+      divider.addEventListener("pointermove", move);
+      divider.addEventListener("pointerup", () => divider.removeEventListener("pointermove", move), { once: true });
+    });
+    window.addEventListener("resize", () => setDivider(dividerShare * window.innerWidth));
+    setDivider(window.innerWidth / 2);
+
+    // ------------------------------------------------------------------
+    // IV. Geometry helpers: bend each straight line into an arc
     //      (done in Web Mercator, so arcs look smooth on the flat map)
     // ------------------------------------------------------------------
     const R = 6378137;
@@ -210,22 +273,31 @@
     }
 
     // ------------------------------------------------------------------
-    // IV. Load flows + seizures and draw them
+    // V. Load all layers and draw them on both maps
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
     let showSeizures = true;
-    const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
     let showConflict = true;
-    let cantonLayer = null;        // which canton indicator is shown: null, "ipm" or "pub"
+    const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
-    map.on("load", async () => {
-      const [flows, seizures, conflict, cantons, locations] = await Promise.all([
+    // Colour each canton by the class its value falls in
+    function classColor(ind) {
+      const expr = ["step", ["get", ind.field], ind.colors[0]];
+      ind.breaks.forEach((b, i) => expr.push(b, ind.colors[i + 1]));
+      return expr;
+    }
+
+    const loaded = m => new Promise(res => m.loaded() ? res() : m.on("load", res));
+
+    (async () => {
+      const [cantons, flows, seizures, locations, conflict] = await Promise.all([
+        fetch(CANTONS_URL).then(r => r.json()),
         fetch(CONNECTIONS_URL).then(r => r.json()),
         fetch(SEIZURES_URL).then(r => r.json()),
+        fetch(LOCATIONS_URL).then(r => r.json()),
         fetch(CONFLICT_URL).then(r => r.json()),
-        fetch(CANTONS_URL).then(r => r.json()),
-        fetch(LOCATIONS_URL).then(r => r.json())
+        loaded(left), loaded(right)
       ]);
 
       // Bend each flow into an arc, with an arrowhead at the destination
@@ -237,109 +309,89 @@
         heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
       });
 
-      map.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
-      map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
-      map.addSource("seizures", { type: "geojson", data: seizures });
-      map.addSource("locations", { type: "geojson", data: locations });
-      map.addSource("cantons", { type: "geojson", data: cantons,
-        attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
-      map.addSource("conflict", { type: "geojson", data: conflict,
-        attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
-      map.addImage("arrow", arrowImage(), { sdf: true });
+      [[left, INDICATORS.ipm], [right, INDICATORS.pub]].forEach(([m, ind]) => {
+        m.addSource("cantons", { type: "geojson", data: cantons,
+          attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
+        m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
+        m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+        m.addSource("seizures", { type: "geojson", data: seizures });
+        m.addSource("locations", { type: "geojson", data: locations });
+        m.addSource("conflict", { type: "geojson", data: conflict,
+          attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
+        m.addImage("arrow", arrowImage(), { sdf: true });
 
-      // Cantons (hidden at start; picked in the legend): coloured by class, under the conflict heatmap, borders and names
-      map.addLayer({ id: "cantons", type: "fill", source: "cantons",
-        layout: { visibility: "none" }, paint: { "fill-opacity": 0.92 } }, "borders");
-      map.addLayer({ id: "canton-lines", type: "line", source: "cantons",
-        layout: { visibility: "none" }, paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
+        // Cantons: coloured by class, thin light outlines, under the borders and names
+        m.addLayer({ id: "cantons", type: "fill", source: "cantons",
+          paint: { "fill-color": classColor(ind), "fill-opacity": 0.92 } }, "borders");
+        m.addLayer({ id: "canton-lines", type: "line", source: "cantons",
+          paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
 
-      // UCDP conflict events as a heatmap, under the place names and the flows.
-      // Each ~25 km cell is weighted by its number of events ("events").
-      // (The intensity is scaled so the colours stay readable at every zoom.)
-      map.addLayer({
-        id: "conflict", type: "heatmap", source: "conflict",
-        paint: {
-          "heatmap-weight": ["get", "events"],
-          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
-          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
-          "heatmap-opacity": 0.85,
-          "heatmap-color": [
-            "interpolate", ["linear"], ["heatmap-density"],
-            0,    "rgba(0, 0, 0, 0)",
-            0.1,  CONFLICT_RAMP[0],
-            0.3,  CONFLICT_RAMP[1],
-            0.55, CONFLICT_RAMP[2],
-            0.8,  CONFLICT_RAMP[3],
-            1,    CONFLICT_RAMP[4]
-          ]
-        }
-      }, "country-labels");
+        // UCDP conflict events as a heatmap, under the place names and the flows.
+        // Each ~25 km cell is weighted by its number of events ("events").
+        // (The intensity is scaled so the colours stay readable at every zoom.)
+        m.addLayer({
+          id: "conflict", type: "heatmap", source: "conflict",
+          paint: {
+            "heatmap-weight": ["get", "events"],
+            "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
+            "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
+            "heatmap-opacity": 0.85,
+            "heatmap-color": [
+              "interpolate", ["linear"], ["heatmap-density"],
+              0,    "rgba(0, 0, 0, 0)",
+              0.1,  CONFLICT_RAMP[0],
+              0.3,  CONFLICT_RAMP[1],
+              0.55, CONFLICT_RAMP[2],
+              0.8,  CONFLICT_RAMP[3],
+              1,    CONFLICT_RAMP[4]
+            ]
+          }
+        }, "country-labels");
 
-      // Flow lines (curved, solid)
-      map.addLayer({
-        id: "flows", type: "line", source: "flows",
-        layout: { "line-cap": "round" },
-        paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 }
-      });
-      map.addLayer({
-        id: "heads", type: "symbol", source: "heads",
-        layout: {
-          "icon-image": "arrow", "icon-size": 0.5,
-          "icon-rotate": ["get", "angle"], "icon-rotation-alignment": "map",
-          "icon-allow-overlap": true, "icon-ignore-placement": true
-        },
-        paint: { "icon-color": colorExpr }
-      });
+        // Flows (curved, with arrowheads), then locations, then seizures on top
+        m.addLayer({ id: "flows", type: "line", source: "flows", layout: { "line-cap": "round" },
+          paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 } });
+        m.addLayer({ id: "heads", type: "symbol", source: "heads",
+          layout: { "icon-image": "arrow", "icon-size": 0.5, "icon-rotate": ["get", "angle"],
+                    "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true },
+          paint: { "icon-color": colorExpr } });
+        // Locations (as in map 2): dark grey dots with a white ring,
+        // size = location type (trafficking hubs bigger than single-flow sites)
+        m.addLayer({
+          id: "locations", type: "circle", source: "locations",
+          paint: {
+            "circle-color": "#5f5f5f",
+            "circle-radius": ["interpolate", ["linear"], ["zoom"],
+              3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
+              8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
+            "circle-stroke-color": "#ffffff",
+            "circle-stroke-width": 1.2
+          }
+        });
 
-      // Locations (as in map 2): dark grey dots with a white ring,
-      // size = location type (trafficking hubs bigger than single-flow sites)
-      map.addLayer({
-        id: "locations", type: "circle", source: "locations",
-        paint: {
-          "circle-color": "#5f5f5f",
-          "circle-radius": ["interpolate", ["linear"], ["zoom"],
-            3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
-            8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 1.2
-        }
-      });
+        m.addLayer({ id: "seizures", type: "circle", source: "seizures",
+          paint: { "circle-color": "#ffffff",
+                   "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
+                   "circle-stroke-color": "#222222", "circle-stroke-width": 1 } });
 
-      // Seizures on top: white dots (thin dark outline) that grow a little as you zoom in
-      map.addLayer({
-        id: "seizures", type: "circle", source: "seizures",
-        paint: {
-          "circle-color": "#ffffff",
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
-          "circle-stroke-color": "#222222",
-          "circle-stroke-width": 1,
-          "circle-opacity": 1
-        }
+        setupTooltip(m);
       });
 
       buildLegend();
-      setupTooltip();
-    });
+    })();
 
     // ------------------------------------------------------------------
-    // V. Legend: click to hide / show
+    // VI. Legend: seizures, locations, conflict, the two canton indicators, flows
     // ------------------------------------------------------------------
     function applyFilters() {
       const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
-      map.setFilter("flows", f);
-      map.setFilter("heads", f);
-      map.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
-      map.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
-      map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
-      ["cantons", "canton-lines"].forEach(l => map.setLayoutProperty(l, "visibility", cantonLayer ? "visible" : "none"));
-      if (cantonLayer) map.setPaintProperty("cantons", "fill-color", classColor(INDICATORS[cantonLayer]));
-    }
-
-    // Colour each canton by the class its value falls in
-    function classColor(ind) {
-      const expr = ["step", ["get", ind.field], ind.colors[0]];
-      ind.breaks.forEach((b, i) => expr.push(b, ind.colors[i + 1]));
-      return expr;
+      maps.forEach(m => {
+        m.setFilter("flows", f);
+        m.setFilter("heads", f);
+        m.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
+        m.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
+        m.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
+      });
     }
 
     function legendItem(html, onToggle) {
@@ -381,22 +433,10 @@
       conflictItem.style.display = "block";
       legend.appendChild(conflictItem);
 
-      // Cantons: pick one indicator at a time (click again to hide it)
-      legend.insertAdjacentHTML("beforeend", "<h4>Cantons (Costa Rica)</h4>");
-      const cantonItems = {};
-      ["ipm", "pub"].forEach(key => {
-        const ind = INDICATORS[key];
-        const item = legendItem(`<div style="width:100%"><span>${ind.name}</span>${stepsHtml(ind)}</div>`, () => {
-          cantonLayer = cantonLayer === key ? null : key;
-          Object.entries(cantonItems).forEach(([k, el]) => el.classList.toggle("off", k !== cantonLayer));
-          applyFilters();
-          return cantonLayer === key;
-        });
-        item.style.display = "block";
-        item.classList.add("off");                 // hidden at start
-        cantonItems[key] = item;
-        legend.appendChild(item);
-      });
+      // Cantons: poverty on the left of the divider, public safety on the right
+      legend.insertAdjacentHTML("beforeend",
+        `<h4>&#9664; Left: ${INDICATORS.ipm.title}</h4>` + stepsHtml(INDICATORS.ipm) +
+        `<h4>Right &#9654;: ${INDICATORS.pub.title}</h4>` + stepsHtml(INDICATORS.pub));
 
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
@@ -406,59 +446,53 @@
         }));
       });
 
-      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Click to hide / show</div>');
+      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Drag the divider to compare<br>Click to hide / show</div>');
     }
 
     // ------------------------------------------------------------------
-    // VI. Hover boxes: one for seizures, one for flows
+    // VII. Hover boxes: seizures, locations, flows, and cantons (both values)
     // ------------------------------------------------------------------
-    function setupTooltip() {
+    function setupTooltip(m) {
       const tip = document.getElementById("tooltip");
       const row = (label, v) => v ? `<div><span class="label">${label}:</span> ${v}</div>` : "";
       const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+      const on = (e, layer) => m.queryRenderedFeatures(e.point, { layers: [layer] }).length > 0;
 
-      function show(e, html) {
-        map.getCanvas().style.cursor = "pointer";
+      function show(e, html, pointer = true) {
+        m.getCanvas().style.cursor = pointer ? "pointer" : "";
         tip.style.display = "block";
         tip.style.left = (e.point.x + 12) + "px";
         tip.style.top = (e.point.y + 12) + "px";
         tip.innerHTML = html;
       }
-      function hide() {
-        map.getCanvas().style.cursor = "";
-        tip.style.display = "none";
-      }
+      function hide() { m.getCanvas().style.cursor = ""; tip.style.display = "none"; }
 
-      map.on("mousemove", "seizures", e => {
+      m.on("mousemove", "seizures", e => {
         const p = e.features[0].properties;
         show(e, seizureInfo(p));
       });
 
-      map.on("mousemove", "flows", e => {
-        // seizure dots sit on top: if the mouse is on one, show that instead
-        if (map.queryRenderedFeatures(e.point, { layers: ["seizures", "locations"] }).length) return;
+      m.on("mousemove", "locations", e => {
+        if (on(e, "seizures")) return;              // seizure dots sit on top
+        show(e, locationInfo(e.features[0].properties));
+      });
+
+      m.on("mousemove", "flows", e => {
+        if (on(e, "seizures") || on(e, "locations")) return;   // dots sit on top
         const p = e.features[0].properties;
         show(e, flowInfo(p));
       });
 
-      map.on("mousemove", "cantons", e => {
-        if (map.queryRenderedFeatures(e.point, { layers: ["seizures", "locations", "flows"] }).length) return;
+      m.on("mousemove", "cantons", e => {
+        if (on(e, "seizures") || on(e, "locations") || on(e, "flows")) return;   // dots and flows win
         const p = e.features[0].properties;
-        show(e, `<b>${p.canton}</b>` +
+        show(e,
+          `<b>${p.canton}</b>` +
           row(INDICATORS.ipm.name, p.ipm.toFixed(3)) +
-          row(INDICATORS.pub.name, p.pub.toFixed(3)));
-        map.getCanvas().style.cursor = "";
+          row(INDICATORS.pub.name, p.pub.toFixed(3)), false);
       });
 
-      map.on("mouseleave", "cantons", hide);
-      map.on("mousemove", "locations", e => {
-        if (map.queryRenderedFeatures(e.point, { layers: ["seizures"] }).length) return;   // seizures sit on top
-        show(e, locationInfo(e.features[0].properties));
-      });
-
-      map.on("mouseleave", "locations", hide);
-      map.on("mouseleave", "seizures", hide);
-      map.on("mouseleave", "flows", hide);
+      ["seizures", "locations", "flows", "cantons"].forEach(l => m.on("mouseleave", l, hide));
     }
   </script>
 </body>
