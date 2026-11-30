@@ -32,7 +32,7 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
-     .dot { width: 8px; height: 8px; margin: 0 6px; border-radius: 50%; background: transparent; border: 2px solid #e6e6e6; flex-shrink: 0; }
+     .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
@@ -42,7 +42,7 @@
     #tooltip {
       position: absolute; pointer-events: none; z-index: 2; display: none;
       background: #fff; color: #000; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.45;
-      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 290px;
+      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 320px;
     }
     #tooltip b { display: block; margin-bottom: 4px; font-size: 13px; }
     #tooltip .label { color: #777; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
@@ -85,6 +85,18 @@
       { key: "weapons", label: "Weapons", color: "#ff7a00" },
       { key: "other",   label: "Other",   color: "#6a1b9a" }
     ];
+
+    // Seizure hover box: every column of CR_seizures.csv except longitude / latitude, in this order
+    const SEIZURE_FIELDS = [
+      ["case", "Case"], ["ID_loc_uniq", "Location ID"], ["ID_priogrid", "PRIO-GRID cell"],
+      ["location_level", "Location level"], ["location_type", "Location type"], ["location_role", "Location role"],
+      ["location_actors", "Actors"], ["flow_type", "Flow type"], ["flow_specific", "Seized"],
+      ["border_proximity", "Border proximity"], ["border_proximity_50km", "Within 50 km of a border"],
+      ["border_proximity_100km", "Within 100 km of a border"], ["source", "Source ref."]
+    ];
+    const yesNo = v => v === "1" ? "Yes" : v === "0" ? "No" : v;
+    const seizureHtml = p => `<b>Seizure: ${p.location}</b>` + SEIZURE_FIELDS.map(([k, label]) =>
+      `<div><span class="label">${label}:</span> ${(k.startsWith("border_proximity_") ? yesNo(p[k]) : p[k]) || "–"}</div>`).join("");
 
     const css = getComputedStyle(document.documentElement);
     const COLORS = {
@@ -259,14 +271,14 @@
         paint: { "icon-color": colorExpr }
       });
 
-      // Seizures on top: white dots that grow a little as you zoom in
+      // Seizures on top: white dots (thin dark outline) that grow a little as you zoom in
       map.addLayer({
         id: "seizures", type: "circle", source: "seizures",
         paint: {
-          "circle-color": "rgba(0, 0, 0, 0)",
+          "circle-color": "#ffffff",
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
-          "circle-stroke-color": "#4a2511",
-          "circle-stroke-width": 1.8,
+          "circle-stroke-color": "#222222",
+          "circle-stroke-width": 1,
           "circle-opacity": 1
         }
       });
@@ -343,13 +355,7 @@
 
       map.on("mousemove", "seizures", e => {
         const p = e.features[0].properties;
-        show(e,
-          `<b>Seizure: ${p.location}</b>` +
-          row("Flow type", p.flow_type.split(";").map(s => cap(s.trim())).join(", ")) +
-          row("Seized", p.flow_specific) +
-          row("Location role", cap(p.location_role)) +
-          row("Actors", p.location_actors) +
-          row("Source ref.", p.source));
+        show(e, seizureHtml(p));
       });
 
       map.on("mousemove", "flows", e => {

@@ -89,7 +89,7 @@
     // ------------------------------------------------------------------
     // I. Data files (all in this repo, no external services)
     // ------------------------------------------------------------------
-    const CONNECTIONS_URL = "../data/connections.geojson";               // origin -> destination arcs
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from CR_Unique_connections.csv
     const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
     const FOCUS_ISO3      = "CRI";                                        // country to outline
     const LABELS_URL      = "../../data/world-labels.geojson";           // country, city and sea names (Natural Earth)
@@ -290,11 +290,11 @@
         tooltip.style.left = (e.point.x + 12) + "px";
         tooltip.style.top = (e.point.y + 12) + "px";
         tooltip.innerHTML =
-          `<b>${p.FROM_location || "?"} &rarr; ${p.TO_location || "?"}</b>` +
+          `<b>${p.from_location || "?"} &rarr; ${p.to_location || "?"}</b>` +
           row("Illicit flow type", p.flow_type ? capitalise(p.flow_type) : "") +
           row("Illicit flow description", p.flow_specific) +
-          row("Mode of transport", p.transportation_mode) +
-          row("Means of transport", p.means_of_transport);
+          row("Mode of transport", p.transportation_mode ? capitalise(p.transportation_mode) : "") +
+          row("Means of transport", p.transportation_mode_specific);
       });
       map.on("mouseleave", "animated-line", () => {
         map.getCanvas().style.cursor = "";
