@@ -33,7 +33,6 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
-     .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
     .steps { display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 2px 0 2px; }
     .steps div { flex: 1; }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
@@ -93,7 +92,6 @@
     const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
     const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
-    const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3)
     const CANTONS_URL     = "../data/cantons.geojson";                  // 84 cantons with "ipm" and "pub",
                                                                          // made by scripts/make_cantons.py
 
@@ -261,10 +259,9 @@
     }
 
     // ------------------------------------------------------------------
-    // V. Load cantons, flows and seizures, and draw them on both maps
+    // V. Load cantons and flows, and draw them on both maps
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
-    let showSeizures = true;
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     // Colour each canton by the class its value falls in
@@ -277,10 +274,9 @@
     const loaded = m => new Promise(res => m.loaded() ? res() : m.on("load", res));
 
     (async () => {
-      const [cantons, flows, seizures] = await Promise.all([
+      const [cantons, flows] = await Promise.all([
         fetch(CANTONS_URL).then(r => r.json()),
         fetch(CONNECTIONS_URL).then(r => r.json()),
-        fetch(SEIZURES_URL).then(r => r.json()),
         loaded(left), loaded(right)
       ]);
 
@@ -298,7 +294,6 @@
           attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
         m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
         m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
-        m.addSource("seizures", { type: "geojson", data: seizures });
         m.addImage("arrow", arrowImage(), { sdf: true });
 
         // Cantons: coloured by class, thin light outlines, under the borders and names
@@ -307,17 +302,13 @@
         m.addLayer({ id: "canton-lines", type: "line", source: "cantons",
           paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
 
-        // Flows (curved, with arrowheads), then seizures on top
+        // Flows (curved, with arrowheads)
         m.addLayer({ id: "flows", type: "line", source: "flows", layout: { "line-cap": "round" },
           paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 } });
         m.addLayer({ id: "heads", type: "symbol", source: "heads",
           layout: { "icon-image": "arrow", "icon-size": 0.5, "icon-rotate": ["get", "angle"],
                     "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true },
           paint: { "icon-color": colorExpr } });
-        m.addLayer({ id: "seizures", type: "circle", source: "seizures",
-          paint: { "circle-color": "#ffffff",
-                   "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
-                   "circle-stroke-color": "#222222", "circle-stroke-width": 1 } });
 
         setupTooltip(m);
       });
@@ -326,14 +317,13 @@
     })();
 
     // ------------------------------------------------------------------
-    // VI. Legend: the two canton indicators, then click-to-hide seizures and flows
+    // VI. Legend: the two canton indicators, then click-to-hide flows
     // ------------------------------------------------------------------
     function applyFilters() {
       const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
       maps.forEach(m => {
         m.setFilter("flows", f);
         m.setFilter("heads", f);
-        m.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
       });
     }
 
@@ -358,11 +348,6 @@
         `<h4>&#9664; Left: ${INDICATORS.ipm.title}</h4>` + stepsHtml(INDICATORS.ipm) +
         `<h4>Right &#9654;: ${INDICATORS.pub.title}</h4>` + stepsHtml(INDICATORS.pub));
 
-      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
-      legend.appendChild(legendItem('<div class="dot"></div><span>Seizure location</span>', () => {
-        showSeizures = !showSeizures; applyFilters(); return showSeizures;
-      }));
-
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
         legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
@@ -375,7 +360,7 @@
     }
 
     // ------------------------------------------------------------------
-    // VII. Hover boxes: seizures, flows, and cantons (both values)
+    // VII. Hover boxes: flows, and cantons (both values)
     // ------------------------------------------------------------------
     function setupTooltip(m) {
       const tip = document.getElementById("tooltip");
@@ -392,19 +377,13 @@
       }
       function hide() { m.getCanvas().style.cursor = ""; tip.style.display = "none"; }
 
-      m.on("mousemove", "seizures", e => {
-        const p = e.features[0].properties;
-        show(e, seizureInfo(p));
-      });
-
       m.on("mousemove", "flows", e => {
-        if (on(e, "seizures")) return;              // seizure dots sit on top
         const p = e.features[0].properties;
         show(e, flowInfo(p));
       });
 
       m.on("mousemove", "cantons", e => {
-        if (on(e, "seizures") || on(e, "flows")) return;   // flows and seizures win
+        if (on(e, "flows")) return;                 // flows win
         const p = e.features[0].properties;
         show(e,
           `<b>${p.canton}</b>` +
@@ -412,7 +391,7 @@
           row(INDICATORS.pub.name, p.pub.toFixed(3)), false);
       });
 
-      ["seizures", "flows", "cantons"].forEach(l => m.on("mouseleave", l, hide));
+      ["flows", "cantons"].forEach(l => m.on("mouseleave", l, hide));
     }
   </script>
 </body>
