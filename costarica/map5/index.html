@@ -8,6 +8,7 @@
   <!-- MapLibre (open source), shared copy in /vendor -->
   <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
   <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../shared/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Basemap colours (same as maps 2 and 3) ---- */
@@ -69,7 +70,7 @@
     const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
     const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
-    const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3), made from CR_seizures.csv
+    const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3), from CR_seizures.xlsx
     const CANTONS_URL     = "../data/cantons.geojson";                  // cantons with "ipm" and "pub" (map 4)
 
     // Area to show at start: from southern Mexico to Ecuador / Colombia (same as map 3).
@@ -92,18 +93,6 @@
              breaks: [0.70, 0.82, 0.89, 0.95], min: 0.60, max: 0.99,
              colors: ["#dcd6ec", "#b6a9d6", "#8f7bbd", "#6a4ea3", "#45207f"] }    // light lavender -> deep purple
     };
-
-    // Seizure hover box: every column of CR_seizures.csv except longitude / latitude, in this order
-    const SEIZURE_FIELDS = [
-      ["case", "Case"], ["ID_loc_uniq", "Location ID"], ["ID_priogrid", "PRIO-GRID cell"],
-      ["location_level", "Location level"], ["location_type", "Location type"], ["location_role", "Location role"],
-      ["location_actors", "Actors"], ["flow_type", "Flow type"], ["flow_specific", "Seized"],
-      ["border_proximity", "Border proximity"], ["border_proximity_50km", "Within 50 km of a border"],
-      ["border_proximity_100km", "Within 100 km of a border"], ["source", "Source ref."]
-    ];
-    const yesNo = v => v === "1" ? "Yes" : v === "0" ? "No" : v;
-    const seizureHtml = p => `<b>Seizure: ${p.location}</b>` + SEIZURE_FIELDS.map(([k, label]) =>
-      `<div><span class="label">${label}:</span> ${(k.startsWith("border_proximity_") ? yesNo(p[k]) : p[k]) || "–"}</div>`).join("");
 
     const css = getComputedStyle(document.documentElement);
     const COLORS = {
@@ -215,7 +204,7 @@
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
     let showSeizures = true;
     let cantonLayer = null;        // which canton indicator is shown: null, "ipm" or "pub"
-    const colorExpr = ["match", ["get", "flow_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
+    const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     map.on("load", async () => {
       const [flows, seizures, cantons] = await Promise.all([
@@ -282,7 +271,7 @@
     // V. Legend: click to hide / show
     // ------------------------------------------------------------------
     function applyFilters() {
-      const f = ["in", ["get", "flow_type"], ["literal", [...activeFlows]]];
+      const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
       map.setFilter("flows", f);
       map.setFilter("heads", f);
       map.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
@@ -369,21 +358,14 @@
 
       map.on("mousemove", "seizures", e => {
         const p = e.features[0].properties;
-        show(e, seizureHtml(p));
+        show(e, seizureInfo(p));
       });
 
       map.on("mousemove", "flows", e => {
         // seizure dots sit on top: if the mouse is on one, show that instead
         if (map.queryRenderedFeatures(e.point, { layers: ["seizures"] }).length) return;
         const p = e.features[0].properties;
-        show(e,
-          `<b>${p.from_location || "?"} &rarr; ${p.to_location || "?"}</b>` +
-          row("Flow type", cap(p.flow_type)) +
-          row("Description", p.flow_specific) +
-          row("Mode of transport", cap(p.transportation_mode)) +
-          row("Means of transport", p.transportation_mode_specific) +
-          row("Actors", p.from_location_actors) +
-          row("Source ref.", p.source));
+        show(e, flowInfo(p));
       });
 
       map.on("mousemove", "cantons", e => {

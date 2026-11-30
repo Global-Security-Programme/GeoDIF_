@@ -8,6 +8,7 @@
   <!-- MapLibre (open source), shared copy in /vendor -->
   <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
   <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../shared/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Basemap colours, picked from the Esri version ---- */
@@ -31,13 +32,17 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    #legend h4 + h4, .legend-item + h4 { margin-top: 10px; }
+    .dot { border-radius: 50%; border: 1.5px solid #ffffff; background: #9a9a9a; flex-shrink: 0; }
+    .dot.big { width: 11px; height: 11px; margin: 0 5px; }
+    .dot.small { width: 7px; height: 7px; margin: 0 7px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
     /* ---- Hover box ---- */
     #tooltip {
       position: absolute; pointer-events: none; z-index: 2; display: none;
       background: #fff; color: #000; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.45;
-      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 290px;
+      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 320px;
     }
     #tooltip b { display: block; margin-bottom: 4px; font-size: 13px; }
     #tooltip .label { color: #777; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
@@ -63,7 +68,9 @@
     const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";   // Natural Earth, public domain
     const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
     const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
-    const CONNECTIONS_URL = "../data/connections_unique.geojson";          // made by make_map_data.py
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";       // from CR_Unique_connections.xlsx
+    const LOCATIONS_URL   = "../data/locations.geojson";                // from CR_locations.xlsx
+                                                                         // (both made by scripts/make_map_data.py)
     const START_VIEW = { center: [-30, 28], zoom: 1.7 };                   // Americas + Europe in view
 
     // Flow types: legend order, colour and label
@@ -180,13 +187,17 @@
     }
 
     // ------------------------------------------------------------------
-    // IV. Load the connections and draw them
+    // IV. Load the connections and locations, and draw them
     // ------------------------------------------------------------------
     const active = new Set(FLOW_TYPES.map(t => t.key));
-    const colorExpr = ["match", ["get", "flow_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
+    const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
+    const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     map.on("load", async () => {
-      const data = await fetch(CONNECTIONS_URL).then(r => r.json());
+      const [data, locations] = await Promise.all([
+        fetch(CONNECTIONS_URL).then(r => r.json()),
+        fetch(LOCATIONS_URL).then(r => r.json())
+      ]);
 
       const lines = [], heads = [];
       data.features.forEach(f => {
@@ -215,17 +226,36 @@
         paint: { "icon-color": colorExpr }
       });
 
+      // Locations on top: colour = flow type ("drugs; weapons" = drugs colour with an orange ring),
+      // size = location type (trafficking hubs bigger than single-flow sites)
+      map.addSource("locations", { type: "geojson", data: locations });
+      const typeColor = t => FLOW_TYPES.find(x => x.key === t).color;
+      map.addLayer({
+        id: "locations", type: "circle", source: "locations",
+        paint: {
+          "circle-color": ["match", ["get", "_type"],
+            "drugs; weapons", typeColor("drugs"),
+            ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#9a9a9a"],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"],
+            3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
+            8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
+          "circle-stroke-color": ["match", ["get", "_type"], "drugs; weapons", typeColor("weapons"), "#ffffff"],
+          "circle-stroke-width": ["match", ["get", "_type"], "drugs; weapons", 2, 1.2]
+        }
+      });
+
       buildLegend();
       setupTooltip();
     });
 
     // ------------------------------------------------------------------
-    // V. Legend: click a type to hide / show it
+    // V. Legend: click a flow type or location type to hide / show it
     // ------------------------------------------------------------------
     function applyFilter() {
-      const f = ["in", ["get", "flow_type"], ["literal", [...active]]];
+      const f = ["in", ["get", "_type"], ["literal", [...active]]];
       map.setFilter("flows", f);
       map.setFilter("heads", f);
+      map.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
     }
 
     function buildLegend() {
@@ -241,31 +271,54 @@
         };
         legend.appendChild(item);
       });
-      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Click to hide / show</div>');
+
+      // Locations: one item per location type (dot size)
+      legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
+      [["trafficking hub", "Trafficking hub", "big"], ["single-flow site", "Single-flow site", "small"]].forEach(([key, label, size]) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<div class="dot ${size}"></div><span>${label}</span>`;
+        item.onclick = () => {
+          activeLocTypes.has(key) ? activeLocTypes.delete(key) : activeLocTypes.add(key);
+          item.classList.toggle("off", !activeLocTypes.has(key));
+          applyFilter();
+        };
+        legend.appendChild(item);
+      });
+      legend.insertAdjacentHTML("beforeend",
+        '<div class="legend-note">Dot colour = flow type<br>Orange ring = drugs and weapons<br>Click to hide / show</div>');
     }
 
     // ------------------------------------------------------------------
-    // VI. Hover box with the details of each flow
+    // VI. Hover boxes: every column of the spreadsheets (see ../shared/info.js)
     // ------------------------------------------------------------------
     function setupTooltip() {
       const tip = document.getElementById("tooltip");
       const row = (label, v) => v ? `<div><span class="label">${label}:</span> ${v}</div>` : "";
       const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
 
-      map.on("mousemove", "flows", e => {
+      map.on("mousemove", "locations", e => {
         const p = e.features[0].properties;
         map.getCanvas().style.cursor = "pointer";
         tip.style.display = "block";
         tip.style.left = (e.point.x + 12) + "px";
         tip.style.top = (e.point.y + 12) + "px";
-        tip.innerHTML =
-          `<b>${p.from_location || "?"} &rarr; ${p.to_location || "?"}</b>` +
-          row("Flow type", cap(p.flow_type)) +
-          row("Description", p.flow_specific) +
-          row("Mode of transport", cap(p.transportation_mode)) +
-          row("Means of transport", p.transportation_mode_specific) +
-          row("Actors", p.from_location_actors) +
-          row("Source ref.", p.source);
+        tip.innerHTML = locationInfo(p);
+      });
+      map.on("mouseleave", "locations", () => {
+        map.getCanvas().style.cursor = "";
+        tip.style.display = "none";
+      });
+
+      map.on("mousemove", "flows", e => {
+        // location dots sit on top: if the mouse is on one, show that instead
+        if (map.queryRenderedFeatures(e.point, { layers: ["locations"] }).length) return;
+        const p = e.features[0].properties;
+        map.getCanvas().style.cursor = "pointer";
+        tip.style.display = "block";
+        tip.style.left = (e.point.x + 12) + "px";
+        tip.style.top = (e.point.y + 12) + "px";
+        tip.innerHTML = flowInfo(p);
       });
       map.on("mouseleave", "flows", () => {
         map.getCanvas().style.cursor = "";
@@ -273,7 +326,6 @@
       });
     }
 
-    // Still to add in a later step: the UCDP conflict layer (2015-2025).
   </script>
 </body>
 </html>

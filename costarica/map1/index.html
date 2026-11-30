@@ -10,6 +10,7 @@
        no access token and no paid tile service. -->
   <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
   <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../shared/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Colours, in one place so every map in the series can share them ---- */
@@ -89,7 +90,7 @@
     // ------------------------------------------------------------------
     // I. Data files (all in this repo, no external services)
     // ------------------------------------------------------------------
-    const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from CR_Unique_connections.csv
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from CR_Unique_connections.xlsx
     const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
     const FOCUS_ISO3      = "CRI";                                        // country to outline
     const LABELS_URL      = "../../data/world-labels.geojson";           // country, city and sea names (Natural Earth)
@@ -198,7 +199,7 @@
     let allTypes = [];
 
     function buildLineColorExpression() {
-      const expr = ["match", ["get", "flow_type"]];
+      const expr = ["match", ["get", "_type"]];
       allTypes.forEach(t => expr.push(t, colorMap[t]));
       expr.push("#ffffff");
       return expr;
@@ -207,7 +208,7 @@
     function buildLineFilter() {
       if (activeTypes.size === 0) return ["==", "1", "0"];
       if (activeTypes.size === allTypes.length) return null;
-      return ["in", ["get", "flow_type"], ["literal", [...activeTypes]]];
+      return ["in", ["get", "_type"], ["literal", [...activeTypes]]];
     }
 
     function applyFilter() {
@@ -251,7 +252,7 @@
       // Flow types present in the data, sorted by ORDER
       const typesSet = new Set();
       data.features.forEach(f => {
-        const t = f.properties && f.properties.flow_type;
+        const t = f.properties && f.properties._type;
         if (t) typesSet.add(t.toLowerCase());
       });
       allTypes = [...typesSet].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
@@ -289,12 +290,7 @@
         tooltip.style.display = "block";
         tooltip.style.left = (e.point.x + 12) + "px";
         tooltip.style.top = (e.point.y + 12) + "px";
-        tooltip.innerHTML =
-          `<b>${p.from_location || "?"} &rarr; ${p.to_location || "?"}</b>` +
-          row("Illicit flow type", p.flow_type ? capitalise(p.flow_type) : "") +
-          row("Illicit flow description", p.flow_specific) +
-          row("Mode of transport", p.transportation_mode ? capitalise(p.transportation_mode) : "") +
-          row("Means of transport", p.transportation_mode_specific);
+        tooltip.innerHTML = flowInfo(p);
       });
       map.on("mouseleave", "animated-line", () => {
         map.getCanvas().style.cursor = "";
