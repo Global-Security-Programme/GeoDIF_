@@ -34,6 +34,7 @@
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
     #legend h4 + h4, .legend-item + h4 { margin-top: 10px; }
     .dot { border-radius: 50%; border: 1.5px solid #ffffff; background: #9a9a9a; flex-shrink: 0; }
+    .legend-item small { font-size: 11px; color: #cccccc; }
     .dot.big { width: 11px; height: 11px; margin: 0 5px; }
     .dot.small { width: 7px; height: 7px; margin: 0 7px; }
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
@@ -262,7 +263,7 @@
         paint: { "icon-color": colorExpr }
       });
 
-      // Locations on top: colour = flow type ("drugs; weapons" = drugs colour with an orange ring),
+      // Locations on top: colour = flow type ("drugs; weapons" shown in the drugs colour),
       // size = location type (trafficking hubs bigger than single-flow sites)
       map.addSource("locations", { type: "geojson", data: locations });
       const typeColor = t => FLOW_TYPES.find(x => x.key === t).color;
@@ -275,8 +276,8 @@
           "circle-radius": ["interpolate", ["linear"], ["zoom"],
             3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
             8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
-          "circle-stroke-color": ["match", ["get", "_type"], "drugs; weapons", typeColor("weapons"), "#ffffff"],
-          "circle-stroke-width": ["match", ["get", "_type"], "drugs; weapons", 2, 1.2]
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1.2
         }
       });
 
@@ -324,7 +325,7 @@
 
       // Locations: one item per location type (dot size)
       legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
-      [["trafficking hub", "Trafficking hub", "big"], ["single-flow site", "Single-flow site", "small"]].forEach(([key, label, size]) => {
+      [["trafficking hub", "Trafficking hub<br><small>(drugs and arms trafficking)</small>", "big"], ["single-flow site", "Single-flow site", "small"]].forEach(([key, label, size]) => {
         const item = document.createElement("div");
         item.className = "legend-item";
         item.innerHTML = `<div class="dot ${size}"></div><span>${label}</span>`;
@@ -336,7 +337,7 @@
         legend.appendChild(item);
       });
       legend.insertAdjacentHTML("beforeend",
-        '<div class="legend-note">Dot colour = flow type<br>Orange ring = both drugs and<br>weapons trafficked here<br>Click to hide / show</div>');
+        '<div class="legend-note">Dot colour = flow type<br>Click to hide / show</div>');
     }
 
     // ------------------------------------------------------------------
