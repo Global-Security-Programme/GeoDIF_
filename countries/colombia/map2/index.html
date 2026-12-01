@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Costa Rica: Types of Illicit Flows</title>
+  <title>Colombia: Types of Illicit Flows</title>
 
   <!-- MapLibre (open source), shared copy in /vendor -->
-  <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
-  <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
-  <script src="../shared/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Basemap colours, picked from the Esri version ---- */
@@ -36,6 +36,7 @@
     .dot { border-radius: 50%; border: 1.5px solid #ffffff; background: #5f5f5f; flex-shrink: 0; }
     .dot.big { width: 11px; height: 11px; margin: 0 5px; }
     .dot.small { width: 7px; height: 7px; margin: 0 7px; }
+    .dot.approx { width: 5px; height: 5px; margin: 0 8px; border-width: 1px; opacity: .6; }
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
@@ -68,13 +69,13 @@
     // ------------------------------------------------------------------
     // I. Settings
     // ------------------------------------------------------------------
-    const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";   // Natural Earth, public domain
-    const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
-    const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
-    const CONNECTIONS_URL = "../data/connections_unique.geojson";       // from CR_Unique_connections.xlsx
-    const LOCATIONS_URL   = "../data/locations.geojson";                // from CR_locations.xlsx
+    const COUNTRIES_URL   = "../../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";       // from Colombia_map_unique_connections.csv
+    const LOCATIONS_URL   = "../data/locations.geojson";                // from Colombia_map_locations.csv
                                                                          // (both made by scripts/make_map_data.py)
-    const CONFLICT_URL    = "../data/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
+    const CONFLICT_URL    = "../../../shared/conflict/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
                                                                          // grouped into ~25 km cells (events, deaths, weight)
 
     // Brown ramp for conflict events: light (fewer events) -> dark (more events)
@@ -85,8 +86,8 @@
     // Flow types: legend order, colour and label
     const FLOW_TYPES = [
       { key: "drugs",   label: "Drugs",   color: "#8b0000" },  // dark red, as in the Esri map
-      { key: "weapons", label: "Weapons", color: "#ff7a00" },  // orange
-      { key: "other",   label: "Other",   color: "#6a1b9a" }   // purple (timber, gold, wildlife, etc.)
+      { key: "weapons", label: "Weapons", color: "#ff7a00" }   // orange
+      // "other" (purple, #6a1b9a) left out: no such flows in the Colombia data
     ];
 
     const css = getComputedStyle(document.documentElement);
@@ -198,8 +199,17 @@
     // ------------------------------------------------------------------
     // IV. Load the connections, locations and UCDP conflict data, and draw them
     // ------------------------------------------------------------------
+    // Location types: legend label, dot size, and which "Location type" values belong to each.
+    // Colombia has two types not in the Costa Rica data: "route location" (1 point, drawn like a
+    // single-flow site) and "insufficient geographical accuracy" (country/department-level points,
+    // drawn as small faint dots so they are visible but not mistaken for precise places).
+    const LOC_TYPES = [
+      { label: "Trafficking hub",      size: "big",    keys: ["trafficking hub"] },
+      { label: "Single-flow site",     size: "small",  keys: ["single-flow site", "route location"] },
+      { label: "Approximate location", size: "approx", keys: ["insufficient geographical accuracy"] }
+    ];
     const active = new Set(FLOW_TYPES.map(t => t.key));
-    const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
+    const activeLocTypes = new Set(LOC_TYPES.flatMap(t => t.keys));
     let showConflict = true;
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
@@ -270,10 +280,12 @@
         paint: {
           "circle-color": "#5f5f5f",
           "circle-radius": ["interpolate", ["linear"], ["zoom"],
-            3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
-            8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
+            3, ["match", ["get", "Location type"], "trafficking hub", 4, "insufficient geographical accuracy", 2, 2.5],
+            8, ["match", ["get", "Location type"], "trafficking hub", 8, "insufficient geographical accuracy", 3.5, 5]],
+          "circle-opacity": ["match", ["get", "Location type"], "insufficient geographical accuracy", 0.6, 1],
           "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 1.2
+          "circle-stroke-width": ["match", ["get", "Location type"], "insufficient geographical accuracy", 0.8, 1.2],
+          "circle-stroke-opacity": ["match", ["get", "Location type"], "insufficient geographical accuracy", 0.6, 1]
         }
       });
 
@@ -321,13 +333,14 @@
 
       // Locations: one item per location type (dot size)
       legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
-      [["trafficking hub", "Trafficking hub", "big"], ["single-flow site", "Single-flow site", "small"]].forEach(([key, label, size]) => {
+      LOC_TYPES.forEach(({ label, size, keys }) => {
         const item = document.createElement("div");
         item.className = "legend-item";
         item.innerHTML = `<div class="dot ${size}"></div><span>${label}</span>`;
         item.onclick = () => {
-          activeLocTypes.has(key) ? activeLocTypes.delete(key) : activeLocTypes.add(key);
-          item.classList.toggle("off", !activeLocTypes.has(key));
+          const on = activeLocTypes.has(keys[0]);
+          keys.forEach(k => on ? activeLocTypes.delete(k) : activeLocTypes.add(k));
+          item.classList.toggle("off", on);
           applyFilter();
         };
         legend.appendChild(item);

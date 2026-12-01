@@ -1,5 +1,5 @@
 // ----------------------------------------------------------------------
-// Hover-box text, shared by all Costa Rica maps.
+// Hover-box text, shared by the maps of every country (loaded from shared/js/info.js).
 // Shows every column of the spreadsheet, with its column name in Title Case, in
 // spreadsheet order. Coordinates are not in the map files, and fields
 // starting with "_" are for the map itself (e.g. "_type" for colours).
@@ -23,7 +23,9 @@ function infoHtml(title, p, skip = []) {
   return `<b>${title}</b>` + rows.join("");
 }
 
-// One per data file: the title line, then all other columns
+// One per data file: the title line, then all other columns.
+// The seizures place column is "Seizure location" in Costa Rica and "Location" in Colombia:
+// whichever the table has becomes the title.
 const flowInfo     = p => infoHtml(`${p["From"] || "?"} &rarr; ${p["To"] || "?"}`, p, ["From", "To"]);
 const locationInfo = p => infoHtml(p["Location"], p, ["Location"]);
-const seizureInfo  = p => infoHtml(`Seizure: ${p["Seizure location"]}`, p, ["Seizure location"]);
+const seizureInfo  = p => infoHtml(`Seizure: ${p["Seizure location"] || p["Location"]}`, p, ["Seizure location", "Location"]);

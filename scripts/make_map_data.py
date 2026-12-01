@@ -1,24 +1,36 @@
 """
-Turn the three GeoDIF spreadsheets for Costa Rica into the GeoJSON files the maps read.
+Turn a country's three GeoDIF tables into the GeoJSON files its maps read.
 
-  CR_Unique_connections.csv  -> connections_unique.geojson   (flows: maps 1, 2, 3, 4, 5)
-  CR_locations.xlsx          -> locations.geojson            (locations: map 2)
-  CR_seizures.xlsx           -> seizures.geojson             (seizures: maps 3, 4, 5)
+  <connections table> -> connections_unique.geojson   (flows: maps 1-5)
+  <locations table>   -> locations.geojson            (locations: maps 2, 5)
+  <seizures table>    -> seizures.geojson             (seizures: maps 3-5)
 
 Every column is kept for the hover boxes, with the spreadsheet's own column
 names, except the coordinates (they become the position on the map).
 One extra field, "_type", is the flow type in lower case: the maps colour by it.
 
-Run from the repo root:   python scripts/make_map_data.py
-Needs: openpyxl  (uv pip install openpyxl)
+Run from the repo root, naming the country folder:
+    python scripts/make_map_data.py costarica
+    python scripts/make_map_data.py colombia
+Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
+
+To add a country: put its tables in countries/<name>/data/ and add one entry to COUNTRIES.
 """
 import csv
 import json
-import openpyxl
+import sys
 
-DATA = "costarica/data/"
+# I. Countries: the three input tables of each (.csv or .xlsx) ---------------
+COUNTRIES = {
+    "costarica": {"connections": "CR_Unique_connections.csv",
+                  "locations":   "CR_locations.xlsx",
+                  "seizures":    "CR_seizures.xlsx"},
+    "colombia":  {"connections": "Colombia_map_unique_connections.csv",
+                  "locations":   "Colombia_map_locations.csv",
+                  "seizures":    "Colombia_map_seizures.csv"},
+}
 
-# I. Helpers ---------------------------------------------------------------
+# II. Helpers ----------------------------------------------------------------
 def read_csv(path):
     """CSV as a list of dicts. Works for UTF-8 files and for Excel's Windows encoding."""
     raw = open(path, "rb").read()
@@ -29,27 +41,31 @@ def read_csv(path):
     rows = [r for r in csv.DictReader(text.splitlines()) if any((v or "").strip() for v in r.values())]
     return [{k.strip(): v for k, v in r.items()} for r in rows]
 
-def read_table(path):
-    return read_csv(path) if path.lower().endswith(".csv") else read_xlsx(path)
-
 def read_xlsx(path):
     """First sheet as a list of dicts, skipping empty rows."""
+    import openpyxl
     ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
     rows = [r for r in ws.iter_rows(values_only=True) if any(v not in (None, "") for v in r)]
     header = [str(h).strip() for h in rows[0]]
     return [dict(zip(header, r)) for r in rows[1:]]
 
+def read_table(path):
+    return read_csv(path) if path.lower().endswith(".csv") else read_xlsx(path)
+
 YES_NO_COLUMNS = {"Within 50 km of a border", "Within 100 km of a border"}
 
 def clean(col, value):
-    """Text for the hover box: no hard spaces, 0/1 shown as No/Yes, empty -> ''."""
+    """Text for the hover box: no hard spaces, 0/1 shown as No/Yes, empty or R's "NA" -> ''."""
     if value is None:
         return ""
-    if col in YES_NO_COLUMNS and str(value).strip() in ("0", "1"):
-        return "Yes" if str(value).strip() == "1" else "No"
     if isinstance(value, float) and value.is_integer():
         value = int(value)
-    return str(value).replace("\xa0", " ").strip()
+    value = str(value).replace("\xa0", " ").strip()
+    if value == "NA":
+        return ""
+    if col in YES_NO_COLUMNS and value in ("0", "1"):
+        return "Yes" if value == "1" else "No"
+    return value
 
 def number(value):
     try:
@@ -57,19 +73,27 @@ def number(value):
     except (TypeError, ValueError):
         return None
 
-def write(features, name):
-    with open(DATA + name, "w", encoding="utf-8") as f:
-        json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False)
-    print(f"{len(features):4d} features -> {DATA + name}")
+def get(row, name):
+    """Column value, ignoring upper/lower case in the column name
+    (Colombia writes from_latitude and From_longitude, Costa Rica From_latitude)."""
+    for k, v in row.items():
+        if k.lower() == name.lower():
+            return v
+    return None
 
-# II. Points: locations and seizures ---------------------------------------
-def points(xlsx, out):
+def write(features, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False)
+    print(f"{len(features):4d} features -> {path}")
+
+# III. Points: locations and seizures ----------------------------------------
+def points(src, out):
     features, skipped = [], []
-    for row in read_table(DATA + xlsx):
-        lon, lat = number(row.get("longitude")), number(row.get("latitude"))
+    for row in read_table(src):
+        lon, lat = number(get(row, "longitude")), number(get(row, "latitude"))
         if None in (lon, lat):
             skipped.append(row); continue
-        props = {k: clean(k, v) for k, v in row.items() if k not in ("longitude", "latitude")}
+        props = {k: clean(k, v) for k, v in row.items() if k.lower() not in ("longitude", "latitude")}
         props["_type"] = props.get("Illicit flow type", "").lower()
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "Point", "coordinates": [lon, lat]}})
@@ -77,17 +101,17 @@ def points(xlsx, out):
     if skipped:
         print("     skipped (no coordinates):", [clean("", next(iter(r.values()))) for r in skipped])
 
-# III. Lines: connections ----------------------------------------------------
-COORDS = ("From_latitude", "From_longitude", "To_latitude", "To_longitude")
+# IV. Lines: connections -------------------------------------------------------
+COORDS = ("from_latitude", "from_longitude", "to_latitude", "to_longitude")
 
-def connections(xlsx, out):
+def connections(src, out):
     features, skipped = [], []
-    for row in read_table(DATA + xlsx):
-        a = (number(row["From_longitude"]), number(row["From_latitude"]))
-        b = (number(row["To_longitude"]), number(row["To_latitude"]))
+    for row in read_table(src):
+        a = (number(get(row, "From_longitude")), number(get(row, "From_latitude")))
+        b = (number(get(row, "To_longitude")), number(get(row, "To_latitude")))
         if None in a or None in b:
             skipped.append(f'{clean("", row["From"])} -> {clean("", row["To"])}'); continue
-        props = {k: clean(k, v) for k, v in row.items() if k not in COORDS}
+        props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
         props["_type"] = props["Illicit flow type"].lower()
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
@@ -95,7 +119,13 @@ def connections(xlsx, out):
     if skipped:
         print("     skipped (missing coordinates):", "; ".join(skipped))
 
+# V. Run ----------------------------------------------------------------------
 if __name__ == "__main__":
-    connections("CR_Unique_connections.csv", "connections_unique.geojson")
-    points("CR_locations.xlsx", "locations.geojson")
-    points("CR_seizures.xlsx", "seizures.geojson")
+    if len(sys.argv) != 2 or sys.argv[1] not in COUNTRIES:
+        sys.exit("Usage: python scripts/make_map_data.py <country>   (one of: " + ", ".join(COUNTRIES) + ")")
+    country = sys.argv[1]
+    files = COUNTRIES[country]
+    data = f"countries/{country}/data/"
+    connections(data + files["connections"], data + "connections_unique.geojson")
+    points(data + files["locations"], data + "locations.geojson")
+    points(data + files["seizures"], data + "seizures.geojson")

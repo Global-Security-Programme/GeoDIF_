@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Costa Rica: Socioeconomic and Security Correlates</title>
+  <title>Costa Rica: Integrated Data Map</title>
 
   <!-- MapLibre (open source), shared copy in /vendor -->
-  <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
-  <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
-  <script src="../shared/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Basemap colours (same as maps 2 and 3) ---- */
@@ -33,8 +33,14 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+     .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
     .steps { display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 2px 0 2px; }
     .steps div { flex: 1; }
+    .ldot { border-radius: 50%; border: 1.5px solid #ffffff; background: #5f5f5f; flex-shrink: 0; }
+    .ldot.big { width: 11px; height: 11px; margin: 0 5px; }
+    .ldot.small { width: 7px; height: 7px; margin: 0 7px; }
+    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
+                 background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
@@ -88,15 +94,23 @@
     // ------------------------------------------------------------------
     // I. Settings
     // ------------------------------------------------------------------
-    const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";   // Natural Earth, public domain
-    const LABELS_URL      = "../../data/world-labels.geojson";          // country + city names (Natural Earth)
-    const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+    const COUNTRIES_URL   = "../../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
+    const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3)
+    const LOCATIONS_URL   = "../data/locations.geojson";                // locations (map 2)
+    const CONFLICT_URL    = "../../../shared/conflict/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
+                                                                         // grouped into ~25 km cells (events, deaths, weight)
     const CANTONS_URL     = "../data/cantons.geojson";                  // 84 cantons with "ipm" and "pub",
-                                                                         // made by scripts/make_cantons.py
+                                                                         // made by scripts/make_cantons_costarica.py
 
-    // Area to show at start: Costa Rica. The map zooms to fit this box.
-    const START_BOUNDS = [[-86.0, 8.0], [-82.5, 11.25]];   // [west, south], [east, north]
+    // Area to show at start: from southern Mexico to Ecuador / Colombia (same as map 3).
+    // The map zooms to fit this box, whatever the size of the panel.
+    const START_BOUNDS = [[-100, -3], [-64, 23]];   // [west, south], [east, north]
+
+    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
+    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
 
     const FLOW_TYPES = [
       { key: "drugs",   label: "Drugs",   color: "#8b0000" },
@@ -259,9 +273,12 @@
     }
 
     // ------------------------------------------------------------------
-    // V. Load cantons and flows, and draw them on both maps
+    // V. Load all layers and draw them on both maps
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
+    let showSeizures = true;
+    let showConflict = true;
+    const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     // Colour each canton by the class its value falls in
@@ -274,9 +291,12 @@
     const loaded = m => new Promise(res => m.loaded() ? res() : m.on("load", res));
 
     (async () => {
-      const [cantons, flows] = await Promise.all([
+      const [cantons, flows, seizures, locations, conflict] = await Promise.all([
         fetch(CANTONS_URL).then(r => r.json()),
         fetch(CONNECTIONS_URL).then(r => r.json()),
+        fetch(SEIZURES_URL).then(r => r.json()),
+        fetch(LOCATIONS_URL).then(r => r.json()),
+        fetch(CONFLICT_URL).then(r => r.json()),
         loaded(left), loaded(right)
       ]);
 
@@ -294,6 +314,10 @@
           attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
         m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
         m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+        m.addSource("seizures", { type: "geojson", data: seizures });
+        m.addSource("locations", { type: "geojson", data: locations });
+        m.addSource("conflict", { type: "geojson", data: conflict,
+          attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
         m.addImage("arrow", arrowImage(), { sdf: true });
 
         // Cantons: coloured by class, thin light outlines, under the borders and names
@@ -302,13 +326,53 @@
         m.addLayer({ id: "canton-lines", type: "line", source: "cantons",
           paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
 
-        // Flows (curved, with arrowheads)
+        // UCDP conflict events as a heatmap, under the place names and the flows.
+        // Each ~25 km cell is weighted by its number of events ("events").
+        // (The intensity is scaled so the colours stay readable at every zoom.)
+        m.addLayer({
+          id: "conflict", type: "heatmap", source: "conflict",
+          paint: {
+            "heatmap-weight": ["get", "events"],
+            "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
+            "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
+            "heatmap-opacity": 0.85,
+            "heatmap-color": [
+              "interpolate", ["linear"], ["heatmap-density"],
+              0,    "rgba(0, 0, 0, 0)",
+              0.1,  CONFLICT_RAMP[0],
+              0.3,  CONFLICT_RAMP[1],
+              0.55, CONFLICT_RAMP[2],
+              0.8,  CONFLICT_RAMP[3],
+              1,    CONFLICT_RAMP[4]
+            ]
+          }
+        }, "country-labels");
+
+        // Flows (curved, with arrowheads), then locations, then seizures on top
         m.addLayer({ id: "flows", type: "line", source: "flows", layout: { "line-cap": "round" },
           paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 } });
         m.addLayer({ id: "heads", type: "symbol", source: "heads",
           layout: { "icon-image": "arrow", "icon-size": 0.5, "icon-rotate": ["get", "angle"],
                     "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true },
           paint: { "icon-color": colorExpr } });
+        // Locations (as in map 2): dark grey dots with a white ring,
+        // size = location type (trafficking hubs bigger than single-flow sites)
+        m.addLayer({
+          id: "locations", type: "circle", source: "locations",
+          paint: {
+            "circle-color": "#5f5f5f",
+            "circle-radius": ["interpolate", ["linear"], ["zoom"],
+              3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
+              8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
+            "circle-stroke-color": "#ffffff",
+            "circle-stroke-width": 1.2
+          }
+        });
+
+        m.addLayer({ id: "seizures", type: "circle", source: "seizures",
+          paint: { "circle-color": "#ffffff",
+                   "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
+                   "circle-stroke-color": "#222222", "circle-stroke-width": 1 } });
 
         setupTooltip(m);
       });
@@ -317,13 +381,16 @@
     })();
 
     // ------------------------------------------------------------------
-    // VI. Legend: the two canton indicators, then click-to-hide flows
+    // VI. Legend: seizures, locations, conflict, the two canton indicators, flows
     // ------------------------------------------------------------------
     function applyFilters() {
       const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
       maps.forEach(m => {
         m.setFilter("flows", f);
         m.setFilter("heads", f);
+        m.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
+        m.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
+        m.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
       });
     }
 
@@ -344,6 +411,29 @@
     function buildLegend() {
       const legend = document.getElementById("legend");
 
+      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
+      legend.appendChild(legendItem('<div class="dot"></div><span>Seizure location</span>', () => {
+        showSeizures = !showSeizures; applyFilters(); return showSeizures;
+      }));
+
+      // Locations: one item per location type (dot size)
+      legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
+      [["trafficking hub", "Trafficking hub", "big"], ["single-flow site", "Single-flow site", "small"]].forEach(([key, label, size]) => {
+        legend.appendChild(legendItem(`<div class="ldot ${size}"></div><span>${label}</span>`, () => {
+          activeLocTypes.has(key) ? activeLocTypes.delete(key) : activeLocTypes.add(key);
+          applyFilters(); return activeLocTypes.has(key);
+        }));
+      });
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Conflict events<br>UCDP (2015–2025)</h4>");
+      // The colour bar itself is the on/off switch for the conflict layer
+      const conflictItem = legendItem('<div><div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div></div>', () => {
+        showConflict = !showConflict; applyFilters(); return showConflict;
+      });
+      conflictItem.style.display = "block";
+      legend.appendChild(conflictItem);
+
+      // Cantons: poverty on the left of the divider, public safety on the right
       legend.insertAdjacentHTML("beforeend",
         `<h4>&#9664; Left: ${INDICATORS.ipm.title}</h4>` + stepsHtml(INDICATORS.ipm) +
         `<h4>Right &#9654;: ${INDICATORS.pub.title}</h4>` + stepsHtml(INDICATORS.pub));
@@ -360,7 +450,7 @@
     }
 
     // ------------------------------------------------------------------
-    // VII. Hover boxes: flows, and cantons (both values)
+    // VII. Hover boxes: seizures, locations, flows, and cantons (both values)
     // ------------------------------------------------------------------
     function setupTooltip(m) {
       const tip = document.getElementById("tooltip");
@@ -377,13 +467,24 @@
       }
       function hide() { m.getCanvas().style.cursor = ""; tip.style.display = "none"; }
 
+      m.on("mousemove", "seizures", e => {
+        const p = e.features[0].properties;
+        show(e, seizureInfo(p));
+      });
+
+      m.on("mousemove", "locations", e => {
+        if (on(e, "seizures")) return;              // seizure dots sit on top
+        show(e, locationInfo(e.features[0].properties));
+      });
+
       m.on("mousemove", "flows", e => {
+        if (on(e, "seizures") || on(e, "locations")) return;   // dots sit on top
         const p = e.features[0].properties;
         show(e, flowInfo(p));
       });
 
       m.on("mousemove", "cantons", e => {
-        if (on(e, "flows")) return;                 // flows win
+        if (on(e, "seizures") || on(e, "locations") || on(e, "flows")) return;   // dots and flows win
         const p = e.features[0].properties;
         show(e,
           `<b>${p.canton}</b>` +
@@ -391,7 +492,7 @@
           row(INDICATORS.pub.name, p.pub.toFixed(3)), false);
       });
 
-      ["flows", "cantons"].forEach(l => m.on("mouseleave", l, hide));
+      ["seizures", "locations", "flows", "cantons"].forEach(l => m.on("mouseleave", l, hide));
     }
   </script>
 </body>

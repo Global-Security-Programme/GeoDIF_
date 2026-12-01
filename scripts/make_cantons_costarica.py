@@ -1,5 +1,5 @@
 """
-Build costarica/data/cantons.geojson for maps 4 and 5.
+Build countries/costarica/data/cantons.geojson for maps 4 and 5.
 
 Joins the canton indicators (canton_map.csv: Multidimensional Poverty Index
 and Public Safety Index) to Costa Rica's canton boundaries.
@@ -9,18 +9,18 @@ That file still has 83 cantons: it predates Monteverde (canton since 2021,
 split off from Puntarenas). So we cut the old Monte Verde district (ADM3)
 out of Puntarenas and add it back as its own canton -> 84 cantons, as in the CSV.
 
-Run from the repo root:   python scripts/make_cantons.py
+Run from the repo root:   python scripts/make_cantons_costarica.py
 Needs: shapely  (uv pip install shapely)
 """
 import csv, json, unicodedata
 from shapely import set_precision
 from shapely.geometry import shape, mapping, MultiPolygon, Polygon
 
-SRC        = "costarica/data/src/"
+SRC        = "countries/costarica/data/src/"
 CANTONS    = SRC + "geoBoundaries-CRI-ADM2_simplified.geojson"
 MONTEVERDE = SRC + "geoBoundaries-CRI-ADM3_MonteVerde.geojson"
-VALUES     = "costarica/data/canton_map.csv"
-OUT        = "costarica/data/cantons.geojson"
+VALUES     = "countries/costarica/data/canton_map.csv"
+OUT        = "countries/costarica/data/cantons.geojson"
 
 # I. Helpers ---------------------------------------------------------------
 def key(name):

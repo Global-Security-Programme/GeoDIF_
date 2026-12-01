@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colombia: Seizures</title>
+
+  <!-- MapLibre (open source), shared copy in /vendor -->
+  <script src="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+
+  <style>
+    /* ---- Basemap colours (same as map 2) ---- */
+    :root {
+      --ocean: #132f55;   /* deep navy sea (same as map 1) */
+      --land: #3e5a55;    /* dark green-grey land */
+      --border: #b98a96;  /* muted pink borders */
+    }
+
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--ocean); }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+    /* ---- Legend (bottom left) ---- */
+    #legend {
+      position: absolute; bottom: 30px; left: 12px; z-index: 1;
+      background: #222222;  /* dark legend box */ color: #ffffff;
+      padding: 14px 18px; border-radius: 6px;
+      font-family: Arial, sans-serif; font-size: 13px; min-width: 150px;
+    }
+    #legend h4 { margin: 10px 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    #legend h4:first-child { margin-top: 0; }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
+    .legend-item.off { opacity: .35; }
+    .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+     .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
+    .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
+    .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
+
+    /* ---- Hover box ---- */
+    #tooltip {
+      position: absolute; pointer-events: none; z-index: 2; display: none;
+      background: #fff; color: #000; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.45;
+      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 320px;
+    }
+    #tooltip b { display: block; margin-bottom: 4px; font-size: 13px; }
+    #tooltip .label { color: #777; font-size: 11px; }
+
+    /* ---- Credits box (bottom right): dark, like the legend ---- */
+    .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: #222222 !important; color: #ffffff; }
+    .maplibregl-ctrl-attrib a { color: #cccccc !important; }
+    .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style> * { font-family: "EB Garamond", Garamond, Georgia, serif !important; } </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <div id="legend"></div>
+  <div id="tooltip"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // I. Settings
+    // ------------------------------------------------------------------
+    const COUNTRIES_URL   = "../../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (same file as map 2)
+    const SEIZURES_URL    = "../data/seizures.geojson";                 // made from Colombia_map_seizures.csv by scripts/make_map_data.py
+
+
+    // Area to show at start: Colombia, the Caribbean and the eastern Pacific
+    // (where the maritime seizures are). The map zooms to fit this box, whatever the size of the panel.
+    // One seizure near the Canary Islands is outside it: zoom out to see it.
+    const START_BOUNDS = [[-112, -6], [-62, 26]];   // [west, south], [east, north]
+
+    const FLOW_TYPES = [
+      { key: "drugs",   label: "Drugs",   color: "#8b0000" },
+      { key: "weapons", label: "Weapons", color: "#ff7a00" }
+      // "other" (purple, #6a1b9a) left out: no such flows in the Colombia data
+    ];
+
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      ocean:  css.getPropertyValue("--ocean").trim(),
+      land:   css.getPropertyValue("--land").trim(),
+      border: css.getPropertyValue("--border").trim()
+    };
+
+    // ------------------------------------------------------------------
+    // II. Basemap: ocean (background), land (fill), borders (line)
+    // ------------------------------------------------------------------
+    const map = new maplibregl.Map({
+      container: "map",
+      bounds: START_BOUNDS,
+      renderWorldCopies: false,
+      style: {
+        version: 8,
+        glyphs: FONTS_URL,
+        sources: {
+          countries: {
+            type: "geojson",
+            data: COUNTRIES_URL,
+            attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
+          },
+          labels: { type: "geojson", data: LABELS_URL }
+        },
+        layers: [
+          { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+          { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+          { id: "borders", type: "line", source: "countries",
+            paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
+
+          // Country names: spaced capitals, appear when zoomed in enough (min_zoom from Natural Earth)
+          { id: "country-labels", type: "symbol", source: "labels",
+            filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+            layout: {
+              "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
+              "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
+              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
+              "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
+            },
+            paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+          },
+
+          // City names: smaller, grey, more appear as you zoom in
+          { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+            filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+            layout: {
+              "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+              "symbol-sort-key": ["get", "rank"]
+            },
+            paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+          }
+        ]
+      }
+    });
+
+    // Controls: zoom + compass, and a "home" button
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+    class HomeControl {
+      onAdd(map) {
+        const div = document.createElement("div");
+        div.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        div.innerHTML = '<button type="button" title="Back to start" style="font-size:16px">&#8962;</button>';
+        div.querySelector("button").onclick = () => map.fitBounds(START_BOUNDS);
+        return div;
+      }
+      onRemove() {}
+    }
+    map.addControl(new HomeControl(), "top-left");
+
+    // ------------------------------------------------------------------
+    // III. Geometry helpers: bend each straight line into an arc
+    //      (done in Web Mercator, so arcs look smooth on the flat map)
+    // ------------------------------------------------------------------
+    const R = 6378137;
+    const toMerc = ([lon, lat]) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+
+    function arc(from, to, bend = 0.25, steps = 48) {
+      const a = toMerc(from), b = toMerc(to);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const c = [mx - dy * bend, my + dx * bend];          // control point, pushed sideways
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+      }
+      // direction of the last bit of the arc = which way the arrowhead points
+      const p = pts[steps - 1], q = pts[steps];
+      const angle = Math.atan2(q[0] - p[0], q[1] - p[1]) * 180 / Math.PI;
+      return { coords: pts.map(toLonLat), angle };
+    }
+
+    function arrowImage() {
+      const s = 24, cv = document.createElement("canvas");
+      cv.width = cv.height = s;
+      const g = cv.getContext("2d");
+      g.fillStyle = "#000";
+      g.beginPath(); g.moveTo(s / 2, 2); g.lineTo(s - 4, s - 3); g.lineTo(4, s - 3); g.closePath(); g.fill();
+      return g.getImageData(0, 0, s, s);
+    }
+
+    // ------------------------------------------------------------------
+    // IV. Load flows + seizures and draw them
+    // ------------------------------------------------------------------
+    const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
+    let showSeizures = true;
+    const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
+
+    map.on("load", async () => {
+      const [flows, seizures] = await Promise.all([
+        fetch(CONNECTIONS_URL).then(r => r.json()),
+        fetch(SEIZURES_URL).then(r => r.json())
+      ]);
+
+      // Bend each flow into an arc, with an arrowhead at the destination
+      const lines = [], heads = [];
+      flows.features.forEach(f => {
+        const [from, to] = f.geometry.coordinates;
+        const { coords, angle } = arc(from, to);
+        lines.push({ type: "Feature", properties: f.properties, geometry: { type: "LineString", coordinates: coords } });
+        heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
+      });
+
+      map.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
+      map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+      map.addSource("seizures", { type: "geojson", data: seizures });
+      map.addImage("arrow", arrowImage(), { sdf: true });
+
+      // Flow lines (curved, solid)
+      map.addLayer({
+        id: "flows", type: "line", source: "flows",
+        layout: { "line-cap": "round" },
+        paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 }
+      });
+      map.addLayer({
+        id: "heads", type: "symbol", source: "heads",
+        layout: {
+          "icon-image": "arrow", "icon-size": 0.5,
+          "icon-rotate": ["get", "angle"], "icon-rotation-alignment": "map",
+          "icon-allow-overlap": true, "icon-ignore-placement": true
+        },
+        paint: { "icon-color": colorExpr }
+      });
+
+      // Seizures on top: white dots (thin dark outline) that grow a little as you zoom in
+      map.addLayer({
+        id: "seizures", type: "circle", source: "seizures",
+        paint: {
+          "circle-color": "#ffffff",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
+          "circle-stroke-color": "#222222",
+          "circle-stroke-width": 1,
+          "circle-opacity": 1
+        }
+      });
+
+      buildLegend();
+      setupTooltip();
+    });
+
+    // ------------------------------------------------------------------
+    // V. Legend: click to hide / show
+    // ------------------------------------------------------------------
+    function applyFilters() {
+      const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
+      map.setFilter("flows", f);
+      map.setFilter("heads", f);
+      map.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
+    }
+
+    function legendItem(html, onToggle) {
+      const item = document.createElement("div");
+      item.className = "legend-item";
+      item.innerHTML = html;
+      item.onclick = () => item.classList.toggle("off", !onToggle());
+      return item;
+    }
+
+    function buildLegend() {
+      const legend = document.getElementById("legend");
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
+      legend.appendChild(legendItem('<div class="dot"></div><span>Seizure location</span>', () => {
+        showSeizures = !showSeizures; applyFilters(); return showSeizures;
+      }));
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
+      FLOW_TYPES.forEach(t => {
+        legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
+          activeFlows.has(t.key) ? activeFlows.delete(t.key) : activeFlows.add(t.key);
+          applyFilters(); return activeFlows.has(t.key);
+        }));
+      });
+
+      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Click to hide / show</div>');
+    }
+
+    // ------------------------------------------------------------------
+    // VI. Hover boxes: one for seizures, one for flows
+    // ------------------------------------------------------------------
+    function setupTooltip() {
+      const tip = document.getElementById("tooltip");
+      const row = (label, v) => v ? `<div><span class="label">${label}:</span> ${v}</div>` : "";
+      const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+
+      function show(e, html) {
+        map.getCanvas().style.cursor = "pointer";
+        tip.style.display = "block";
+        tip.style.left = (e.point.x + 12) + "px";
+        tip.style.top = (e.point.y + 12) + "px";
+        tip.innerHTML = html;
+      }
+      function hide() {
+        map.getCanvas().style.cursor = "";
+        tip.style.display = "none";
+      }
+
+      map.on("mousemove", "seizures", e => {
+        const p = e.features[0].properties;
+        show(e, seizureInfo(p));
+      });
+
+      map.on("mousemove", "flows", e => {
+        // seizure dots sit on top: if the mouse is on one, show that instead
+        if (map.queryRenderedFeatures(e.point, { layers: ["seizures"] }).length) return;
+        const p = e.features[0].properties;
+        show(e, flowInfo(p));
+      });
+
+      map.on("mouseleave", "seizures", hide);
+      map.on("mouseleave", "flows", hide);
+    }
+  </script>
+</body>
+</html>

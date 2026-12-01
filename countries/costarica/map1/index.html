@@ -8,9 +8,9 @@
   <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
        A copy lives in this repo under /vendor, so the page needs no CDN,
        no access token and no paid tile service. -->
-  <script src="../../vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
-  <link href="../../vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
-  <script src="../shared/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Colours, in one place so every map in the series can share them ---- */
@@ -91,10 +91,10 @@
     // I. Data files (all in this repo, no external services)
     // ------------------------------------------------------------------
     const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from CR_Unique_connections.xlsx
-    const COUNTRIES_URL   = "../../data/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
+    const COUNTRIES_URL   = "../../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
     const FOCUS_ISO3      = "CRI";                                        // country to outline
-    const LABELS_URL      = "../../data/world-labels.geojson";           // country, city and sea names (Natural Earth)
-    const FONTS_URL       = new URL("../../fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
+    const LABELS_URL      = "../../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
+    const FONTS_URL       = new URL("../../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
 
     // Legend order / colours, kept consistent with the rest of the series
     const ORDER = ["drugs", "weapons", "people", "other"];

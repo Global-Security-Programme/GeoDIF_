@@ -1,0 +1,198 @@
+﻿Case,Location,longitude,latitude,Geographic level,Location type,Role in illicit flows,Actors,Illicit flow type,Illicit flow description,Border proximity,Within 50 km of a border,Within 100 km of a border
+Colombia,New Zealand,172.3434325,-42.28723356,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine,,,
+Colombia,Argenti,-65.07154211,-35.49575818,Country,insufficient geographical accuracy,market,,drugs,marijua,,,
+Colombia,"Santiago de Chile, Chile",-70.6670569,-33.4459946,Locality,single-flow site,market,,drugs,marijua,no,0,1
+Colombia,"Puerto Valparaíso, Chile",-71.626824,-33.0365117,Locality,single-flow site,transit,,drugs,marijua,no,1,1
+Colombia,Uruguay,-56.02075792,-32.79326569,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Chile,-71,-30,Country,insufficient geographical accuracy,market,por la frontera norte de Chile',drugs,cocaine; synthetic drugs; marijua,,,
+Colombia,Australia,134.4840312,-25.70993157,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Porto de Santos, Brazil",-46.29109,-23.96267,Locality,single-flow site,transit,,drugs,cocaine,no,1,1
+Colombia,Paraguay,-58.41066602,-23.2198121,Country,insufficient geographical accuracy,supply; transit,,drugs; weapons,cocaine,,,
+Colombia,Tonga,-175.27563,-21.15865868,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Fiji,177.9633314,-17.83540237,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Bolivia,-64.59749403,-16.67085566,Country,insufficient geographical accuracy,supply; transit,,drugs; weapons,marijua,,,
+Colombia,Brazil,-53.07346689,-10.76994643,Country,insufficient geographical accuracy,market; transit,comando Vermelho,drugs; weapons,cocaine; marihua; marijua,,,
+Colombia,Perú,-76,-10,Country,insufficient geographical accuracy,market; transit,,drugs,marijua,,,
+Colombia,"Tabatinga, Amazos, Brasil",-69.9403397,-4.2348425,Locality,single-flow site,supply; transit,,drugs,marijua,no,1,1
+Colombia,"Leticia, Amazos, Colombia",-69.9390649,-4.2155963,Locality,single-flow site,supply,,drugs,marijua,no,1,1
+Colombia,"Maos, Amazos, Brasil",-60.025,-3.10194,Locality,trafficking hub,market; transit,,drugs,cocaine; marijua,no,0,0
+Colombia,"Puerto Marítimo de Guayaquil, Guayaquil, Ecuador",-79.90674,-2.27959,Locality,single-flow site,supply; transit,,drugs,cocaine,yes,1,1
+Colombia,"Moura, Barcelos, Amazos, Brasil",-61.62995,-1.45555,Locality,single-flow site,market,,drugs,cocaine,no,0,0
+Colombia,"Belém, Pará, Brasil",-48.502273,-1.4549817,Locality,single-flow site,market,,drugs,marijua,no,1,1
+Colombia,Ecuador,-78.77523855,-1.428836291,Country,insufficient geographical accuracy,market; supply; transit,,drugs,cocaine; marijua; marihua,,,
+Colombia,"La Pedrera, Amazos, Colombia",-70.0388693,-1.427197267,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,no,0,1
+Colombia,"Galápagos, Ecuador; 200 NM south of Islas Galápagos, Ecuador",-90.45452682,-0.550349502,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,yes,1,1
+Colombia,"Islas Galápagos, Ecuador",-90.5,0,Locality,single-flow site,transit,,drugs,cocaine,no,1,1
+Colombia,"Lago Agrio, Sucumbíos, Ecuador",-76.77637756,0.109564203,State/Province,insufficient geographical accuracy,market,,weapons,landmines,yes,1,1
+Colombia,"Cojimíes, Mabí, Ecuador",-80.0381034,0.3641966,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Putumayo, Colombia",-75.85557192,0.455437255,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,no,1,1
+Colombia,"Puerto Asís, Putumayo, Colombia",-76.49768,0.49765,Locality,single-flow site,market,,drugs,marijua,yes,1,1
+Colombia,"Tulcán, Carchi, Ecuador",-77.7191752,0.8123422,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Ipiales, riño, Colombia",-77.6353371,0.8232528,Locality,trafficking hub,market; supply; transit,,drugs; weapons,marihua; cocaine; weapons and ammunition,yes,1,1
+Colombia,"Esmeraldas, Ecuador",-79.6561151,0.9519561,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Carurú, Vaupés, Colombia",-71.29160729,1.084557885,State/Province,insufficient geographical accuracy,transit,,drugs,marijua,no,0,0
+Colombia,"Mocoa, Putumayo, Colombia",-76.64775,1.14893,Locality,single-flow site,transit,,drugs,cocaine,no,0,1
+Colombia,"Pasto, riño, Colombia",-77.2780995,1.2001855,Locality,trafficking hub,market; transit,,drugs,cocaine; marijua; ketamine,no,0,1
+Colombia,"Mitú, Vaupés, Colombia",-70.2330339,1.2559718,Locality,trafficking hub,market; transit,,drugs,cocaine; marijua,no,1,1
+Colombia,"Miraflores, Guaviare, Colombia",-72.0183321,1.36496553,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,no,0,0
+Colombia,"riño, Colombia",-77.87370598,1.570812353,State/Province,insufficient geographical accuracy,supply; transit,,drugs,cocaine,no,0,1
+Colombia,"Florencia, Caqueta, Colombia",-75.6066955,1.6175445,Locality,single-flow site,market,,drugs,marijua,no,0,0
+Colombia,"Tumaco, riño, Colombia; 70 NM from Tumaco, riño, Colombia",-78.7670127,1.8077384,Locality,single-flow site,supply,,drugs,cocaine,yes,1,1
+Colombia,"San Agustín, Huila, Colombia",-76.41612694,1.923723323,State/Province,insufficient geographical accuracy,market; transit,,weapons,small arms; ammunition,no,0,0
+Colombia,"El Bordo, Patía, Cauca, Colombia",-76.9845157,2.1130587,Locality,single-flow site,transit,,drugs,cocaine,no,0,0
+Colombia,"San Vicente del Caguan, Caqueta, Colombia",-74.76918,2.11317,Locality,single-flow site,transit,,drugs,marijua,no,0,0
+Colombia,"San Felipe, Guainia, Colombia",-67.33637095,2.146787281,State/Province,insufficient geographical accuracy,market,,drugs,marijua,yes,1,1
+Colombia,"La Macare, Meta, Colombia",-74.09435529,2.165556825,State/Province,insufficient geographical accuracy,market,,drugs,cocaine,no,0,0
+Colombia,"Olaya Herrera, riño, Colombia",-78.29465494,2.284645848,State/Province,insufficient geographical accuracy,supply,cartel de Siloa,drugs,cocaine,no,1,1
+Colombia,"Cauca, Colombia",-76.83454668,2.397437924,State/Province,insufficient geographical accuracy,supply; transit,,drugs,cocaine; marijua,no,0,0
+Colombia,"Gorgo Island, Guapí, Cauca, Colombia",-77.69329479,2.416200831,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,yes,1,1
+Colombia,"Popayán, Cauca, Colombia",-76.6145619,2.444511,Locality,single-flow site,transit,,drugs,cocaine,no,0,0
+Colombia,"Timbiquí, Cauca, Colombia",-77.49110831,2.698746987,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,yes,1,1
+Colombia,"Piendamó, Cauca, Colombia",-76.56548746,2.715676334,State/Province,insufficient geographical accuracy,transit,frente Dagoberto Ramos,drugs,marijua,no,0,0
+Colombia,"Tambo, Cauca, Colombia",-76.82611,2.73113,Locality,single-flow site,transit,,weapons,,no,0,1
+Colombia,"Boa Vista, Roraima, Brazil",-60.670446,2.8191133,Locality,single-flow site,market,,drugs,marijua,no,0,1
+Colombia,"Jámbalo, Cauca, Colombia",-76.31182996,2.850047247,State/Province,insufficient geographical accuracy,transit,,drugs,marijua,no,0,0
+Colombia,"Neiva, Huila, Colombia",-75.28688,2.9323,Locality,single-flow site,market,,drugs,cocaine,no,0,0
+Colombia,"Isla Gorgo, Colombia",-78.18431,2.96828,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,Golfo de Guinea,2.766478992,3.061700596,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,no,0,0
+Colombia,"Corinto, Cauca, Colombia",-76.20941255,3.136904164,State/Province,insufficient geographical accuracy,transit,barrio Antioquia,drugs,marijua,no,0,0
+Colombia,"Miranda, Cauca, Colombia",-76.21850323,3.228498826,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine; marijua,no,0,0
+Colombia,"Meta, Colombia",-72.95568903,3.348639359,State/Province,insufficient geographical accuracy,supply; transit,,drugs,cocaine,no,0,0
+Colombia,"Cali, Valle del Cauca, Colombia",-76.5187809,3.4529814,Locality,trafficking hub,supply; transit,,drugs; weapons,cocaine; marijua; synthetic drugs; small arms; ammunition,no,0,1
+Colombia,"Aeropuerto Interciol Alfonso Bonilla Aragón, Palmira, Valle del Cauca, Colombia",-76.3847796,3.5376328,Locality,trafficking hub,transit,,drugs,cocaine; marijua,no,0,1
+Colombia,"Palmira, Valle del Cauca, Colombia",-76.2984657,3.5389083,Locality,single-flow site,transit,,drugs,marijua,no,0,1
+Colombia,"Grada, Meta, Colombia",-73.70781,3.54434,Locality,single-flow site,supply,,weapons,,no,0,0
+Colombia,"Valle del Cauca, Colombia",-76.52121059,3.858691441,State/Province,insufficient geographical accuracy,market; transit,,drugs,marihua; cocaine; ketamine,no,0,1
+Colombia,"Puerto de Bueventura, Bueventura, Valle del Cauca, Colombia; Bueventura, Valle del Cauca, Colombia; Port of Bueventura, Bueventura, Valle del Cauca, Colombia; 60NM of Bueventura, Valle del Cauca, Colombia",-77.0073647,3.8776163,Locality,single-flow site,supply; transit,,drugs,cocaine,yes,1,1
+Colombia,Colombia,-73.07575492,3.901115804,Country,insufficient geographical accuracy,market; supply; transit,"autodefensas Gaitanistas de Colombia; eLN; colombia's Clan del Golfo, in alliance with Brazil's Primeiro Comando da Capital (PCC); clan del Golfo; cartel de Siloa & Cartel Jalisco Nueva Generación; clan del Golfo & Ndrangheta; fARC",drugs; weapons,"cocaine; anti-personnel landmines; synthetic drugs; coca paste; marijua; weapons, ammunition, explosives",,,
+Colombia,"Puerto de Barranquilla, Colombia",-74.7656,3.9047,Locality,single-flow site,supply,,drugs,cocaine,no,0,0
+Colombia,Surime,-56.01360781,3.931777409,Country,insufficient geographical accuracy,supply,,weapons,,,,
+Colombia,"Acacias, Meta, Colombia",-73.7658374,3.987212,Locality,single-flow site,market,,drugs,cocaine,no,0,0
+Colombia,"Isla de Malpelo, Colombia",-81.60717,4.00327,Locality,single-flow site,transit,,drugs,cocaine,yes,0,0
+Colombia,"Villavicencio, Meta, Colombia",-73.6345253,4.1442287,Locality,trafficking hub,market; supply; transit,,drugs; weapons,cocaine; marijua,no,0,0
+Colombia,"Aeropuerto Vanguardia, Villavicencio, Meta, Colombia",-73.62120424,4.165499274,Locality,trafficking hub,transit,,drugs,cocaine; marijua,no,0,0
+Colombia,"Cumaribo, Vichada, Colombia",-69.52178765,4.262699324,State/Province,insufficient geographical accuracy,market,,drugs,marijua,no,0,0
+Colombia,"Bogota, D.C., Colombia",-74.18077,4.31465,State/Province,insufficient geographical accuracy,market; transit,,drugs; weapons,"marihua; synthetic drug; marihua, cocaine; weapons and ammunition; cocaine",no,0,0
+Colombia,"Zarzal, Valle del Cauca, Colombia",-76.05609118,4.355731145,State/Province,insufficient geographical accuracy,transit,,drugs,coca paste,no,0,0
+Colombia,"Aeropuerto Perales, Ibague, Tolima, Colombia",-75.137853,4.4240673,Locality,single-flow site,transit,,drugs,cocaine,no,0,0
+Colombia,"Ibagué, Tolima, Colombia",-75.2434283,4.4449323,Locality,single-flow site,market; transit,,drugs,marijua,no,0,0
+Colombia,"Pacaraima, Roraima, Brazil",-61.1393793,4.4833935,Locality,single-flow site,transit,,drugs,marijua,no,1,1
+Colombia,"Armenia, Quindio, Colombia",-75.6778603,4.5328876,Locality,trafficking hub,market; transit,,drugs,cocaine; marijua,no,0,0
+Colombia,"Soacha, Cundimarca, Colombia",-74.2115336,4.5821231,Locality,single-flow site,transit,,drugs,marijua,no,0,0
+Colombia,"Aeropuerto Interciol El Dorado, Bogota, D.C., Colombia",-74.1422317,4.698125,Locality,single-flow site,market; transit,,drugs,cocaine,no,0,0
+Colombia,"Vichada, Colombia",-69.4143502,4.712171887,State/Province,insufficient geographical accuracy,market; transit,,drugs,cocaine,no,0,0
+Colombia,"Pereira, Risaralda, Colombia",-75.6920466,4.812216,Locality,trafficking hub,market,,drugs,cocaine; mDMA,no,0,0
+Colombia,"Aeropuerto Interciol Matecaña, Pereira, Risaralda, Colombia",-75.7372232,4.814282,Locality,single-flow site,transit,,drugs,cocaine,no,0,0
+Colombia,"Villamaría, Caldas, Colombia",-75.5094586,5.0356684,Locality,single-flow site,market,,drugs,marijua,no,0,0
+Colombia,"Manizales, Caldas, Colombia",-75.5098239,5.0676781,Locality,trafficking hub,market,,drugs,marijua; synthetic drug,no,0,0
+Colombia,"Honda, Tolima, Colombia",-74.78263848,5.179300651,State/Province,insufficient geographical accuracy,market,,drugs,marijua,no,0,0
+Colombia,"Fresno, Tolima, Colombia",-75.05175193,5.186924267,State/Province,insufficient geographical accuracy,market,,drugs,marijua,no,0,0
+Colombia,"Supia, Caldas, Colombia",-75.64064065,5.453307396,State/Province,insufficient geographical accuracy,market,,drugs,cocaine; marijua,no,0,0
+Colombia,"Chocó, Colombia",-76.93882155,5.93842613,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,no,1,1
+Colombia,"Medellin, Antioquia, Colombia",-75.5800345,6.2482172,Locality,trafficking hub,market; supply; transit,,drugs; weapons,"marihua; marihua, cocaine; weapons and ammunition; cocaine; coca paste",no,0,0
+Colombia,"Gómez Plata, Antioquia, Colombia",-75.1926198,6.709057593,State/Province,insufficient geographical accuracy,market,,weapons,small arms; ammunition,,0,0
+Colombia,"Urabá, Colombia",-75.51305,6.82841,Locality,single-flow site,transit,,drugs,liquid cocaine,no,0,0
+Colombia,"Angostura, Antioquia, Colombia",-75.35317118,6.86657342,State/Province,insufficient geographical accuracy,market,,weapons,small arms; ammunition,,0,0
+Colombia,"Antioquia, Colombia",-75.57061369,6.926418417,State/Province,insufficient geographical accuracy,transit,,drugs,marijua,no,0,0
+Colombia,"El Rosario, Arauca, Colombia",-70.86671,6.94997,Locality,single-flow site,transit,,weapons,,yes,1,1
+Colombia,"Campamento, Antioquia, Colombia",-75.28776811,7.036212466,State/Province,insufficient geographical accuracy,market,,weapons,small arms; ammunition,,0,0
+Colombia,"Arauca, Colombia",-70.7573471,7.0861731,Locality,single-flow site,transit,,drugs,cocaine,no,1,1
+Colombia,Venezuela,-66.16282029,7.1207338,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine; marijua,,,
+Colombia,"Apure, Venezuela",-68.81309983,7.132124761,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,no,0,0
+Colombia,"Anorí, Antioquia, Colombia",-75.10859834,7.192942641,State/Province,insufficient geographical accuracy,market,,weapons,small arms; ammunition,,0,0
+Colombia,"Puerto Antioquia, Colombia",-75.33993,7.53669,Locality,single-flow site,supply,,drugs,cocaine,yes,0,0
+Colombia,"Apartado, Antioquia, Colombia",-76.63479,7.88561,Locality,single-flow site,market,,drugs,marijua,yes,1,1
+Colombia,"Cucuta, Norte de Santander, Colombia",-72.4913939,7.8862388,Locality,trafficking hub,market,,drugs,cocaine; marijua,yes,1,1
+Colombia,"Bahía Colombia, Turbo, Antioquia, Colombia",-76.83704,7.93643,Locality,single-flow site,supply,,drugs,cocaine,yes,1,1
+Colombia,"Táchira, Venezuela",-72.02727446,7.939301119,State/Province,insufficient geographical accuracy,supply; transit,,drugs,cocaine,no,1,1
+Colombia,"Caucasia, Antioquia, Colombia",-75.1968546,7.9873472,Locality,single-flow site,supply,clan del Golfo,drugs,cocaine,no,0,0
+Colombia,"Norte de Santander, Colombia",-72.88014259,8.097212916,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,no,0,1
+Colombia,"Aguachica, Cesar, Colombia",-73.5998366,8.3102286,Locality,single-flow site,market,,drugs,marijua,no,0,0
+Colombia,"Golfo de Urabá, Colombia",-76.90627,8.40299,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,no,1,1
+Colombia,"Necocli, Antioquia, Colombia",-76.78497,8.42321,Locality,single-flow site,transit,clan del Golfo,drugs,cocaine,yes,1,1
+Colombia,"Monteria, Cordoba, Colombia",-75.8844118,8.742688,Locality,trafficking hub,market; transit,autodefensas Gaitanistas de Colombia,drugs,cocaine; marijua,no,0,1
+Colombia,"Guárico, Venezuela",-66.53081964,8.827330268,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,no,0,0
+Colombia,Pama,-79.97292614,8.93960446,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine,,,
+Colombia,"La Gabarra, Tibu, Norte de Santander, Colombia",-72.89877,9.00016,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Encontrados, Catatumbo, Zulia, Venezuela",-72.2379522,9.0596564,Locality,single-flow site,transit,,drugs,cocaine,no,0,1
+Colombia,"Municipio Guajira, Zulia, Venezuela",-71.16142,9.18642,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Cristóbal Port, Colón, Pama",-79.9043929,9.3535717,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Puerto Colon, Colón,Pama",-79.91052,9.36015,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Tolu, Sucre, Colombia",-75.53502613,9.534482682,State/Province,insufficient geographical accuracy,transit,,drugs,marijua,yes,1,1
+Colombia,"Plato, Magdale, Colombia",-74.78297,9.79191,Locality,single-flow site,market; transit,,drugs,marijua,no,0,1
+Colombia,"Zulia, Venezuela",-72.06911037,9.92716399,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,yes,1,1
+Colombia,Costa Rica,-84.19631844,9.972837179,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine,,,
+Colombia,"Isla de Clipperton, Francia",-109.21667,10.28333,Locality,single-flow site,transit,,drugs,cocaine,no,0,0
+Colombia,"Cartage, Bolivar, Colombia; El Zapatero, Cartage de Indias, Bolívar, Colombia",-75.5020994,10.4025344,Locality,trafficking hub,market; supply; transit,clan del Golfo,drugs,cocaine; marihua; synthetic drug precursors,yes,1,1
+Colombia,"Puerto de Cartage, Colombia",-75.550835,10.4182871,Locality,trafficking hub,supply; transit,,drugs,cocaine; liquid cocaine,yes,1,1
+Colombia,"Aeropuerto Interciol Rafael Núñez,  Cartage, Bolivar, Colombia",-75.5163868,10.4455943,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Valledupar, Cesar, Colombia",-73.2570353,10.4690257,Locality,trafficking hub,market,,drugs; weapons,marijua; ammunition; explosives,yes,1,1
+Colombia,"Barranquilla, Atlantico, Colombia",-74.8009587,10.961041,Locality,trafficking hub,market; transit,,drugs,marijua; synthetic drug precursors,yes,1,1
+Colombia,"Puerto Colombia, Barranquilla, Atlantico, Colombia",-74.8436775,11.01326113,Locality,single-flow site,transit,,drugs,marijua,yes,1,1
+Colombia,"Falcón, Venezuela",-69.77951583,11.07037279,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,yes,1,1
+Colombia,"Santa Marta, Magdale, Colombia",-74.2007449,11.2319728,Locality,trafficking hub,supply; transit,,drugs; weapons,explosives; ammunition; cocaine,yes,1,1
+Colombia,"Puerto de Santa Marta, Pescaíto, Santa Marta, Magdale, Colombia",-74.1933688,11.2690884,Locality,single-flow site,supply,,drugs,cocaine,no,1,1
+Colombia,"Maicao, La Guajira, Colombia",-72.2388276,11.377623,Locality,trafficking hub,supply,,drugs,cocaine; marijua,yes,1,1
+Colombia,"Puerto Inglés, La Guajira, Colombia",-71.1840435,11.9874343,Locality,trafficking hub,supply,,drugs,cocaine; marijua,no,1,1
+Colombia,Curaçao,-68.97143528,12.19350742,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Boire,-68.308065,12.22663387,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Aruba; 9 NM Aruba,-69.97050302,12.50908538,Country,insufficient geographical accuracy,transit,,drugs,"cocaine; cocaine, marijua",,,
+Colombia,"San Andres, Archipielago de San Andres, Providencia y Santa Catali, Colombia",-81.71665,12.54793,Locality,trafficking hub,market; transit,,drugs,cocaine; marijua,yes,0,0
+Colombia,Nicaragua,-85.00621251,12.93445577,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,"406 NM south of Punta Remedios, Acajutla, Sonsote, El Salvador; 430 NM south of Punta Remedios, Acajutla, Sonsote, El Salvador",-89.8,13.53333,Locality,route location,transit,segunda Marquetalia; Alfonso Cano structure,drugs,cocaine,no,1,1
+Colombia,Honduras,-86.60026424,14.82417397,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Thailand,101.0122392,15.11680279,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Republic of Guatemala,-90.36397946,15.69723796,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,"Chiapas, Mexico",-92.4729505,16.48515025,State/Province,insufficient geographical accuracy,transit,,drugs,cocaine,no,0,1
+Colombia,Belize,-88.69496155,17.20905026,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine,,,
+Colombia,"Lázaro Cárdes, Michoacán, México",-102.3753867,18.08839376,State/Province,insufficient geographical accuracy,market,,drugs,cocaine,no,1,1
+Colombia,Jamaica,-77.31110641,18.15769529,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Puerto Rico,-66.46895343,18.2226065,Country,insufficient geographical accuracy,transit,,drugs,cocaine,,,
+Colombia,Dominican Republic,-70.49003617,18.89668483,Country,insufficient geographical accuracy,supply; transit,,drugs,cocaine,,,
+Colombia,"Manzanillo, Colima, México",-104.3261979,19.11043739,Locality,single-flow site,market,,drugs,cocaine,no,1,1
+Colombia,"Puerto de Veracruz, Mexico",-96.1921745,19.2008359,Locality,single-flow site,transit,,drugs,liquid cocaine,yes,1,1
+Colombia,"Puerto de Veracruz, Veracruz, México",-96.1916981,19.202395,Locality,single-flow site,market,,drugs,cocaine,no,1,1
+Colombia,"Michoacán, México",-101.8781972,19.2070009,State/Province,insufficient geographical accuracy,market,,drugs,cocaine,no,0,0
+Colombia,"Isla de Pasión, Cozumel, Quinta Roo, México",-86.86532833,20.54753861,Locality,single-flow site,transit,,drugs,cocaine,no,1,1
+Colombia,Mexico,-102.5483534,23.95282499,Country,insufficient geographical accuracy,market; supply; transit,,drugs; weapons,cocaine,,,
+Colombia,"Beirut, Lebanon",35.5039614,33.8880651,Locality,single-flow site,transit,,drugs,cocaine,no,1,1
+Colombia,"Malta Freeport, Birżebbuġa, Nofsinhar, Malta",14.537859,35.815988,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,South Korea,127.8063959,36.35627096,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Chi,103.930027,36.5673484,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Puerto de Málaga, Málaga, Andalucía, Spain",-4.4211526,36.708545,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Sevilla, Spain",-5.9962951,37.38264,Locality,single-flow site,transit,,drugs,cocaine,no,0,1
+Colombia,"Azores, Portugal",-25.67282,37.74058,Locality,single-flow site,transit,,drugs,cocaine,no,1,1
+Colombia,"Porto di Gioia Tauro, Gioia Tauro, Calabria, Italia",15.9080081,38.4574884,Locality,single-flow site,market,,drugs,cocaine,yes,1,1
+Colombia,Turkey,35.14228627,39.06625065,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine,,,
+Colombia,United States,-99.41461919,39.39870316,Country,insufficient geographical accuracy,market; supply; transit,,drugs; weapons,"weapons, ammunition, explosives; cocaine",,,
+Colombia,"Puerto de Valencia, Valencia, Comunidad Valencia, Spain",-0.3219507,39.4618272,Locality,trafficking hub,market; transit,,drugs,cocaine; liquid cocaine,yes,1,1
+Colombia,Portugal,-8.51981299,39.59313905,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Spain,-3.646063105,40.22794966,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Madrid, Spain",-3.7003454,40.4166909,Locality,single-flow site,market,,drugs,cocaine,no,0,0
+Colombia,"Aeropuerto Adolfo Suárez Madrid-Barajas, Madrid, Spain",-3.56948,40.49181,Locality,single-flow site,transit,,drugs,cocaine,no,0,0
+Colombia,"Porto de Leixões, Oporto, Portugal",-8.7031,41.18286,Locality,single-flow site,market,,drugs,coca paste,no,1,1
+Colombia,"Port of Karadeniz Ereğli, Turkey",31.416633,41.2821141,Locality,single-flow site,market; transit,,drugs,cocaine,no,1,1
+Colombia,"Porto de Marín, Pontevedra, Galicia, Spain ",-8.69768,42.39944,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,Bulgaria,25.23641224,42.75500839,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Italy,12.83333,42.83333,Country,insufficient geographical accuracy,market,,drugs,cocaine; liquid cocaine,,,
+Colombia,"Porto di Livorno, Livorno, Tosca, Italia",10.3014,43.55253,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,"Porto di Genova, Italia",9.84424,44.10916,Locality,single-flow site,market; transit,,drugs,cocaine,yes,1,1
+Colombia,"Koper, Obalno-kraška, Slovenia",13.88474,45.54512,State/Province,insufficient geographical accuracy,market,,drugs,cocaine,yes,1,1
+Colombia,"Porto di Trieste, Italy",13.7584,45.6366,Locality,single-flow site,market; transit,Clan del Golfo; 'Ndrangheta,drugs,cocaine,yes,1,1
+Colombia,Slovenia,14.8217605,46.11955481,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,France,2.550539953,46.55941704,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Switzerland,8.245024096,46.79981744,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Belgium,4.661070427,50.64068294,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Brussels Airport, Zaventem, Halle-Vilvoorde, Vlaams-Brabant, Belgium",4.48444,50.90139,Locality,single-flow site,supply,,drugs,mDMA,no,0,1
+Colombia,"Southampton, United Kingdom",-1.404303871,50.90488212,Locality,single-flow site,transit,,drugs,cocaine,,1,1
+Colombia,"Port of Southampton, Southampton, United Kingdom",-1.4357225,50.9096685,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Colombia,Germany,10.39227793,51.11063105,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Port of Antwerp, Antwerp, Antwerp, Flanders, Belgium",4.30964,51.29286,Locality,single-flow site,market,,drugs,cocaine,yes,1,1
+Colombia,"London Gateway, Thurrock, England, United Kingdom",0.460059197,51.50811535,Locality,single-flow site,market,,drugs,cocaine,no,1,1
+Colombia,"Port of Rotterdam, The Netherlands",4.4844227,51.90489,Locality,single-flow site,market,,drugs,cocaine,no,1,1
+Colombia,The Netherlands,5.616126398,52.24937529,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Amsterdam, the Netherlands",4.891212447,52.36144275,Locality,single-flow site,market; transit,,drugs,cocaine,yes,1,1
+Colombia,United Kingdom,-1.969559544,53.40838661,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,"Port of Hamburg, Hamburg, Hamburg, Germany",9.94711,53.53243,Locality,single-flow site,market,,drugs,cocaine,no,1,1
+Colombia,Cada,-113.64258,60.10867,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Colombia,Russia,96.80537153,61.98952618,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,

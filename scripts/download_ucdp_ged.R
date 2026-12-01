@@ -1,7 +1,8 @@
 # =====================================================================
 # Download UCDP Georeferenced Event Dataset (GED) v26.1, keep 2015-2025
 # Source: Uppsala Conflict Data Program, https://ucdp.uu.se/downloads/
-# Produces costarica/data/ucdp_grid_2015_2025.geojson for maps 2 and 5 (section VII);
+# Produces ucdp_grid_2015_2025.geojson for maps 2 and 5 of every country (section VII);
+# copy it to shared/conflict/ in the website repo;
 # the maps colour each cell by its number of events ("events")
 # Cite: Sundberg & Melander (2013), JPR 50(4); always state "UCDP GED 26.1"
 # =====================================================================
