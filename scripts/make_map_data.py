@@ -14,7 +14,7 @@ Run from the repo root, naming the country folder:
     python scripts/make_map_data.py colombia
 Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
 
-To add a country: put its tables in countries/<name>/data/ and add one entry to COUNTRIES.
+To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
 """
 import csv
 import json
@@ -22,10 +22,10 @@ import sys
 
 # I. Countries: the three input tables of each (.csv or .xlsx) ---------------
 COUNTRIES = {
-    "costarica": {"connections": "CR_Unique_connections.csv",
+    "CostaRica": {"connections": "CR_Unique_connections.csv",
                   "locations":   "CR_locations.xlsx",
                   "seizures":    "CR_seizures.xlsx"},
-    "colombia":  {"connections": "Colombia_map_unique_connections.csv",
+    "Colombia":  {"connections": "Colombia_map_unique_connections.csv",
                   "locations":   "Colombia_map_locations.csv",
                   "seizures":    "Colombia_map_seizures.csv"},
 }
@@ -125,7 +125,7 @@ if __name__ == "__main__":
         sys.exit("Usage: python scripts/make_map_data.py <country>   (one of: " + ", ".join(COUNTRIES) + ")")
     country = sys.argv[1]
     files = COUNTRIES[country]
-    data = f"countries/{country}/data/"
+    data = f"{country}/data/"
     connections(data + files["connections"], data + "connections_unique.geojson")
     points(data + files["locations"], data + "locations.geojson")
     points(data + files["seizures"], data + "seizures.geojson")

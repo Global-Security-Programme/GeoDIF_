@@ -1,5 +1,5 @@
 """
-Build countries/costarica/data/cantons.geojson for maps 4 and 5.
+Build CostaRica/data/cantons.geojson for maps 4 and 5.
 
 Joins the canton indicators (canton_map.csv: Multidimensional Poverty Index
 and Public Safety Index) to Costa Rica's canton boundaries.
@@ -16,11 +16,11 @@ import csv, json, unicodedata
 from shapely import set_precision
 from shapely.geometry import shape, mapping, MultiPolygon, Polygon
 
-SRC        = "countries/costarica/data/src/"
+SRC        = "CostaRica/data/src/"
 CANTONS    = SRC + "geoBoundaries-CRI-ADM2_simplified.geojson"
 MONTEVERDE = SRC + "geoBoundaries-CRI-ADM3_MonteVerde.geojson"
-VALUES     = "countries/costarica/data/canton_map.csv"
-OUT        = "countries/costarica/data/cantons.geojson"
+VALUES     = "CostaRica/data/canton_map.csv"
+OUT        = "CostaRica/data/cantons.geojson"
 
 # I. Helpers ---------------------------------------------------------------
 def key(name):

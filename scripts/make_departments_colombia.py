@@ -1,5 +1,5 @@
 """
-Build countries/colombia/data/departments.geojson for maps 4 and 5.
+Build Colombia/data/departments.geojson for maps 4 and 5.
 
 Joins the department indicators (Colombia_department_socioeco_data.csv:
 Multidimensional Poverty Index "ipm" and Security and Justice "security")
@@ -23,8 +23,8 @@ import shapefile                 # pyshp
 import topojson
 from shapely.geometry import shape, mapping
 
-SRC        = "countries/colombia/data/src/Colombia_department_socioeco_data"   # .shp/.dbf/.csv
-OUT        = "countries/colombia/data/departments.geojson"
+SRC        = "Colombia/data/src/Colombia_department_socioeco_data"   # .shp/.dbf/.csv
+OUT        = "Colombia/data/departments.geojson"
 TOLERANCE  = 0.004   # degrees (~400 m): simplification strength; smaller = more detail, bigger file
 
 # I. Helpers ---------------------------------------------------------------

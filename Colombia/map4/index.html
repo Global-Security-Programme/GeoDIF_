@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Costa Rica: Socioeconomic and Security Correlates</title>
+  <title>Colombia: Socioeconomic and Security Correlates</title>
 
   <!-- MapLibre (open source), shared copy in /vendor -->
-  <script src="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
-  <link href="../../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
-  <script src="../../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
 
   <style>
     /* ---- Basemap colours (same as maps 2 and 3) ---- */
@@ -79,7 +79,7 @@
   <div id="divider">
     <div class="side left">&#9664; Poverty (IPM)</div>
     <div class="handle">&#10094;&#10095;</div>
-    <div class="side right">Public Safety (PUB) &#9654;</div>
+    <div class="side right">Security (INS-4) &#9654;</div>
   </div>
   <div id="legend"></div>
   <div id="tooltip"></div>
@@ -88,31 +88,35 @@
     // ------------------------------------------------------------------
     // I. Settings
     // ------------------------------------------------------------------
-    const COUNTRIES_URL   = "../../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
-    const LABELS_URL      = "../../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
-    const FONTS_URL       = new URL("../../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+    const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
-    const CANTONS_URL     = "../data/cantons.geojson";                  // 84 cantons with "ipm" and "pub",
-                                                                         // made by scripts/make_cantons_costarica.py
+    const DEPARTMENTS_URL = "../data/departments.geojson";              // 33 departments with "ipm" and "security",
+                                                                         // made by scripts/make_departments_colombia.py
 
-    // Area to show at start: Costa Rica. The map zooms to fit this box.
-    const START_BOUNDS = [[-86.0, 8.0], [-82.5, 11.25]];   // [west, south], [east, north]
+    // Area to show at start: Colombia, including San Andrés. The map zooms to fit this box.
+    const START_BOUNDS = [[-82.5, -4.5], [-66.5, 13.6]];   // [west, south], [east, north]
 
     const FLOW_TYPES = [
       { key: "drugs",   label: "Drugs",   color: "#8b0000" },
-      { key: "weapons", label: "Weapons", color: "#ff7a00" },
-      { key: "other",   label: "Other",   color: "#6a1b9a" }
+      { key: "weapons", label: "Weapons", color: "#ff7a00" }
+      // "other" (purple, #6a1b9a) left out: no such flows in the Colombia data
     ];
 
-    // The two canton indicators. Five classes each; "breaks" are where a new class starts.
-    // IPM: same classes as the original ArcGIS map. PUB: natural breaks (Jenks) of the 84 values.
+    // The two department indicators. Five classes each; "breaks" are where a new class starts.
+    // Both: natural breaks (Jenks) of the 33 values, printed by scripts/make_departments_colombia.py.
+    //   IPM: DANE, Multidimensional Poverty Index 2025 (higher = poorer)
+    //   Security: CPC & Universidad del Rosario, Departmental Competitiveness Index 2025,
+    //             pillar Security and Justice, INS-4 (higher = better)
+    // "digits" = decimals shown in the legend and hover box.
     const INDICATORS = {
       ipm: { field: "ipm", name: "Poverty (IPM)", title: "Multidimensional<br>Poverty Index (IPM)",
-             breaks: [0.03, 0.04, 0.06, 0.11], min: 0.01, max: 0.19,
-             colors: ["#f4c7c3", "#e09a95", "#c2737c", "#965a76", "#6b3d66"] },   // light pink -> plum
-      pub: { field: "pub", name: "Public Safety (PUB)", title: "Public Safety<br>Index (PUB)",
-             breaks: [0.70, 0.82, 0.89, 0.95], min: 0.60, max: 0.99,
-             colors: ["#dcd6ec", "#b6a9d6", "#8f7bbd", "#6a4ea3", "#45207f"] }    // light lavender -> deep purple
+             breaks: [0.039, 0.068, 0.135, 0.232], min: 0.008, max: 0.245, digits: 3,
+             colors: ["#f4c7c3", "#e09a95", "#c2737c", "#965a76", "#6b3d66"] },   // light pink -> plum (as Costa Rica)
+      sec: { field: "security", name: "Security and Justice (INS-4)", title: "Security and<br>Justice (INS-4)",
+             breaks: [5.55, 6.30, 6.87, 7.70], min: 4.36, max: 8.09, digits: 2,
+             colors: ["#dcd6ec", "#b6a9d6", "#8f7bbd", "#6a4ea3", "#45207f"] }    // light lavender -> deep purple (as Costa Rica)
     };
 
     const css = getComputedStyle(document.documentElement);
@@ -259,12 +263,12 @@
     }
 
     // ------------------------------------------------------------------
-    // V. Load cantons and flows, and draw them on both maps
+    // V. Load departments and flows, and draw them on both maps
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
-    // Colour each canton by the class its value falls in
+    // Colour each department by the class its value falls in
     function classColor(ind) {
       const expr = ["step", ["get", ind.field], ind.colors[0]];
       ind.breaks.forEach((b, i) => expr.push(b, ind.colors[i + 1]));
@@ -274,8 +278,8 @@
     const loaded = m => new Promise(res => m.loaded() ? res() : m.on("load", res));
 
     (async () => {
-      const [cantons, flows] = await Promise.all([
-        fetch(CANTONS_URL).then(r => r.json()),
+      const [departments, flows] = await Promise.all([
+        fetch(DEPARTMENTS_URL).then(r => r.json()),
         fetch(CONNECTIONS_URL).then(r => r.json()),
         loaded(left), loaded(right)
       ]);
@@ -289,17 +293,18 @@
         heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
       });
 
-      [[left, INDICATORS.ipm], [right, INDICATORS.pub]].forEach(([m, ind]) => {
-        m.addSource("cantons", { type: "geojson", data: cantons,
-          attribution: 'Cantons: <a href="https://www.geoboundaries.org/">geoBoundaries</a>' });
+      [[left, INDICATORS.ipm], [right, INDICATORS.sec]].forEach(([m, ind]) => {
+        m.addSource("departments", { type: "geojson", data: departments,
+          attribution: 'Indicators: <a href="https://www.dane.gov.co/index.php/estadisticas-por-tema/pobreza-y-condiciones-de-vida/pobreza-multidimensional">DANE</a>, ' +
+                       '<a href="https://compite.com.co/wp-content/uploads/IDC-2025_COMPLETO.pdf">CPC &amp; U. del Rosario</a>' });
         m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
         m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
         m.addImage("arrow", arrowImage(), { sdf: true });
 
-        // Cantons: coloured by class, thin light outlines, under the borders and names
-        m.addLayer({ id: "cantons", type: "fill", source: "cantons",
+        // Departments: coloured by class, thin light outlines, under the borders and names
+        m.addLayer({ id: "departments", type: "fill", source: "departments",
           paint: { "fill-color": classColor(ind), "fill-opacity": 0.92 } }, "borders");
-        m.addLayer({ id: "canton-lines", type: "line", source: "cantons",
+        m.addLayer({ id: "department-lines", type: "line", source: "departments",
           paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
 
         // Flows (curved, with arrowheads)
@@ -317,7 +322,7 @@
     })();
 
     // ------------------------------------------------------------------
-    // VI. Legend: the two canton indicators, then click-to-hide flows
+    // VI. Legend: the two department indicators, then click-to-hide flows
     // ------------------------------------------------------------------
     function applyFilters() {
       const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
@@ -338,7 +343,7 @@
     // A stepped colour bar with the class limits underneath
     function stepsHtml(ind) {
       return `<div class="steps">${ind.colors.map(c => `<div style="background:${c}"></div>`).join("")}</div>` +
-             `<div class="ramp-labels">${[ind.min, ...ind.breaks, ind.max].map(v => `<span>${v.toFixed(2)}</span>`).join("")}</div>`;
+             `<div class="ramp-labels">${[ind.min, ...ind.breaks, ind.max].map(v => `<span>${v.toFixed(ind.digits)}</span>`).join("")}</div>`;
     }
 
     function buildLegend() {
@@ -346,7 +351,7 @@
 
       legend.insertAdjacentHTML("beforeend",
         `<h4>&#9664; Left: ${INDICATORS.ipm.title}</h4>` + stepsHtml(INDICATORS.ipm) +
-        `<h4>Right &#9654;: ${INDICATORS.pub.title}</h4>` + stepsHtml(INDICATORS.pub));
+        `<h4>Right &#9654;: ${INDICATORS.sec.title}</h4>` + stepsHtml(INDICATORS.sec));
 
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
@@ -360,7 +365,7 @@
     }
 
     // ------------------------------------------------------------------
-    // VII. Hover boxes: flows, and cantons (both values)
+    // VII. Hover boxes: flows, and departments (both values)
     // ------------------------------------------------------------------
     function setupTooltip(m) {
       const tip = document.getElementById("tooltip");
@@ -382,16 +387,16 @@
         show(e, flowInfo(p));
       });
 
-      m.on("mousemove", "cantons", e => {
+      m.on("mousemove", "departments", e => {
         if (on(e, "flows")) return;                 // flows win
         const p = e.features[0].properties;
         show(e,
-          `<b>${p.canton}</b>` +
-          row(INDICATORS.ipm.name, p.ipm.toFixed(3)) +
-          row(INDICATORS.pub.name, p.pub.toFixed(3)), false);
+          `<b>${p.department}</b>` +
+          row(INDICATORS.ipm.name, p.ipm.toFixed(INDICATORS.ipm.digits)) +
+          row(INDICATORS.sec.name, p.security.toFixed(INDICATORS.sec.digits)), false);
       });
 
-      ["flows", "cantons"].forEach(l => m.on("mouseleave", l, hide));
+      ["flows", "departments"].forEach(l => m.on("mouseleave", l, hide));
     }
   </script>
 </body>
