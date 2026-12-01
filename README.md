@@ -14,7 +14,7 @@ countries/
     cover.jpeg             cover photo
     data/                  the country's tables (.csv/.xlsx) and the .geojson files made from them
     map1/ … map5/          one folder per map, each with its own index.html
-  colombia/                same layout
+  colombia/                same layout (department boundaries in data/src/)
 shared/                    used by every country, kept once
   basemap/                 world countries and place names (Natural Earth)
   conflict/                UCDP GED 26.1 conflict grid, 2015–2025, worldwide
@@ -23,9 +23,10 @@ shared/                    used by every country, kept once
   js/info.js               hover-box text
   vendor/                  MapLibre GL JS
 scripts/
-  make_map_data.py         tables -> .geojson, for any country
-  make_cantons_costarica.py  Costa Rica cantons + indicators (maps 4 and 5)
-  download_ucdp_ged.R      builds shared/conflict/ucdp_grid_2015_2025.geojson
+  make_map_data.py              tables -> .geojson, for any country
+  make_cantons_costarica.py     Costa Rica cantons + indicators (maps 4 and 5)
+  make_departments_colombia.py  Colombia departments + indicators (maps 4 and 5)
+  download_ucdp_ged.R           builds shared/conflict/ucdp_grid_2015_2025.geojson
 ```
 
 Addresses: `hernanmanrique.com/GeoDIF/countries/<country>/`, and each map on its own at
