@@ -28,7 +28,7 @@ scripts/
   download_ucdp_ged.R           builds shared/conflict/ucdp_grid_2015_2025.geojson
 ```
 
-Addresses: `global-security-programme.github.io/GEODIF/<Country>/`, and each map on its own at
+Addresses: `global-security-programme.github.io/GeoDIF_/<Country>/`, and each map on its own at
 `…/<Country>/map1/`.
 
 ## Updating a country's data
