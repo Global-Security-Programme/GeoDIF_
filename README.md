@@ -8,13 +8,16 @@ Built with MapLibre GL JS (open source), served by GitHub Pages. No API keys, no
 
 ```
 index.html                 landing page: one card per country
+
 CostaRica/
     index.html             the country page (cover, text, the maps in frames)
     cover.jpeg             cover photo
     data/                  the country's tables (.csv/.xlsx) and the .geojson files made from them
     map1/ … map5/          one folder per map, each with its own index.html
-Colombia/                  same layout (department boundaries in data/src/)
-shared/                    used by every country, kept once
+
+Colombia/                  same layout than CR (department boundaries in data/src/)
+
+shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
   conflict/                UCDP GED 26.1 conflict grid, 2015–2025, worldwide
   fonts/                   label fonts for the maps
