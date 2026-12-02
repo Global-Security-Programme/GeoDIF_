@@ -2,7 +2,7 @@
 
 Interactive maps of illicit flows, seizures and security in Latin America and the Caribbean
 (Global Security Programme, Pembroke College, University of Oxford; supported by CAF).
-Built with MapLibre GL JS (open source), served by GitHub Pages. No API keys, no paid services.
+Built with MapLibre GL JS (open source), served by GitHub Pages.
 
 ## Layout
 
