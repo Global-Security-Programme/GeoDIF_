@@ -238,6 +238,9 @@
     const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
 
     function arc(from, to, bend = 0.25, steps = 48) {
+      // Go the short way round: e.g. Tonga (-175) -> Australia (134) heads west across
+      // the Pacific (to -226) instead of east across the whole world
+      to = [to[0] + 360 * Math.round((from[0] - to[0]) / 360), to[1]];
       const a = toMerc(from), b = toMerc(to);
       const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
       const dx = b[0] - a[0], dy = b[1] - a[1];
@@ -250,7 +253,29 @@
       // direction of the last bit of the arc = which way the arrowhead points
       const p = pts[steps - 1], q = pts[steps];
       const angle = Math.atan2(q[0] - p[0], q[1] - p[1]) * 180 / Math.PI;
-      return { coords: pts.map(toLonLat), angle };
+      return { parts: splitAtDateLine(pts.map(toLonLat)), angle };
+    }
+
+    // A line that runs past the edge of the map (longitude beyond +/-180) is cut there
+    // and continues from the opposite edge, so it leaves on one side and comes back on the other
+    function splitAtDateLine(coords) {
+      const world = lon => Math.floor((lon + 180) / 360);            // 0 = the normal -180..180 map
+      const parts = [[]];
+      coords.forEach(([lon, lat], i) => {
+        if (i > 0) {
+          const [plon, plat] = coords[i - 1];
+          const k = world(plon), k2 = world(lon);
+          if (k !== k2) {                                             // crossed the edge
+            const edge = (k2 > k ? 180 : -180) + 360 * k;
+            const y = plat + (edge - plon) / (lon - plon) * (lat - plat);
+            const e = edge - 360 * k;                                 // +180 or -180
+            parts[parts.length - 1].push([e, y]);
+            parts.push([[-e, y]]);
+          }
+        }
+        parts[parts.length - 1].push([lon - 360 * world(lon), lat]);
+      });
+      return parts;
     }
 
     function arrowImage() {
@@ -288,8 +313,8 @@
       const lines = [], heads = [];
       flows.features.forEach(f => {
         const [from, to] = f.geometry.coordinates;
-        const { coords, angle } = arc(from, to);
-        lines.push({ type: "Feature", properties: f.properties, geometry: { type: "LineString", coordinates: coords } });
+        const { parts, angle } = arc(from, to);
+        lines.push({ type: "Feature", properties: f.properties, geometry: { type: "MultiLineString", coordinates: parts } });
         heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
       });
 
