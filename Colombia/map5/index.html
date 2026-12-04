@@ -9,12 +9,13 @@
   <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
   <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
   <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
 
   <style>
     /* ---- Basemap colours (same as maps 2 and 3) ---- */
     :root {
       --ocean: #132f55;   /* deep navy sea (same as map 1) */
-      --land: #3e5a55;    /* dark green-grey land */
+      --land: #90aad8;    /* light blue land (same as shared/js/detail-basemap.js) */
       --border: #b98a96;  /* muted pink borders */
     }
 
@@ -195,6 +196,7 @@
 
     const left  = makeMap("map-left");
     const right = makeMap("map-right");
+    [left, right].forEach(m => m.on("load", () => addDetailBasemap(m, COLORS.ocean)));   // detailed basemap when zoomed in
     const maps  = [left, right];
 
     // When one map moves, move the other to exactly the same view
