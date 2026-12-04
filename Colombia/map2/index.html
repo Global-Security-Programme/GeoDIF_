@@ -37,7 +37,7 @@
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
     #legend h4 + h4, .legend-item + h4 { margin-top: 10px; }
-    .dot { border-radius: 50%; border: 1.5px solid #ffffff; background: #5f5f5f; flex-shrink: 0; }
+    .dot { border-radius: 50%; border: 1px solid #b3b3b3; background: #d9d9d9; flex-shrink: 0; }
     .dot.big { width: 11px; height: 11px; margin: 0 5px; }
     .dot.small { width: 7px; height: 7px; margin: 0 7px; }
     .star { width: 14px; height: 14px; margin: 0 3px; flex-shrink: 0; display: block; }   /* approximate locations */
@@ -335,12 +335,12 @@
       map.addLayer({
         id: "locations", type: "circle", source: "locations",
         paint: {
-          "circle-color": "#5f5f5f",
+          "circle-color": "#d9d9d9",
           "circle-radius": ["interpolate", ["linear"], ["zoom"],
             3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
             8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 1.2
+          "circle-stroke-color": "#b3b3b3",
+          "circle-stroke-width": 1
         }
       });
 
