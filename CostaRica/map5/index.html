@@ -30,6 +30,9 @@
       font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
     }
     #legend h4 { margin: 10px 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    #legend h4.toggle { cursor: pointer; user-select: none; }   /* clickable title: hides / shows its layer */
+    #legend h4.toggle:hover { text-decoration: underline; }
+    #legend h4.off, #legend div.off { opacity: .35; }
     #legend h4:first-child { margin-top: 0; }
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
@@ -113,7 +116,7 @@
     const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
 
     const FLOW_TYPES = [
-      { key: "drugs",   label: "Drugs",   color: "#8b0000" },
+      { key: "drugs",   label: "Drugs",   color: "#b22222" },
       { key: "weapons", label: "Weapons", color: "#ff7a00" },
       { key: "other",   label: "Other",   color: "#6a1b9a" }
     ];
@@ -403,6 +406,24 @@
       return item;
     }
 
+    // A clickable title (the on/off switch) with its colour bar underneath; both dim when off
+    function toggleTitle(title, barHtml, onToggle) {
+      const h = document.createElement("h4");
+      h.className = "toggle";
+      h.innerHTML = title;
+      const bar = document.createElement("div");
+      bar.innerHTML = barHtml;
+      h.onclick = () => { const on = onToggle(); h.classList.toggle("off", !on); bar.classList.toggle("off", !on); };
+      return [h, bar];
+    }
+
+    // Show / hide the cantons colours on one side of the divider (the outlines stay)
+    function toggleFill(m) {
+      const on = m.getLayoutProperty("cantons", "visibility") === "none";
+      m.setLayoutProperty("cantons", "visibility", on ? "visible" : "none");
+      return on;
+    }
+
     // A stepped colour bar with the class limits underneath
     function stepsHtml(ind) {
       return `<div class="steps">${ind.colors.map(c => `<div style="background:${c}"></div>`).join("")}</div>` +
@@ -426,18 +447,16 @@
         }));
       });
 
-      legend.insertAdjacentHTML("beforeend", "<h4>Conflict events<br>UCDP (2015–2025)</h4>");
-      // The colour bar itself is the on/off switch for the conflict layer
-      const conflictItem = legendItem('<div><div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div></div>', () => {
+      // Conflict: the title is the on/off switch (the colour bar only explains the colours)
+      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>', () => {
         showConflict = !showConflict; applyFilters(); return showConflict;
-      });
-      conflictItem.style.display = "block";
-      legend.appendChild(conflictItem);
+      }));
 
       // Cantons: poverty on the left of the divider, public safety on the right
-      legend.insertAdjacentHTML("beforeend",
-        `<h4>&#9664; Left: ${INDICATORS.ipm.title}</h4>` + stepsHtml(INDICATORS.ipm) +
-        `<h4>Right &#9654;: ${INDICATORS.pub.title}</h4>` + stepsHtml(INDICATORS.pub));
+      // Each title is the on/off switch for the colours on its side
+      legend.append(
+        ...toggleTitle(`&#9664; Left: ${INDICATORS.ipm.title}`, stepsHtml(INDICATORS.ipm), () => toggleFill(left)),
+        ...toggleTitle(`Right &#9654;: ${INDICATORS.pub.title}`, stepsHtml(INDICATORS.pub), () => toggleFill(right)));
 
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
@@ -447,7 +466,7 @@
         }));
       });
 
-      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Drag the divider to compare<br>Click to hide / show</div>');
+      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Drag the divider to compare<br>Click an item or title to hide / show</div>');
     }
 
     // ------------------------------------------------------------------

@@ -30,6 +30,9 @@
       font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
     }
     #legend h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    #legend h4.toggle { cursor: pointer; user-select: none; }   /* clickable title: hides / shows its layer */
+    #legend h4.toggle:hover { text-decoration: underline; }
+    #legend h4.off, #legend div.off { opacity: .35; }
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
@@ -84,7 +87,7 @@
 
     // Flow types: legend order, colour and label
     const FLOW_TYPES = [
-      { key: "drugs",   label: "Drugs",   color: "#8b0000" },  // dark red, as in the Esri map
+      { key: "drugs",   label: "Drugs",   color: "#b22222" },  // red, a bit lighter than the old dark red #8b0000
       { key: "weapons", label: "Weapons", color: "#ff7a00" },  // orange
       { key: "other",   label: "Other",   color: "#6a1b9a" }   // purple (timber, gold, wildlife, etc.)
     ];
@@ -293,6 +296,17 @@
       map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
     }
 
+    // A clickable title (the on/off switch) with its colour bar underneath; both dim when off
+    function toggleTitle(title, barHtml, onToggle) {
+      const h = document.createElement("h4");
+      h.className = "toggle";
+      h.innerHTML = title;
+      const bar = document.createElement("div");
+      bar.innerHTML = barHtml;
+      h.onclick = () => { const on = onToggle(); h.classList.toggle("off", !on); bar.classList.toggle("off", !on); };
+      return [h, bar];
+    }
+
     function buildLegend() {
       const legend = document.getElementById("legend");
       FLOW_TYPES.forEach(t => {
@@ -307,18 +321,10 @@
         legend.appendChild(item);
       });
 
-      // Conflict: the colour bar itself is the on/off switch
-      legend.insertAdjacentHTML("beforeend", "<h4>Conflict events<br>UCDP (2015–2025)</h4>");
-      const conflictItem = document.createElement("div");
-      conflictItem.className = "legend-item";
-      conflictItem.style.display = "block";
-      conflictItem.innerHTML = '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>';
-      conflictItem.onclick = () => {
-        showConflict = !showConflict;
-        conflictItem.classList.toggle("off", !showConflict);
-        applyFilter();
-      };
-      legend.appendChild(conflictItem);
+      // Conflict: the title is the on/off switch (the colour bar only explains the colours)
+      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>', () => {
+        showConflict = !showConflict; applyFilter(); return showConflict;
+      }));
 
       // Locations: one item per location type (dot size)
       legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
@@ -334,7 +340,7 @@
         legend.appendChild(item);
       });
       legend.insertAdjacentHTML("beforeend",
-        '<div class="legend-note">Click to hide / show</div>');
+        '<div class="legend-note">Click an item or title to hide / show</div>');
     }
 
     // ------------------------------------------------------------------
