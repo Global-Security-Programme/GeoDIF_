@@ -1,50 +1,50 @@
 ﻿"Case","Location","longitude","latitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
-"Colombia","192 NM southeast of San Cristóbal Island, Galápagos, Ecuador",-89.42442,-0.82532,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","Pasto, Nariño, Colombia",-77.2780995,1.2001855,"Locality","route location",NA,NA,"drugs","marijuana","no",0,1
-"Colombia","Buesaco , Nariño, Colombia",-77.1380393111,1.33271145124,"State/Province","route location","transit",NA,"weapons","small arms; ammunition","no",0,1
-"Colombia","Nariño, Colombia",-77.873705979676,1.570812353455,"State/Province","route location",NA,NA,"drugs","cocaine","no",0,1
-"Colombia","160 NM off Tumaco, Nariño departmen",-78.79275,1.79112,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","Tumaco, Nariño, Colombia; 68NM from Tumaco, Nariño, Colombia; 68 NM from Tumaco, Nariño, Colombia; 110 NM northwest of Tumaco Bay, Nariño, Colombia",-78.7670127,1.8077384,"Locality","route location","supply; transit",NA,"drugs","cocaine","yes",1,1
-"Colombia","Pitalito, Huila, Colombia",-76.0449,1.8536,"Locality","route location","transit",NA,"weapons","small arms; ammunition","no",0,0
-"Colombia","Cauca, Colombia",-76.834546679541,2.397437924264,"State/Province","route location","transit",NA,"weapons","granades","no",0,0
-"Colombia","Popayán, Cauca, Colombia",-76.6145619,2.444511,"Locality","route location","transit",NA,"weapons","granades; multiple weapons","no",0,0
-"Colombia","Piendamó, Cauca, Colombia",-76.565487459251,2.715676334341,"State/Province","route location","transit",NA,"drugs","cocaine","no",0,0
-"Colombia","Cali, Valle del Cauca, Colombia",-76.5187809,3.4529814,"Locality","route location","transit",NA,"drugs","cocaine","no",0,1
-"Colombia","Aeropuerto Internacional Alfonso Bonilla Aragón, Palmira, Valle del Cauca, Colombia",-76.3847796,3.5376328,"Locality","route location","transit",NA,"drugs","cocaine; marijuana","no",0,1
-"Colombia","Granada, Meta, Colombia",-73.70781,3.54434,"Locality","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Ginebra, Valle del Cauca, Colombia",-76.191343349804,3.744164983686,"State/Province","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","60 NM of Buenaventura, Valle del Cauca, Colombia",-77.0073647,3.8776163,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","Saldaña, Tolima, Colombia",-75.021004126182,3.91115492399,"State/Province","route location","transit",NA,"drugs","cocaine","no",0,0
-"Colombia","Puerto Lopez, Meta, Colombia",-72.643079919928,4.013923344003,"State/Province","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Andalucía, Valle del Cauca, Colombia",-76.162600505394,4.142521537101,"State/Province","route location","transit",NA,"drugs","cocaine","no",0,0
-"Colombia","Villavicencio, Meta, Colombia",-73.6345253,4.1442287,"Locality","route location","transit",NA,"weapons","granades","no",0,0
-"Colombia","Sevilla, Valle del Cauca, Colombia",-75.891030392575,4.198026658453,"State/Province","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Bogota, D.C., Colombia",-74.18077,4.31465,"State/Province","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Fusagasuga, Cundinamarca, Colombia",-74.3615869,4.3436686,"Locality","route location","transit",NA,"drugs","cocaine","no",0,0
-"Colombia","Agua de Dios, Cundinamarca, Colombia",-74.670659781277,4.372664521295,"State/Province","route location","transit",NA,"drugs","cocaine","no",0,0
-"Colombia","Cajamarca, Tolima, Colombia",-75.496185121115,4.406538863546,"State/Province","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","La Tebaida, Quindio, Colombia",-75.816786638972,4.436312996309,"State/Province","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Calarcá, Quindio, Colombia",-75.640267,4.5287585,"Locality","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","San Pedro de Arimena, Meta, Colombia",-71.58333,4.61666,"Locality","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Mosquera, Cundinamarca, Colombia",-74.230329,4.7051812,"Locality","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Pereira, Risaralda, Colombia",-75.6920466,4.812216,"Locality","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Manizales, Caldas, Colombia (vereda Alto Tablazo)",-75.5306821,5.0414242,"Locality","route location","transit",NA,"drugs","cocaine; marijuana","no",0,0
-"Colombia","Medellin, Antioquia, Colombia",-75.5800345,6.2482172,"Locality","route location","transit",NA,"drugs","marijuana","no",0,0
-"Colombia","Antioquia, Colombia",-75.570613691434,6.926418417236,"State/Province","route location",NA,NA,"drugs","cocaine","no",0,0
-"Colombia","Catatumbo, Zulia, Venezuela",-72.170297549398,9.095600064714,"State/Province","route location","transit",NA,"drugs","cocaine","yes",1,1
-"Colombia","San Onofre, Sucre, Colombia",-75.503502940583,9.812532518281,"State/Province","route location","transit",NA,"drugs","marijuana","no",1,1
-"Colombia","San Juan Nepomuceno, Bolivar, Colombia",-75.065521575521,9.967626166718,"State/Province","route location","transit",NA,"drugs","marijuana","yes",0,1
-"Colombia","El Copey, Cesar, Colombia",-73.912561014836,10.200134806805,"State/Province","route location","transit",NA,"weapons","explosives; ammunition","no",0,1
-"Colombia","1,250 NM south of Clipperton Island, France",-109.20722,10.29216,"Locality","route location","transit",NA,"drugs","cocaine","no",0,0
-"Colombia","Cartagena, Bolívar, Colombia",-75.5020994,10.4025344,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","Puerto de Cartagena, Colombia",-75.550835,10.4182871,"Locality","route location","transit",NA,"drugs","cocaine; liquid cocaine","yes",1,1
-"Colombia","Zona Bananera, Magdalena, Colombia",-74.1563788,10.7628481,"Locality","route location","transit",NA,"drugs","marijuana","yes",1,1
-"Colombia","Barranquilla, Atlantico, Colombia",-74.8009587,10.961041,"Locality","route location",NA,NA,"drugs","cocaine",NA,1,1
-"Colombia","71 NM off Santa Marta, Magdalena, Colombia",-74.2007449,11.2319728,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","Maicao, La Guajira, Colombia",-72.2388276,11.377623,"Locality","route location","transit",NA,"weapons","fussile","yes",1,1
-"Colombia","19 NM north of Puerto Bolívar, La Guajira, Colombia",-71.97365,12.21813,"Locality","route location","supply",NA,"drugs","cocaine; marijuana","no",1,1
-"Colombia","488 NM Concordia, Usulután, El Salvador",-88.55,13.33333,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","260 NM southwest of Puerto Chiapas, México",-92.581746945,15.623242222,"Locality","route location","transit",NA,"drugs","cocaine","no",0,1
-"Colombia","272 NM from Puerto Castilla, Trujillo, Colón, Honduras (Rosalinda fishing banks)",-85.96042,15.91548,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","328 NM southwest of La Paz, Baja California Sur, México",-110.317565357,24.112451989,"Locality","route location","transit",NA,"drugs","cocaine","no",1,1
-"Colombia","33 NM from the Canary Islands, Spain",-15.5,28,"State/Province","route location","transit",NA,"drugs","cocaine","no",1,1
+"Colombia","192 NM southeast of San Cristóbal Island, Galápagos, Ecuador",-89.42442,-0.82532,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","Pasto, Nariño, Colombia",-77.2780995,1.2001855,"Locality","route location",,,"drugs","marijuana","no",0,1
+"Colombia","Buesaco , Nariño, Colombia",-77.1380393111,1.33271145124,"State/Province","route location","transit",,"weapons","small arms; ammunition","no",0,1
+"Colombia","Nariño, Colombia",-77.873705979676,1.570812353455,"State/Province","route location",,,"drugs","cocaine","no",0,1
+"Colombia","160 NM off Tumaco, Nariño departmen",-78.79275,1.79112,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","Tumaco, Nariño, Colombia; 68NM from Tumaco, Nariño, Colombia; 68 NM from Tumaco, Nariño, Colombia; 110 NM northwest of Tumaco Bay, Nariño, Colombia",-78.7670127,1.8077384,"Locality","route location","supply; transit",,"drugs","cocaine","yes",1,1
+"Colombia","Pitalito, Huila, Colombia",-76.0449,1.8536,"Locality","route location","transit",,"weapons","small arms; ammunition","no",0,0
+"Colombia","Cauca, Colombia",-76.834546679541,2.397437924264,"State/Province","route location","transit",,"weapons","granades","no",0,0
+"Colombia","Popayán, Cauca, Colombia",-76.6145619,2.444511,"Locality","route location","transit",,"weapons","granades; multiple weapons","no",0,0
+"Colombia","Piendamó, Cauca, Colombia",-76.565487459251,2.715676334341,"State/Province","route location","transit",,"drugs","cocaine","no",0,0
+"Colombia","Cali, Valle del Cauca, Colombia",-76.5187809,3.4529814,"Locality","route location","transit",,"drugs","cocaine","no",0,1
+"Colombia","Aeropuerto Internacional Alfonso Bonilla Aragón, Palmira, Valle del Cauca, Colombia",-76.3847796,3.5376328,"Locality","route location","transit",,"drugs","cocaine; marijuana","no",0,1
+"Colombia","Granada, Meta, Colombia",-73.70781,3.54434,"Locality","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Ginebra, Valle del Cauca, Colombia",-76.191343349804,3.744164983686,"State/Province","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","60 NM of Buenaventura, Valle del Cauca, Colombia",-77.0073647,3.8776163,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","Saldaña, Tolima, Colombia",-75.021004126182,3.91115492399,"State/Province","route location","transit",,"drugs","cocaine","no",0,0
+"Colombia","Puerto Lopez, Meta, Colombia",-72.643079919928,4.013923344003,"State/Province","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Andalucía, Valle del Cauca, Colombia",-76.162600505394,4.142521537101,"State/Province","route location","transit",,"drugs","cocaine","no",0,0
+"Colombia","Villavicencio, Meta, Colombia",-73.6345253,4.1442287,"Locality","route location","transit",,"weapons","granades","no",0,0
+"Colombia","Sevilla, Valle del Cauca, Colombia",-75.891030392575,4.198026658453,"State/Province","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Bogota, D.C., Colombia",-74.18077,4.31465,"State/Province","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Fusagasuga, Cundinamarca, Colombia",-74.3615869,4.3436686,"Locality","route location","transit",,"drugs","cocaine","no",0,0
+"Colombia","Agua de Dios, Cundinamarca, Colombia",-74.670659781277,4.372664521295,"State/Province","route location","transit",,"drugs","cocaine","no",0,0
+"Colombia","Cajamarca, Tolima, Colombia",-75.496185121115,4.406538863546,"State/Province","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","La Tebaida, Quindio, Colombia",-75.816786638972,4.436312996309,"State/Province","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Calarcá, Quindio, Colombia",-75.640267,4.5287585,"Locality","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","San Pedro de Arimena, Meta, Colombia",-71.58333,4.61666,"Locality","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Mosquera, Cundinamarca, Colombia",-74.230329,4.7051812,"Locality","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Pereira, Risaralda, Colombia",-75.6920466,4.812216,"Locality","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Manizales, Caldas, Colombia (vereda Alto Tablazo)",-75.5306821,5.0414242,"Locality","route location","transit",,"drugs","cocaine; marijuana","no",0,0
+"Colombia","Medellin, Antioquia, Colombia",-75.5800345,6.2482172,"Locality","route location","transit",,"drugs","marijuana","no",0,0
+"Colombia","Antioquia, Colombia",-75.570613691434,6.926418417236,"State/Province","route location",,,"drugs","cocaine","no",0,0
+"Colombia","Catatumbo, Zulia, Venezuela",-72.170297549398,9.095600064714,"State/Province","route location","transit",,"drugs","cocaine","yes",1,1
+"Colombia","San Onofre, Sucre, Colombia",-75.503502940583,9.812532518281,"State/Province","route location","transit",,"drugs","marijuana","no",1,1
+"Colombia","San Juan Nepomuceno, Bolivar, Colombia",-75.065521575521,9.967626166718,"State/Province","route location","transit",,"drugs","marijuana","yes",0,1
+"Colombia","El Copey, Cesar, Colombia",-73.912561014836,10.200134806805,"State/Province","route location","transit",,"weapons","explosives; ammunition","no",0,1
+"Colombia","1,250 NM south of Clipperton Island, France",-109.20722,10.29216,"Locality","route location","transit",,"drugs","cocaine","no",0,0
+"Colombia","Cartagena, Bolívar, Colombia",-75.5020994,10.4025344,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","Puerto de Cartagena, Colombia",-75.550835,10.4182871,"Locality","route location","transit",,"drugs","cocaine; liquid cocaine","yes",1,1
+"Colombia","Zona Bananera, Magdalena, Colombia",-74.1563788,10.7628481,"Locality","route location","transit",,"drugs","marijuana","yes",1,1
+"Colombia","Barranquilla, Atlantico, Colombia",-74.8009587,10.961041,"Locality","route location",,,"drugs","cocaine",,1,1
+"Colombia","71 NM off Santa Marta, Magdalena, Colombia",-74.2007449,11.2319728,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","Maicao, La Guajira, Colombia",-72.2388276,11.377623,"Locality","route location","transit",,"weapons","fussile","yes",1,1
+"Colombia","19 NM north of Puerto Bolívar, La Guajira, Colombia",-71.97365,12.21813,"Locality","route location","supply",,"drugs","cocaine; marijuana","no",1,1
+"Colombia","488 NM Concordia, Usulután, El Salvador",-88.55,13.33333,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","260 NM southwest of Puerto Chiapas, México",-92.581746945,15.623242222,"Locality","route location","transit",,"drugs","cocaine","no",0,1
+"Colombia","272 NM from Puerto Castilla, Trujillo, Colón, Honduras (Rosalinda fishing banks)",-85.96042,15.91548,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","328 NM southwest of La Paz, Baja California Sur, México",-110.317565357,24.112451989,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Colombia","33 NM from the Canary Islands, Spain",-15.5,28,"State/Province","route location","transit",,"drugs","cocaine","no",1,1
