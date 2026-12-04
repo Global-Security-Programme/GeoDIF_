@@ -34,7 +34,7 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
-     .dot { width: 9px; height: 9px; margin: 0 6px; border-radius: 50%; background: #ffffff; border: 1px solid #888888; flex-shrink: 0; }
+     .sstar { width: 15px; height: 15px; margin: 0 3px; flex-shrink: 0; display: block; }   /* seizure star in the legend */
     .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
@@ -201,6 +201,25 @@
       return parts;
     }
 
+    // Seizure star: drawn once at double resolution with its fill and outline baked in
+    // (not tinted on the map), so it stays sharp at small sizes. Fatter points than a
+    // classic star read better when small.
+    function seizureStarImage() {
+      const s = 64, cv = document.createElement("canvas");
+      cv.width = cv.height = s;
+      const g = cv.getContext("2d");
+      g.beginPath();
+      for (let i = 0; i < 10; i++) {                       // 10 corners: outer and inner, in turn
+        const r = i % 2 === 0 ? 28 : 13;
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        g.lineTo(s / 2 + r * Math.cos(a), s / 2 + 2 + r * Math.sin(a));
+      }
+      g.closePath();
+      g.fillStyle = "#8c8c8c"; g.fill();
+      g.lineJoin = "round"; g.lineWidth = 3; g.strokeStyle = "#333333"; g.stroke();
+      return g.getImageData(0, 0, s, s);
+    }
+
     function arrowImage() {
       const s = 24, cv = document.createElement("canvas");
       cv.width = cv.height = s;
@@ -237,6 +256,7 @@
       map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
       map.addSource("seizures", { type: "geojson", data: seizures });
       map.addImage("arrow", arrowImage(), { sdf: true });
+      map.addImage("seizure-star", seizureStarImage(), { pixelRatio: 2 });
 
       // Flow lines (curved, solid)
       map.addLayer({
@@ -254,15 +274,13 @@
         paint: { "icon-color": colorExpr }
       });
 
-      // Seizures on top: white dots (thin dark outline) that grow a little as you zoom in
+      // Seizures on top: grey stars (thin dark outline) that grow a little as you zoom in
       map.addLayer({
-        id: "seizures", type: "circle", source: "seizures",
-        paint: {
-          "circle-color": "#ffffff",
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 6, 4, 9, 6],
-          "circle-stroke-color": "#222222",
-          "circle-stroke-width": 1,
-          "circle-opacity": 1
+        id: "seizures", type: "symbol", source: "seizures",
+        layout: {
+          "icon-image": "seizure-star",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 3, 0.3, 6, 0.42, 9, 0.56],
+          "icon-allow-overlap": true, "icon-ignore-placement": true
         }
       });
 
@@ -292,7 +310,7 @@
       const legend = document.getElementById("legend");
 
       legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
-      legend.appendChild(legendItem('<div class="dot"></div><span>Seizure location</span>', () => {
+      legend.appendChild(legendItem('<svg class="sstar" viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.2 6.9.9-5 4.8 1.2 6.8L12 17l-6.2 3.2L7 13.4 2 8.6l6.9-.9z" fill="#8c8c8c" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Seizure location</span>', () => {
         showSeizures = !showSeizures; applyFilters(); return showSeizures;
       }));
 
