@@ -306,7 +306,6 @@
     const LOC_TYPES = [
       { label: "Trafficking hub",      symbol: '<div class="ldot big"></div>',   keys: ["trafficking hub"] },
       { label: "Single-flow site",     symbol: '<div class="ldot small"></div>', keys: ["single-flow site", "route location"] },
-      { label: "Approximate location", symbol: STAR_SVG,                         keys: [APPROX] }
     ];
     const activeLocTypes = new Set(LOC_TYPES.flatMap(t => t.keys));
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];

@@ -26,7 +26,7 @@ COUNTRIES = {
                   "locations":   "CR_locations.xlsx",
                   "seizures":    "CR_seizures.xlsx"},
     "Colombia":  {"connections": "Colombia_map_unique_connections.csv",
-                  "locations":   "Colombia_map_locations.csv",
+                  "locations":   "Colombia_map_locations(noStars).csv",
                   "seizures":    "Colombia_map_seizures.csv"},
 }
 
@@ -39,7 +39,13 @@ def read_csv(path):
     except UnicodeDecodeError:
         text = raw.decode("cp1252")
     rows = [r for r in csv.DictReader(text.splitlines()) if any((v or "").strip() for v in r.values())]
-    return [{k.strip(): v for k, v in r.items()} for r in rows]
+    return [{column_name(k): v for k, v in r.items() if column_name(k)} for r in rows]
+
+def column_name(name):
+    """Column name as the maps expect it. Tables saved from R (write.csv) write
+    "Location.type" for "Location type" and add an unnamed row-number column:
+    dots become spaces, and the unnamed column is dropped (empty name)."""
+    return (name or "").strip().replace(".", " ")
 
 def read_xlsx(path):
     """First sheet as a list of dicts, skipping empty rows."""

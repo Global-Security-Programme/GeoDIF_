@@ -72,7 +72,7 @@
     const LABELS_URL      = "../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
     const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // from Colombia_map_unique_connections.csv
-    const LOCATIONS_URL   = "../data/locations.geojson";                // from Colombia_map_locations.csv
+    const LOCATIONS_URL   = "../data/locations.geojson";                // from Colombia_map_locations(noStars).csv
                                                                          // (both made by scripts/make_map_data.py)
     const CONFLICT_URL    = "../../shared/conflict/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
                                                                          // grouped into ~25 km cells (events, deaths, weight)
@@ -223,7 +223,6 @@
     const LOC_TYPES = [
       { label: "Trafficking hub",      symbol: '<div class="dot big"></div>',   keys: ["trafficking hub"] },
       { label: "Single-flow site",     symbol: '<div class="dot small"></div>', keys: ["single-flow site", "route location"] },
-      { label: "Approximate location", symbol: STAR_SVG,                        keys: [APPROX] }
     ];
     const active = new Set(FLOW_TYPES.map(t => t.key));
     const activeLocTypes = new Set(LOC_TYPES.flatMap(t => t.keys));
