@@ -272,7 +272,7 @@
         paint: { "icon-color": colorExpr }
       });
 
-      // Seizures on top: white stars (thin dark outline) that grow a little as you zoom in
+      // Seizures on top: grey stars (thin dark outline) that grow a little as you zoom in
       map.addLayer({
         id: "seizures", type: "symbol", source: "seizures",
         layout: {
@@ -280,7 +280,7 @@
           "icon-size": ["interpolate", ["linear"], ["zoom"], 3, 0.38, 6, 0.55, 9, 0.75],
           "icon-allow-overlap": true, "icon-ignore-placement": true
         },
-        paint: { "icon-color": "#ffffff", "icon-halo-color": "#222222", "icon-halo-width": 1.2 }
+        paint: { "icon-color": "#9a9a9a", "icon-halo-color": "#222222", "icon-halo-width": 1.2 }
       });
 
       buildLegend();
@@ -309,7 +309,7 @@
       const legend = document.getElementById("legend");
 
       legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
-      legend.appendChild(legendItem('<svg class="sstar" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z" fill="#ffffff" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Seizure location</span>', () => {
+      legend.appendChild(legendItem('<svg class="sstar" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z" fill="#9a9a9a" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Seizure location</span>', () => {
         showSeizures = !showSeizures; applyFilters(); return showSeizures;
       }));
 
