@@ -42,7 +42,7 @@
       position: absolute; bottom: 30px; left: 12px; z-index: 1;
       background: #222222;  /* dark legend box */ color: #ffffff;
       padding: 14px 18px; border-radius: 6px;
-      font-family: Arial, sans-serif; font-size: 13px; min-width: 150px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
     }
     #legend h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
@@ -55,7 +55,7 @@
       pointer-events: none;
       background: #ffffff;
       color: #000;
-      font-family: sans-serif;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
       font-size: 12px;
       line-height: 1.45;
       padding: 10px 12px;
@@ -71,15 +71,14 @@
     #tooltip .label { color: #777; font-size: 11px; }
 
     /* Small source credit, bottom right (MapLibre's own attribution box) */
-    .maplibregl-ctrl-attrib { font-family: sans-serif; }
+    .maplibregl-ctrl-attrib { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
 
     /* ---- Credits box (bottom right): dark, like the legend ---- */
     .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: #222222 !important; color: #ffffff; }
     .maplibregl-ctrl-attrib a { color: #cccccc !important; }
     .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
-  <style> * { font-family: "EB Garamond", Garamond, Georgia, serif !important; } </style>
+  <style> * { font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important; } </style>
 </head>
 
 <body>
@@ -152,7 +151,7 @@
         { id: "sea-labels", type: "symbol", source: "labels",
           filter: ["all", ["==", ["get", "kind"], "sea"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
           layout: {
-            "text-field": ["get", "name"], "text-font": ["OpenSans-Italic"],
+            "text-field": ["get", "name"], "text-font": ["LiberationSans-Italic"],
             "text-size": ["interpolate", ["linear"], ["zoom"], 1, 10, 5, 14],
             "text-letter-spacing": 0.15, "text-max-width": 6, "symbol-sort-key": ["get", "rank"]
           },
@@ -162,7 +161,7 @@
         { id: "country-labels", type: "symbol", source: "labels",
           filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
           layout: {
-            "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
+            "text-field": ["get", "name"], "text-font": ["LiberationSans-Bold"],
             "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11, 5, 15, 8, 18],
             "text-max-width": 8, "symbol-sort-key": ["get", "rank"]
           },
@@ -172,7 +171,7 @@
         { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
           filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
           layout: {
-            "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
+            "text-field": ["get", "name"], "text-font": ["LiberationSans-Regular"],
             "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
             "text-anchor": "bottom", "text-offset": [0, -0.4], "symbol-sort-key": ["get", "rank"]
           },

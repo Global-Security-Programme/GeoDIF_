@@ -79,7 +79,7 @@
     add({ id: "osm-places", type: "symbol", "source-layer": "place", minzoom: FROM,
           filter: ["match", ["get", "class"], ["city", "town", "village"], true, false],
           layout: { "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
-                    "text-font": ["OpenSans-Regular"],                  // font stored in the repo
+                    "text-font": ["LiberationSans-Regular"],                  // font stored in the repo
                     "text-size": ["match", ["get", "class"], "city", 14, "town", 12, 11] },
           paint: { "text-color": DETAIL.text, "text-halo-color": DETAIL.halo, "text-halo-width": 1,
                    "text-opacity": fadeIn() } });

@@ -27,7 +27,7 @@
       position: absolute; bottom: 30px; left: 12px; z-index: 1;
       background: #222222;  /* dark legend box */ color: #ffffff;
       padding: 14px 18px; border-radius: 6px;
-      font-family: Arial, sans-serif; font-size: 13px; min-width: 150px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
     }
     #legend h4 { margin: 10px 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
     #legend h4:first-child { margin-top: 0; }
@@ -59,7 +59,7 @@
     /* ---- Hover box ---- */
     #tooltip {
       position: absolute; pointer-events: none; z-index: 2; display: none;
-      background: #fff; color: #000; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.45;
+      background: #fff; color: #000; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 12px; line-height: 1.45;
       padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 320px;
     }
     #tooltip b { display: block; margin-bottom: 4px; font-size: 13px; }
@@ -70,8 +70,7 @@
     .maplibregl-ctrl-attrib a { color: #cccccc !important; }
     .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
-  <style> * { font-family: "EB Garamond", Garamond, Georgia, serif !important; } </style>
+  <style> * { font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important; } </style>
 </head>
 
 <body>
@@ -152,7 +151,7 @@
             { id: "country-labels", type: "symbol", source: "labels",
               filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
               layout: {
-                "text-field": ["get", "name"], "text-font": ["OpenSans-Semibold"],
+                "text-field": ["get", "name"], "text-font": ["LiberationSans-Bold"],
                 "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
                 "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
                 "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
@@ -164,7 +163,7 @@
             { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
               filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
               layout: {
-                "text-field": ["get", "name"], "text-font": ["OpenSans-Regular"],
+                "text-field": ["get", "name"], "text-font": ["LiberationSans-Regular"],
                 "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
                 "symbol-sort-key": ["get", "rank"]
               },
