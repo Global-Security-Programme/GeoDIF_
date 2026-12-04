@@ -1,99 +1,99 @@
 "","Case","Location","longitude","latitude","Geographic.level","Location.type","Role.in.illicit.flows","Actors","Illicit.flow.type","Illicit.flow.description","Border.proximity","Within.50.km.of.a.border","Within.100.km.of.a.border"
-"1","Colombia","Santiago de Chile, Chile",-70.6670569,-33.4459946,"Locality","single-flow site","market","","drugs","marijua","no",0,1
-"2","Colombia","Puerto Valparaíso, Chile",-71.626824,-33.0365117,"Locality","single-flow site","transit","","drugs","marijua","no",1,1
+"1","Colombia","Santiago de Chile, Chile",-70.6670569,-33.4459946,"Locality","single-flow site","market","","drugs","marijuana","no",0,1
+"2","Colombia","Puerto Valparaíso, Chile",-71.626824,-33.0365117,"Locality","single-flow site","transit","","drugs","marijuana","no",1,1
 "3","Colombia","Porto de Santos, Brazil",-46.29109,-23.96267,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
-"4","Colombia","Tabatinga, Amazos, Brasil",-69.9403397,-4.2348425,"Locality","single-flow site","supply; transit","","drugs","marijua","no",1,1
-"5","Colombia","Leticia, Amazos, Colombia",-69.9390649,-4.2155963,"Locality","single-flow site","supply","","drugs","marijua","no",1,1
-"6","Colombia","Maos, Amazos, Brasil",-60.025,-3.10194,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijua","no",0,0
+"4","Colombia","Tabatinga, Amazonas, Brasil",-69.9403397,-4.2348425,"Locality","single-flow site","supply; transit","","drugs","marijuana","no",1,1
+"5","Colombia","Leticia, Amazonas, Colombia",-69.9390649,-4.2155963,"Locality","single-flow site","supply","","drugs","marijuana","no",1,1
+"6","Colombia","Manaos, Amazonas, Brasil",-60.025,-3.10194,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijuana","no",0,0
 "7","Colombia","Puerto Marítimo de Guayaquil, Guayaquil, Ecuador",-79.90674,-2.27959,"Locality","single-flow site","supply; transit","","drugs","cocaine","yes",1,1
-"8","Colombia","Moura, Barcelos, Amazos, Brasil",-61.62995,-1.45555,"Locality","single-flow site","market","","drugs","cocaine","no",0,0
-"9","Colombia","Belém, Pará, Brasil",-48.502273,-1.4549817,"Locality","single-flow site","market","","drugs","marijua","no",1,1
+"8","Colombia","Moura, Barcelos, Amazonas, Brasil",-61.62995,-1.45555,"Locality","single-flow site","market","","drugs","cocaine","no",0,0
+"9","Colombia","Belém, Pará, Brasil",-48.502273,-1.4549817,"Locality","single-flow site","market","","drugs","marijuana","no",1,1
 "10","Colombia","Islas Galápagos, Ecuador",-90.5,0,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
-"11","Colombia","Cojimíes, Mabí, Ecuador",-80.0381034,0.3641966,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"12","Colombia","Puerto Asís, Putumayo, Colombia",-76.49768,0.49765,"Locality","single-flow site","market","","drugs","marijua","yes",1,1
+"11","Colombia","Cojimíes, Manabí, Ecuador",-80.0381034,0.3641966,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
+"12","Colombia","Puerto Asís, Putumayo, Colombia",-76.49768,0.49765,"Locality","single-flow site","market","","drugs","marijuana","yes",1,1
 "13","Colombia","Tulcán, Carchi, Ecuador",-77.7191752,0.8123422,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"14","Colombia","Ipiales, riño, Colombia",-77.6353371,0.8232528,"Locality","trafficking hub","market; supply; transit","","drugs; weapons","marihua; cocaine; weapons and ammunition","yes",1,1
+"14","Colombia","Ipiales, Nariño, Colombia",-77.6353371,0.8232528,"Locality","trafficking hub","market; supply; transit","","drugs; weapons","marihuana; cocaine; weapons and ammunition","yes",1,1
 "15","Colombia","Esmeraldas, Ecuador",-79.6561151,0.9519561,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
 "16","Colombia","Mocoa, Putumayo, Colombia",-76.64775,1.14893,"Locality","single-flow site","transit","","drugs","cocaine","no",0,1
-"17","Colombia","Pasto, riño, Colombia",-77.2780995,1.2001855,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijua; ketamine","no",0,1
-"18","Colombia","Mitú, Vaupés, Colombia",-70.2330339,1.2559718,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijua","no",1,1
-"19","Colombia","Florencia, Caqueta, Colombia",-75.6066955,1.6175445,"Locality","single-flow site","market","","drugs","marijua","no",0,0
-"20","Colombia","Tumaco, riño, Colombia; 70 NM from Tumaco, riño, Colombia",-78.7670127,1.8077384,"Locality","single-flow site","supply","","drugs","cocaine","yes",1,1
+"17","Colombia","Pasto, Nariño, Colombia",-77.2780995,1.2001855,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijuana; ketamine","no",0,1
+"18","Colombia","Mitú, Vaupés, Colombia",-70.2330339,1.2559718,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijuana","no",1,1
+"19","Colombia","Florencia, Caqueta, Colombia",-75.6066955,1.6175445,"Locality","single-flow site","market","","drugs","marijuana","no",0,0
+"20","Colombia","Tumaco, Nariño, Colombia; 70 NM from Tumaco, Nariño, Colombia",-78.7670127,1.8077384,"Locality","single-flow site","supply","","drugs","cocaine","yes",1,1
 "21","Colombia","El Bordo, Patía, Cauca, Colombia",-76.9845157,2.1130587,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
-"22","Colombia","San Vicente del Caguan, Caqueta, Colombia",-74.76918,2.11317,"Locality","single-flow site","transit","","drugs","marijua","no",0,0
+"22","Colombia","San Vicente del Caguan, Caqueta, Colombia",-74.76918,2.11317,"Locality","single-flow site","transit","","drugs","marijuana","no",0,0
 "23","Colombia","Popayán, Cauca, Colombia",-76.6145619,2.444511,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
 "24","Colombia","Tambo, Cauca, Colombia",-76.82611,2.73113,"Locality","single-flow site","transit","","weapons","","no",0,1
-"25","Colombia","Boa Vista, Roraima, Brazil",-60.670446,2.8191133,"Locality","single-flow site","market","","drugs","marijua","no",0,1
+"25","Colombia","Boa Vista, Roraima, Brazil",-60.670446,2.8191133,"Locality","single-flow site","market","","drugs","marijuana","no",0,1
 "26","Colombia","Neiva, Huila, Colombia",-75.28688,2.9323,"Locality","single-flow site","market","","drugs","cocaine","no",0,0
-"27","Colombia","Isla Gorgo, Colombia",-78.18431,2.96828,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"28","Colombia","Cali, Valle del Cauca, Colombia",-76.5187809,3.4529814,"Locality","trafficking hub","supply; transit","","drugs; weapons","cocaine; marijua; synthetic drugs; small arms; ammunition","no",0,1
-"29","Colombia","Aeropuerto Interciol Alfonso Bonilla Aragón, Palmira, Valle del Cauca, Colombia",-76.3847796,3.5376328,"Locality","trafficking hub","transit","","drugs","cocaine; marijua","no",0,1
-"30","Colombia","Palmira, Valle del Cauca, Colombia",-76.2984657,3.5389083,"Locality","single-flow site","transit","","drugs","marijua","no",0,1
-"31","Colombia","Grada, Meta, Colombia",-73.70781,3.54434,"Locality","single-flow site","supply","","weapons","","no",0,0
-"32","Colombia","Puerto de Bueventura, Bueventura, Valle del Cauca, Colombia; Bueventura, Valle del Cauca, Colombia; Port of Bueventura, Bueventura, Valle del Cauca, Colombia; 60NM of Bueventura, Valle del Cauca, Colombia",-77.0073647,3.8776163,"Locality","single-flow site","supply; transit","","drugs","cocaine","yes",1,1
+"27","Colombia","Isla Gorgona, Colombia",-78.18431,2.96828,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
+"28","Colombia","Cali, Valle del Cauca, Colombia",-76.5187809,3.4529814,"Locality","trafficking hub","supply; transit","","drugs; weapons","cocaine; marijuana; synthetic drugs; small arms; ammunition","no",0,1
+"29","Colombia","Aeropuerto Internacional Alfonso Bonilla Aragón, Palmira, Valle del Cauca, Colombia",-76.3847796,3.5376328,"Locality","trafficking hub","transit","","drugs","cocaine; marijuana","no",0,1
+"30","Colombia","Palmira, Valle del Cauca, Colombia",-76.2984657,3.5389083,"Locality","single-flow site","transit","","drugs","marijuana","no",0,1
+"31","Colombia","Granada, Meta, Colombia",-73.70781,3.54434,"Locality","single-flow site","supply","","weapons","","no",0,0
+"32","Colombia","Puerto de Buenaventura, Buenaventura, Valle del Cauca, Colombia; Buenaventura, Valle del Cauca, Colombia; Port of Buenaventura, Buenaventura, Valle del Cauca, Colombia; 60NM of Buenaventura, Valle del Cauca, Colombia",-77.0073647,3.8776163,"Locality","single-flow site","supply; transit","","drugs","cocaine","yes",1,1
 "33","Colombia","Puerto de Barranquilla, Colombia",-74.7656,3.9047,"Locality","single-flow site","supply","","drugs","cocaine","no",0,0
 "34","Colombia","Acacias, Meta, Colombia",-73.7658374,3.987212,"Locality","single-flow site","market","","drugs","cocaine","no",0,0
 "35","Colombia","Isla de Malpelo, Colombia",-81.60717,4.00327,"Locality","single-flow site","transit","","drugs","cocaine","yes",0,0
-"36","Colombia","Villavicencio, Meta, Colombia",-73.6345253,4.1442287,"Locality","trafficking hub","market; supply; transit","","drugs; weapons","cocaine; marijua","no",0,0
-"37","Colombia","Aeropuerto Vanguardia, Villavicencio, Meta, Colombia",-73.62120424,4.165499274,"Locality","trafficking hub","transit","","drugs","cocaine; marijua","no",0,0
+"36","Colombia","Villavicencio, Meta, Colombia",-73.6345253,4.1442287,"Locality","trafficking hub","market; supply; transit","","drugs; weapons","cocaine; marijuana","no",0,0
+"37","Colombia","Aeropuerto Vanguardia, Villavicencio, Meta, Colombia",-73.62120424,4.165499274,"Locality","trafficking hub","transit","","drugs","cocaine; marijuana","no",0,0
 "38","Colombia","Aeropuerto Perales, Ibague, Tolima, Colombia",-75.137853,4.4240673,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
-"39","Colombia","Ibagué, Tolima, Colombia",-75.2434283,4.4449323,"Locality","single-flow site","market; transit","","drugs","marijua","no",0,0
-"40","Colombia","Pacaraima, Roraima, Brazil",-61.1393793,4.4833935,"Locality","single-flow site","transit","","drugs","marijua","no",1,1
-"41","Colombia","Armenia, Quindio, Colombia",-75.6778603,4.5328876,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijua","no",0,0
-"42","Colombia","Soacha, Cundimarca, Colombia",-74.2115336,4.5821231,"Locality","single-flow site","transit","","drugs","marijua","no",0,0
-"43","Colombia","Aeropuerto Interciol El Dorado, Bogota, D.C., Colombia",-74.1422317,4.698125,"Locality","single-flow site","market; transit","","drugs","cocaine","no",0,0
+"39","Colombia","Ibagué, Tolima, Colombia",-75.2434283,4.4449323,"Locality","single-flow site","market; transit","","drugs","marijuana","no",0,0
+"40","Colombia","Pacaraima, Roraima, Brazil",-61.1393793,4.4833935,"Locality","single-flow site","transit","","drugs","marijuana","no",1,1
+"41","Colombia","Armenia, Quindio, Colombia",-75.6778603,4.5328876,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijuana","no",0,0
+"42","Colombia","Soacha, Cundinamarca, Colombia",-74.2115336,4.5821231,"Locality","single-flow site","transit","","drugs","marijuana","no",0,0
+"43","Colombia","Aeropuerto Internacional El Dorado, Bogota, D.C., Colombia",-74.1422317,4.698125,"Locality","single-flow site","market; transit","","drugs","cocaine","no",0,0
 "44","Colombia","Pereira, Risaralda, Colombia",-75.6920466,4.812216,"Locality","trafficking hub","market","","drugs","cocaine; mDMA","no",0,0
-"45","Colombia","Aeropuerto Interciol Matecaña, Pereira, Risaralda, Colombia",-75.7372232,4.814282,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
-"46","Colombia","Villamaría, Caldas, Colombia",-75.5094586,5.0356684,"Locality","single-flow site","market","","drugs","marijua","no",0,0
-"47","Colombia","Manizales, Caldas, Colombia",-75.5098239,5.0676781,"Locality","trafficking hub","market","","drugs","marijua; synthetic drug","no",0,0
-"48","Colombia","Medellin, Antioquia, Colombia",-75.5800345,6.2482172,"Locality","trafficking hub","market; supply; transit","","drugs; weapons","marihua; marihua, cocaine; weapons and ammunition; cocaine; coca paste","no",0,0
+"45","Colombia","Aeropuerto Internacional Matecaña, Pereira, Risaralda, Colombia",-75.7372232,4.814282,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
+"46","Colombia","Villamaría, Caldas, Colombia",-75.5094586,5.0356684,"Locality","single-flow site","market","","drugs","marijuana","no",0,0
+"47","Colombia","Manizales, Caldas, Colombia",-75.5098239,5.0676781,"Locality","trafficking hub","market","","drugs","marijuana; synthetic drug","no",0,0
+"48","Colombia","Medellin, Antioquia, Colombia",-75.5800345,6.2482172,"Locality","trafficking hub","market; supply; transit","","drugs; weapons","marihuana; marihuana, cocaine; weapons and ammunition; cocaine; coca paste","no",0,0
 "49","Colombia","Urabá, Colombia",-75.51305,6.82841,"Locality","single-flow site","transit","","drugs","liquid cocaine","no",0,0
 "50","Colombia","El Rosario, Arauca, Colombia",-70.86671,6.94997,"Locality","single-flow site","transit","","weapons","","yes",1,1
 "51","Colombia","Arauca, Colombia",-70.7573471,7.0861731,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
 "52","Colombia","Puerto Antioquia, Colombia",-75.33993,7.53669,"Locality","single-flow site","supply","","drugs","cocaine","yes",0,0
-"53","Colombia","Apartado, Antioquia, Colombia",-76.63479,7.88561,"Locality","single-flow site","market","","drugs","marijua","yes",1,1
-"54","Colombia","Cucuta, Norte de Santander, Colombia",-72.4913939,7.8862388,"Locality","trafficking hub","market","","drugs","cocaine; marijua","yes",1,1
+"53","Colombia","Apartado, Antioquia, Colombia",-76.63479,7.88561,"Locality","single-flow site","market","","drugs","marijuana","yes",1,1
+"54","Colombia","Cucuta, Norte de Santander, Colombia",-72.4913939,7.8862388,"Locality","trafficking hub","market","","drugs","cocaine; marijuana","yes",1,1
 "55","Colombia","Bahía Colombia, Turbo, Antioquia, Colombia",-76.83704,7.93643,"Locality","single-flow site","supply","","drugs","cocaine","yes",1,1
 "56","Colombia","Caucasia, Antioquia, Colombia",-75.1968546,7.9873472,"Locality","single-flow site","supply","clan del Golfo","drugs","cocaine","no",0,0
-"57","Colombia","Aguachica, Cesar, Colombia",-73.5998366,8.3102286,"Locality","single-flow site","market","","drugs","marijua","no",0,0
+"57","Colombia","Aguachica, Cesar, Colombia",-73.5998366,8.3102286,"Locality","single-flow site","market","","drugs","marijuana","no",0,0
 "58","Colombia","Necocli, Antioquia, Colombia",-76.78497,8.42321,"Locality","single-flow site","transit","clan del Golfo","drugs","cocaine","yes",1,1
-"59","Colombia","Monteria, Cordoba, Colombia",-75.8844118,8.742688,"Locality","trafficking hub","market; transit","autodefensas Gaitanistas de Colombia","drugs","cocaine; marijua","no",0,1
+"59","Colombia","Monteria, Cordoba, Colombia",-75.8844118,8.742688,"Locality","trafficking hub","market; transit","autodefensas Gaitanistas de Colombia","drugs","cocaine; marijuana","no",0,1
 "60","Colombia","La Gabarra, Tibu, Norte de Santander, Colombia",-72.89877,9.00016,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
 "61","Colombia","Encontrados, Catatumbo, Zulia, Venezuela",-72.2379522,9.0596564,"Locality","single-flow site","transit","","drugs","cocaine","no",0,1
 "62","Colombia","Municipio Guajira, Zulia, Venezuela",-71.16142,9.18642,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"63","Colombia","Cristóbal Port, Colón, Pama",-79.9043929,9.3535717,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"64","Colombia","Puerto Colon, Colón,Pama",-79.91052,9.36015,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"65","Colombia","Plato, Magdale, Colombia",-74.78297,9.79191,"Locality","single-flow site","market; transit","","drugs","marijua","no",0,1
+"63","Colombia","Cristóbal Port, Colón, Panama",-79.9043929,9.3535717,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
+"64","Colombia","Puerto Colon, Colón,Panama",-79.91052,9.36015,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
+"65","Colombia","Plato, Magdalena, Colombia",-74.78297,9.79191,"Locality","single-flow site","market; transit","","drugs","marijuana","no",0,1
 "66","Colombia","Isla de Clipperton, Francia",-109.21667,10.28333,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
-"67","Colombia","Cartage, Bolivar, Colombia; El Zapatero, Cartage de Indias, Bolívar, Colombia",-75.5020994,10.4025344,"Locality","trafficking hub","market; supply; transit","clan del Golfo","drugs","cocaine; marihua; synthetic drug precursors","yes",1,1
-"68","Colombia","Puerto de Cartage, Colombia",-75.550835,10.4182871,"Locality","trafficking hub","supply; transit","","drugs","cocaine; liquid cocaine","yes",1,1
-"69","Colombia","Aeropuerto Interciol Rafael Núñez,  Cartage, Bolivar, Colombia",-75.5163868,10.4455943,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"70","Colombia","Valledupar, Cesar, Colombia",-73.2570353,10.4690257,"Locality","trafficking hub","market","","drugs; weapons","marijua; ammunition; explosives","yes",1,1
-"71","Colombia","Barranquilla, Atlantico, Colombia",-74.8009587,10.961041,"Locality","trafficking hub","market; transit","","drugs","marijua; synthetic drug precursors","yes",1,1
-"72","Colombia","Puerto Colombia, Barranquilla, Atlantico, Colombia",-74.8436775,11.01326113,"Locality","single-flow site","transit","","drugs","marijua","yes",1,1
-"73","Colombia","Santa Marta, Magdale, Colombia",-74.2007449,11.2319728,"Locality","trafficking hub","supply; transit","","drugs; weapons","explosives; ammunition; cocaine","yes",1,1
-"74","Colombia","Puerto de Santa Marta, Pescaíto, Santa Marta, Magdale, Colombia",-74.1933688,11.2690884,"Locality","single-flow site","supply","","drugs","cocaine","no",1,1
-"75","Colombia","Maicao, La Guajira, Colombia",-72.2388276,11.377623,"Locality","trafficking hub","supply","","drugs","cocaine; marijua","yes",1,1
-"76","Colombia","Puerto Inglés, La Guajira, Colombia",-71.1840435,11.9874343,"Locality","trafficking hub","supply","","drugs","cocaine; marijua","no",1,1
-"77","Colombia","San Andres, Archipielago de San Andres, Providencia y Santa Catali, Colombia",-81.71665,12.54793,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijua","yes",0,0
-"78","Colombia","406 NM south of Punta Remedios, Acajutla, Sonsote, El Salvador; 430 NM south of Punta Remedios, Acajutla, Sonsote, El Salvador",-89.8,13.53333,"Locality","route location","transit","segunda Marquetalia; Alfonso Cano structure","drugs","cocaine","no",1,1
+"67","Colombia","Cartagena, Bolivar, Colombia; El Zapatero, Cartagena de Indias, Bolívar, Colombia",-75.5020994,10.4025344,"Locality","trafficking hub","market; supply; transit","clan del Golfo","drugs","cocaine; marihuana; synthetic drug precursors","yes",1,1
+"68","Colombia","Puerto de Cartagena, Colombia",-75.550835,10.4182871,"Locality","trafficking hub","supply; transit","","drugs","cocaine; liquid cocaine","yes",1,1
+"69","Colombia","Aeropuerto Internacional Rafael Núñez,  Cartagena, Bolivar, Colombia",-75.5163868,10.4455943,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
+"70","Colombia","Valledupar, Cesar, Colombia",-73.2570353,10.4690257,"Locality","trafficking hub","market","","drugs; weapons","marijuana; ammunition; explosives","yes",1,1
+"71","Colombia","Barranquilla, Atlantico, Colombia",-74.8009587,10.961041,"Locality","trafficking hub","market; transit","","drugs","marijuana; synthetic drug precursors","yes",1,1
+"72","Colombia","Puerto Colombia, Barranquilla, Atlantico, Colombia",-74.8436775,11.01326113,"Locality","single-flow site","transit","","drugs","marijuana","yes",1,1
+"73","Colombia","Santa Marta, Magdalena, Colombia",-74.2007449,11.2319728,"Locality","trafficking hub","supply; transit","","drugs; weapons","explosives; ammunition; cocaine","yes",1,1
+"74","Colombia","Puerto de Santa Marta, Pescaíto, Santa Marta, Magdalena, Colombia",-74.1933688,11.2690884,"Locality","single-flow site","supply","","drugs","cocaine","no",1,1
+"75","Colombia","Maicao, La Guajira, Colombia",-72.2388276,11.377623,"Locality","trafficking hub","supply","","drugs","cocaine; marijuana","yes",1,1
+"76","Colombia","Puerto Inglés, La Guajira, Colombia",-71.1840435,11.9874343,"Locality","trafficking hub","supply","","drugs","cocaine; marijuana","no",1,1
+"77","Colombia","San Andres, Archipielago de San Andres, Providencia y Santa Catalina, Colombia",-81.71665,12.54793,"Locality","trafficking hub","market; transit","","drugs","cocaine; marijuana","yes",0,0
+"78","Colombia","406 NM south of Punta Remedios, Acajutla, Sonsonate, El Salvador; 430 NM south of Punta Remedios, Acajutla, Sonsonate, El Salvador",-89.8,13.53333,"Locality","route location","transit","segunda Marquetalia; Alfonso Cano structure","drugs","cocaine","no",1,1
 "79","Colombia","Manzanillo, Colima, México",-104.3261979,19.11043739,"Locality","single-flow site","market","","drugs","cocaine","no",1,1
 "80","Colombia","Puerto de Veracruz, Mexico",-96.1921745,19.2008359,"Locality","single-flow site","transit","","drugs","liquid cocaine","yes",1,1
 "81","Colombia","Puerto de Veracruz, Veracruz, México",-96.1916981,19.202395,"Locality","single-flow site","market","","drugs","cocaine","no",1,1
-"82","Colombia","Isla de Pasión, Cozumel, Quinta Roo, México",-86.86532833,20.54753861,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
+"82","Colombia","Isla de Pasión, Cozumel, Quintana Roo, México",-86.86532833,20.54753861,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
 "83","Colombia","Beirut, Lebanon",35.5039614,33.8880651,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
 "84","Colombia","Malta Freeport, Birżebbuġa, Nofsinhar, Malta",14.537859,35.815988,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
 "85","Colombia","Puerto de Málaga, Málaga, Andalucía, Spain",-4.4211526,36.708545,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
 "86","Colombia","Sevilla, Spain",-5.9962951,37.38264,"Locality","single-flow site","transit","","drugs","cocaine","no",0,1
 "87","Colombia","Azores, Portugal",-25.67282,37.74058,"Locality","single-flow site","transit","","drugs","cocaine","no",1,1
 "88","Colombia","Porto di Gioia Tauro, Gioia Tauro, Calabria, Italia",15.9080081,38.4574884,"Locality","single-flow site","market","","drugs","cocaine","yes",1,1
-"89","Colombia","Puerto de Valencia, Valencia, Comunidad Valencia, Spain",-0.3219507,39.4618272,"Locality","trafficking hub","market; transit","","drugs","cocaine; liquid cocaine","yes",1,1
+"89","Colombia","Puerto de Valencia, Valencia, Comunidad Valenciana, Spain",-0.3219507,39.4618272,"Locality","trafficking hub","market; transit","","drugs","cocaine; liquid cocaine","yes",1,1
 "90","Colombia","Madrid, Spain",-3.7003454,40.4166909,"Locality","single-flow site","market","","drugs","cocaine","no",0,0
 "91","Colombia","Aeropuerto Adolfo Suárez Madrid-Barajas, Madrid, Spain",-3.56948,40.49181,"Locality","single-flow site","transit","","drugs","cocaine","no",0,0
 "92","Colombia","Porto de Leixões, Oporto, Portugal",-8.7031,41.18286,"Locality","single-flow site","market","","drugs","coca paste","no",1,1
 "93","Colombia","Port of Karadeniz Ereğli, Turkey",31.416633,41.2821141,"Locality","single-flow site","market; transit","","drugs","cocaine","no",1,1
 "94","Colombia","Porto de Marín, Pontevedra, Galicia, Spain ",-8.69768,42.39944,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"95","Colombia","Porto di Livorno, Livorno, Tosca, Italia",10.3014,43.55253,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
+"95","Colombia","Porto di Livorno, Livorno, Toscana, Italia",10.3014,43.55253,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
 "96","Colombia","Porto di Genova, Italia",9.84424,44.10916,"Locality","single-flow site","market; transit","","drugs","cocaine","yes",1,1
 "97","Colombia","Porto di Trieste, Italy",13.7584,45.6366,"Locality","single-flow site","market; transit","Clan del Golfo; 'Ndrangheta","drugs","cocaine","yes",1,1
 "98","Colombia","Brussels Airport, Zaventem, Halle-Vilvoorde, Vlaams-Brabant, Belgium",4.48444,50.90139,"Locality","single-flow site","supply","","drugs","mDMA","no",0,1
