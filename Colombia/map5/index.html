@@ -49,6 +49,8 @@
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
+    .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
+           font-size: 10px; line-height: 16px; text-align: center; color: #ffffff; }   /* level badge: 1 = national, 2 = subnational */
 
     /* ---- Swipe: the right map sits on top, clipped to the right of the divider ---- */
     #map-right { clip-path: inset(0 0 0 50%); }
@@ -348,6 +350,13 @@
     // V. Load all layers and draw them on both maps
     // ------------------------------------------------------------------
     const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
+    // Geographic level of each flow ("_level", made by scripts/make_map_data.py):
+    // national = both ends at country level; subnational = all the others (as in map 2)
+    const LEVELS = [
+      { key: "national",    label: "National",    badge: "1" },
+      { key: "subnational", label: "Subnational", badge: "2" }
+    ];
+    const activeLevels = new Set(LEVELS.map(l => l.key));   // both shown at the start
     let showSeizures = true;
     let showConflict = true;
     // Location types, as in map 2: "route location" drawn like a single-flow site,
@@ -493,7 +502,8 @@
     // VI. Legend: seizures, locations, conflict, the two department indicators, flows
     // ------------------------------------------------------------------
     function applyFilters() {
-      const f = ["in", ["get", "_type"], ["literal", [...activeFlows]]];
+      const f = ["all", ["in", ["get", "_type"], ["literal", [...activeFlows]]],
+                        ["in", ["get", "_level"], ["literal", [...activeLevels]]]];
       maps.forEach(m => {
         m.setFilter("flows", f);
         m.setFilter("heads", f);
@@ -572,6 +582,15 @@
         legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
           activeFlows.has(t.key) ? activeFlows.delete(t.key) : activeFlows.add(t.key);
           applyFilters(); return activeFlows.has(t.key);
+        }));
+      });
+
+      // Geographic level of the flows: national / subnational, each switched on and off on its own
+      legend.insertAdjacentHTML("beforeend", "<h4>Geographic level</h4>");
+      LEVELS.forEach(l => {
+        legend.appendChild(legendItem(`<span class="lvl">${l.badge}</span><span>${l.label}</span>`, () => {
+          activeLevels.has(l.key) ? activeLevels.delete(l.key) : activeLevels.add(l.key);
+          applyFilters(); return activeLevels.has(l.key);
         }));
       });
 
