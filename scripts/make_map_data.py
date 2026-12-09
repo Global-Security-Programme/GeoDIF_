@@ -17,6 +17,8 @@ Extra fields, for the maps only (not shown in the hover boxes):
              A name missing from that table counts as imprecise if it is a bare place
              name with no comma (a country, e.g. "Panama" or "Aruba"), and as precise
              otherwise (e.g. "Golfito, Costa Rica" or "9 NM Aruba").
+             Costa Rica instead uses its own "From/To Geographic Level" columns:
+             national only if BOTH are "country" ("levels": "columns" below).
 
 Run from the repo root, naming the country folder:
     python scripts/make_map_data.py costarica
@@ -33,6 +35,7 @@ import sys
 COUNTRIES = {
     "CostaRica": {"connections": "CR_Unique_connections.csv",
                   "locations":   "CR_locations.xlsx",
+                  "levels":      "columns",        # "_level" from From/To Geographic Level
                   "seizures":    "CR_seizures.xlsx"},
     "Colombia":  {"connections": "Colombia_map_unique_connections.csv",
                   "locations":   "Colombia_map_locations(noStars).csv",   # drawn on the maps
@@ -125,6 +128,12 @@ def name_key(value):
     """Place name for matching From/To with Location: lower case, single spaces."""
     return " ".join(clean("", value).lower().split())
 
+class LevelColumns:
+    """National only if both "From Geographic Level" and "To Geographic Level" are "country"."""
+    def national(self, props):
+        return all(clean("", props.get(f"{e} Geographic Level")).lower() == "country" for e in ("From", "To"))
+    guessed = ()
+
 class Levels:
     """Tells whether a place is imprecise ("insufficient geographical accuracy")."""
     def __init__(self, locations_src):
@@ -132,6 +141,8 @@ class Levels:
         self.approx = {name_key(r.get("Location")) for r in rows if APPROX in clean("", r.get("Location type")).lower()}
         self.known = {name_key(r.get("Location")) for r in rows}
         self.guessed = set()                     # names not in the table (reported at the end)
+    def national(self, props):
+        return self.imprecise(props["From"]) and self.imprecise(props["To"])
     def imprecise(self, name):
         key = name_key(name)
         if key in self.known:
@@ -149,8 +160,7 @@ def connections(src, out, levels=None):
         props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
         props["_type"] = props["Illicit flow type"].lower()
         if levels:
-            both = levels.imprecise(props["From"]) and levels.imprecise(props["To"])
-            props["_level"] = "national" if both else "subnational"
+            props["_level"] = "national" if levels.national(props) else "subnational"
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
     write(features, out)
@@ -170,9 +180,9 @@ if __name__ == "__main__":
     country = sys.argv[1]
     files = COUNTRIES[country]
     data = f"{country}/data/"
-    # "_level" only for countries with a "levels" table (Costa Rica: not yet, its locations
-    # table has no "insufficient geographical accuracy" rows for the country/province ends)
-    levels = Levels(data + files["levels"]) if "levels" in files else None
+    # "_level": from the full locations table (Colombia) or from the Geographic Level columns (Costa Rica)
+    levels = (LevelColumns() if files.get("levels") == "columns"
+              else Levels(data + files["levels"]) if "levels" in files else None)
     connections(data + files["connections"], data + "connections_unique.geojson", levels)
     points(data + files["locations"], data + "locations.geojson")
     points(data + files["seizures"], data + "seizures.geojson")

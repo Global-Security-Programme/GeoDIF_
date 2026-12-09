@@ -45,6 +45,8 @@
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
+    .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
+           font-size: 10px; line-height: 16px; text-align: center; color: #ffffff; }   /* level badge: 1 = national, 2 = subnational */
 
     /* ---- Hover box ---- */
     #tooltip {
@@ -228,6 +230,13 @@
     // IV. Load the connections, locations and UCDP conflict data, and draw them
     // ------------------------------------------------------------------
     const active = new Set(FLOW_TYPES.map(t => t.key));
+    // Geographic level of each flow ("_level", made by scripts/make_map_data.py):
+    // national = both ends at country level ("From/To Geographic Level"); subnational = all the others
+    const LEVELS = [
+      { key: "national",    label: "National",    badge: "1" },
+      { key: "subnational", label: "Subnational", badge: "2" }
+    ];
+    const activeLevels = new Set(LEVELS.map(l => l.key));   // both shown at the start
     const activeLocTypes = new Set(["trafficking hub", "single-flow site"]);
     let showConflict = true;
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
@@ -329,7 +338,8 @@
     // V. Legend: click a flow type or location type to hide / show it
     // ------------------------------------------------------------------
     function applyFilter() {
-      const f = ["in", ["get", "_type"], ["literal", [...active]]];
+      const f = ["all", ["in", ["get", "_type"], ["literal", [...active]]],
+                        ["in", ["get", "_level"], ["literal", [...activeLevels]]]];
       map.setFilter("flows", f);
       map.setFilter("heads", f);
       map.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
@@ -357,6 +367,20 @@
         item.onclick = () => {
           active.has(t.key) ? active.delete(t.key) : active.add(t.key);
           item.classList.toggle("off", !active.has(t.key));
+          applyFilter();
+        };
+        legend.appendChild(item);
+      });
+
+      // Geographic level of the flows: national / subnational, each switched on and off on its own
+      legend.insertAdjacentHTML("beforeend", "<h4>Geographic level</h4>");
+      LEVELS.forEach(l => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="lvl">${l.badge}</span><span>${l.label}</span>`;
+        item.onclick = () => {
+          activeLevels.has(l.key) ? activeLevels.delete(l.key) : activeLevels.add(l.key);
+          item.classList.toggle("off", !activeLevels.has(l.key));
           applyFilter();
         };
         legend.appendChild(item);
