@@ -7,7 +7,16 @@ Turn a country's three GeoDIF tables into the GeoJSON files its maps read.
 
 Every column is kept for the hover boxes, with the spreadsheet's own column
 names, except the coordinates (they become the position on the map).
-One extra field, "_type", is the flow type in lower case: the maps colour by it.
+Extra fields, for the maps only (not shown in the hover boxes):
+  "_type"  = the flow type in lower case: the maps colour by it.
+  "_level" (flows only) = "national" if BOTH ends of the flow are places with
+             "insufficient geographical accuracy", otherwise "subnational"
+             (two precise places, or one precise place and one imprecise).
+             The ends are looked up by name ("From"/"To" = "Location", case and spaces
+             ignored) in the "levels" table: the full locations table, stars included.
+             A name missing from that table counts as imprecise if it is a bare place
+             name with no comma (a country, e.g. "Panama" or "Aruba"), and as precise
+             otherwise (e.g. "Golfito, Costa Rica" or "9 NM Aruba").
 
 Run from the repo root, naming the country folder:
     python scripts/make_map_data.py costarica
@@ -26,7 +35,8 @@ COUNTRIES = {
                   "locations":   "CR_locations.xlsx",
                   "seizures":    "CR_seizures.xlsx"},
     "Colombia":  {"connections": "Colombia_map_unique_connections.csv",
-                  "locations":   "Colombia_map_locations(noStars).csv",
+                  "locations":   "Colombia_map_locations(noStars).csv",   # drawn on the maps
+                  "levels":      "Colombia_map_locations.csv",            # all locations, for "_level"
                   "seizures":    "Colombia_map_seizures.csv"},
 }
 
@@ -109,8 +119,27 @@ def points(src, out):
 
 # IV. Lines: connections -------------------------------------------------------
 COORDS = ("from_latitude", "from_longitude", "to_latitude", "to_longitude")
+APPROX = "insufficient geographical accuracy"
 
-def connections(src, out):
+def name_key(value):
+    """Place name for matching From/To with Location: lower case, single spaces."""
+    return " ".join(clean("", value).lower().split())
+
+class Levels:
+    """Tells whether a place is imprecise ("insufficient geographical accuracy")."""
+    def __init__(self, locations_src):
+        rows = read_table(locations_src)
+        self.approx = {name_key(r.get("Location")) for r in rows if APPROX in clean("", r.get("Location type")).lower()}
+        self.known = {name_key(r.get("Location")) for r in rows}
+        self.guessed = set()                     # names not in the table (reported at the end)
+    def imprecise(self, name):
+        key = name_key(name)
+        if key in self.known:
+            return key in self.approx
+        self.guessed.add(clean("", name))
+        return "," not in key and not key[:1].isdigit()   # bare name (a country) = imprecise
+
+def connections(src, out, levels=None):
     features, skipped = [], []
     for row in read_table(src):
         a = (number(get(row, "From_longitude")), number(get(row, "From_latitude")))
@@ -119,9 +148,18 @@ def connections(src, out):
             skipped.append(f'{clean("", row["From"])} -> {clean("", row["To"])}'); continue
         props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
         props["_type"] = props["Illicit flow type"].lower()
+        if levels:
+            both = levels.imprecise(props["From"]) and levels.imprecise(props["To"])
+            props["_level"] = "national" if both else "subnational"
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
     write(features, out)
+    if levels:
+        n = [f["properties"]["_level"] for f in features]
+        print(f"     national: {n.count('national')}, subnational: {n.count('subnational')}")
+        if levels.guessed:
+            print("     not in the locations table (bare name = imprecise, otherwise precise):",
+                  "; ".join(sorted(levels.guessed)))
     if skipped:
         print("     skipped (missing coordinates):", "; ".join(skipped))
 
@@ -132,6 +170,9 @@ if __name__ == "__main__":
     country = sys.argv[1]
     files = COUNTRIES[country]
     data = f"{country}/data/"
-    connections(data + files["connections"], data + "connections_unique.geojson")
+    # "_level" only for countries with a "levels" table (Costa Rica: not yet, its locations
+    # table has no "insufficient geographical accuracy" rows for the country/province ends)
+    levels = Levels(data + files["levels"]) if "levels" in files else None
+    connections(data + files["connections"], data + "connections_unique.geojson", levels)
     points(data + files["locations"], data + "locations.geojson")
     points(data + files["seizures"], data + "seizures.geojson")
