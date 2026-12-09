@@ -406,11 +406,6 @@
     function buildLegend() {
       const legend = document.getElementById("legend");
 
-      // Each title is the on/off switch for the colours on its side
-      legend.append(
-        ...toggleTitle(`&#9664; Left: ${INDICATORS.ipm.title}`, stepsHtml(INDICATORS.ipm), () => toggleFill(left)),
-        ...toggleTitle(`Right &#9654;: ${INDICATORS.sec.title}`, stepsHtml(INDICATORS.sec), () => toggleFill(right)));
-
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
         legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
@@ -427,6 +422,11 @@
           applyFilters(); return activeLevels.has(l.key);
         }));
       });
+
+      // Each title is the on/off switch for the colours on its side
+      legend.append(
+        ...toggleTitle(`&#9664; Left: ${INDICATORS.ipm.title}`, stepsHtml(INDICATORS.ipm), () => toggleFill(left)),
+        ...toggleTitle(`Right &#9654;: ${INDICATORS.sec.title}`, stepsHtml(INDICATORS.sec), () => toggleFill(right)));
 
       legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Drag the divider to compare<br>Click an item or title to hide / show</div>');
     }

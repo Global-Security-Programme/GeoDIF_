@@ -551,32 +551,6 @@
     function buildLegend() {
       const legend = document.getElementById("legend");
 
-      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
-      legend.appendChild(legendItem('<div class="sdot"></div><span>Seizure location</span>', () => {
-        showSeizures = !showSeizures; applyFilters(); return showSeizures;
-      }));
-
-      // Locations: one item per location type (dot size, or star)
-      legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
-      LOC_TYPES.forEach(({ label, symbol, keys }) => {
-        legend.appendChild(legendItem(`${symbol}<span>${label}</span>`, () => {
-          const on = !activeLocTypes.has(keys[0]);
-          keys.forEach(k => on ? activeLocTypes.add(k) : activeLocTypes.delete(k));
-          applyFilters(); return on;
-        }));
-      });
-
-      // Conflict: the title is the on/off switch (the colour bar only explains the colours)
-      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>', () => {
-        showConflict = !showConflict; applyFilters(); return showConflict;
-      }));
-
-      // Departments: poverty on the left of the divider, security and justice on the right
-      // Each title is the on/off switch for the colours on its side
-      legend.append(
-        ...toggleTitle(`&#9664; Left: ${INDICATORS.ipm.title}`, stepsHtml(INDICATORS.ipm), () => toggleFill(left)),
-        ...toggleTitle(`Right &#9654;: ${INDICATORS.sec.title}`, stepsHtml(INDICATORS.sec), () => toggleFill(right)));
-
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
         legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
@@ -593,6 +567,32 @@
           applyFilters(); return activeLevels.has(l.key);
         }));
       });
+
+      // Locations: one item per location type (dot size, or star)
+      legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
+      LOC_TYPES.forEach(({ label, symbol, keys }) => {
+        legend.appendChild(legendItem(`${symbol}<span>${label}</span>`, () => {
+          const on = !activeLocTypes.has(keys[0]);
+          keys.forEach(k => on ? activeLocTypes.add(k) : activeLocTypes.delete(k));
+          applyFilters(); return on;
+        }));
+      });
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
+      legend.appendChild(legendItem('<div class="sdot"></div><span>Seizure location</span>', () => {
+        showSeizures = !showSeizures; applyFilters(); return showSeizures;
+      }));
+
+      // Conflict: the title is the on/off switch (the colour bar only explains the colours)
+      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>', () => {
+        showConflict = !showConflict; applyFilters(); return showConflict;
+      }));
+
+      // Departments: poverty on the left of the divider, security and justice on the right
+      // Each title is the on/off switch for the colours on its side
+      legend.append(
+        ...toggleTitle(`&#9664; Left: ${INDICATORS.ipm.title}`, stepsHtml(INDICATORS.ipm), () => toggleFill(left)),
+        ...toggleTitle(`Right &#9654;: ${INDICATORS.sec.title}`, stepsHtml(INDICATORS.sec), () => toggleFill(right)));
 
       legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Drag the divider to compare<br>Click an item or title to hide / show</div>');
     }

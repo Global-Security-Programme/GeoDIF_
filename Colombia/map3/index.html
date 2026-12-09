@@ -320,11 +320,6 @@
     function buildLegend() {
       const legend = document.getElementById("legend");
 
-      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
-      legend.appendChild(legendItem('<div class="sdot"></div><span>Seizure location</span>', () => {
-        showSeizures = !showSeizures; applyFilters(); return showSeizures;
-      }));
-
       legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
       FLOW_TYPES.forEach(t => {
         legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
@@ -341,6 +336,11 @@
           applyFilters(); return activeLevels.has(l.key);
         }));
       });
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Seizures</h4>");
+      legend.appendChild(legendItem('<div class="sdot"></div><span>Seizure location</span>', () => {
+        showSeizures = !showSeizures; applyFilters(); return showSeizures;
+      }));
 
       legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Click to hide / show</div>');
     }
