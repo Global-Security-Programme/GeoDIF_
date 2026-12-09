@@ -260,8 +260,8 @@
     // Geographic level of each flow ("_level", made by scripts/make_map_data.py):
     // national = both ends have "insufficient geographical accuracy"; subnational = all the others
     const LEVELS = [
-      { key: "national",    label: "National (level 1)",    badge: "1" },
-      { key: "subnational", label: "Subnational (level 2)", badge: "2" }
+      { key: "national",    label: "National",    badge: "1" },
+      { key: "subnational", label: "Subnational", badge: "2" }
     ];
     const activeLevels = new Set(LEVELS.map(l => l.key));   // both shown at the start
     const activeLocTypes = new Set(LOC_TYPES.flatMap(t => t.keys));
