@@ -40,6 +40,7 @@
     .dot { border-radius: 50%; border: 1px solid #7a7a7a; background: #a3a3a3; flex-shrink: 0; }
     .dot.big { width: 11px; height: 11px; margin: 0 5px; }
     .dot.small { width: 7px; height: 7px; margin: 0 7px; }
+    .xmark { width: 21px; text-align: center; color: #b0b0b0; font-size: 12px; line-height: 1; flex-shrink: 0; }   /* single-flow site */
     .star { width: 14px; height: 14px; margin: 0 3px; flex-shrink: 0; display: block; }   /* approximate locations */
     .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px;
                  background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
@@ -251,7 +252,7 @@
     const APPROX = "insufficient geographical accuracy";
     const LOC_TYPES = [
       { label: "Trafficking hub",      symbol: '<div class="dot big"></div>',   keys: ["trafficking hub"] },
-      { label: "Single-flow site",     symbol: '<div class="dot small"></div>', keys: ["single-flow site", "route location"] },
+      { label: "Single-flow site",     symbol: '<span class="xmark">X</span>', keys: ["single-flow site", "route location"] },
     ];
     const active = new Set(FLOW_TYPES.map(t => t.key));
     const activeLocTypes = new Set(LOC_TYPES.flatMap(t => t.keys));
@@ -290,7 +291,7 @@
           "heatmap-weight": ["get", "events"],
           "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
           "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
-          "heatmap-opacity": 0.85,
+          "heatmap-opacity": 0.9,
           "heatmap-color": [
             "interpolate", ["linear"], ["heatmap-density"],
             0,    "rgba(0, 0, 0, 0)",
@@ -340,8 +341,22 @@
             3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
             8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
           "circle-stroke-color": "#7a7a7a",
-          "circle-stroke-width": 1
+          "circle-stroke-width": 1,
+            "circle-opacity":        ["match", ["get", "Location type"], "trafficking hub", 1, 0],   // only hubs are drawn as dots;
+            "circle-stroke-opacity": ["match", ["get", "Location type"], "trafficking hub", 1, 0]    // single-flow sites get an "X" (below)
         }
+      });
+      // Single-flow sites: a small grey capital "X", drawn as text over their (invisible) dot,
+      // filtered like the "locations" layer so the legend switches still work
+      map.addLayer({
+        id: "locations-single", type: "symbol", source: "locations",
+        layout: {
+          "text-field": ["match", ["get", "Location type"], ["single-flow site", "route location"], "X", ""],
+          "text-font": ["LiberationSans-Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 3, 9, 8, 13],
+          "text-allow-overlap": true, "text-ignore-placement": true
+        },
+        paint: { "text-color": "#3a3a3a", "text-halo-color": "rgba(255, 255, 255, 0.85)", "text-halo-width": 1 }   // white edge: readable on the coloured cantons/departments
       });
 
       buildLegend();
@@ -358,6 +373,7 @@
       map.setFilter("heads", f);
       const shown = ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]];
       map.setFilter("locations",        ["all", shown, ["!=", ["get", "Location type"], APPROX]]);   // dots
+      map.setFilter("locations-single", ["all", shown, ["!=", ["get", "Location type"], APPROX]]);
       map.setFilter("locations-approx", ["all", shown, ["==", ["get", "Location type"], APPROX]]);   // stars
       map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
     }
