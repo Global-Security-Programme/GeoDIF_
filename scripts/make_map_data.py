@@ -23,6 +23,7 @@ Extra fields, for the maps only (not shown in the hover boxes):
 Run from the repo root, naming the country folder:
     python scripts/make_map_data.py costarica
     python scripts/make_map_data.py colombia
+    python scripts/make_map_data.py chile
 Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
 
 To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
@@ -41,6 +42,10 @@ COUNTRIES = {
                   "locations":   "Colombia_map_locations(noStars).csv",   # drawn on the maps
                   "levels":      "Colombia_map_locations.csv",            # all locations, for "_level"
                   "seizures":    "Colombia_map_seizures.csv"},
+    "Chile":     {"connections": "Chile_map_unique_connections.csv",
+                  "locations":   "Chile_map_locations(noStars).csv",      # drawn on the maps
+                  "levels":      "Chile_map_locations.csv",               # all locations, for "_level"
+                  "seizures":    "Chile_map_seizures.csv"},
 }
 
 # II. Helpers ----------------------------------------------------------------
@@ -175,9 +180,10 @@ def connections(src, out, levels=None):
 
 # V. Run ----------------------------------------------------------------------
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in COUNTRIES:
+    names = {c.lower(): c for c in COUNTRIES}               # "chile" or "Chile" both work
+    if len(sys.argv) != 2 or sys.argv[1].lower() not in names:
         sys.exit("Usage: python scripts/make_map_data.py <country>   (one of: " + ", ".join(COUNTRIES) + ")")
-    country = sys.argv[1]
+    country = names[sys.argv[1].lower()]
     files = COUNTRIES[country]
     data = f"{country}/data/"
     # "_level": from the full locations table (Colombia) or from the Geographic Level columns (Costa Rica)

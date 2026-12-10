@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chile: Socioeconomic and Security Correlates</title>
+
+  <!-- MapLibre (open source), shared copy in /vendor -->
+  <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
+
+  <style>
+    /* ---- Basemap colours (same as maps 2 and 3) ---- */
+    :root {
+      --ocean: #132f55;   /* deep navy sea (same as map 1) */
+      --land: #90aad8;    /* light blue land (same as shared/js/detail-basemap.js) */
+      --border: #b98a96;  /* muted pink borders */
+    }
+
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--ocean); }
+    #map-left, #map-right { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+    /* ---- Legend (bottom left) ---- */
+    #legend {
+      position: absolute; bottom: 30px; left: 12px; z-index: 1;
+      background: #222222;  /* dark legend box */ color: #ffffff;
+      padding: 14px 18px; border-radius: 6px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
+    }
+    #legend h4 { margin: 10px 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    #legend h4.toggle { cursor: pointer; user-select: none; }   /* clickable title: hides / shows its layer */
+    #legend h4.toggle:hover { text-decoration: underline; }
+    #legend h4.off, #legend div.off { opacity: .35; }
+    #legend h4:first-child { margin-top: 0; }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
+    .legend-item.off { opacity: .35; }
+    .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    .steps { display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 2px 0 2px; }
+    .steps div { flex: 1; }
+    .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
+    .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
+    .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
+           font-size: 10px; line-height: 16px; text-align: center; color: #ffffff; }   /* level badge: 1 = national, 2 = subnational */
+
+    /* ---- Swipe: the right map sits on top, clipped to the right of the divider ---- */
+    #map-right { clip-path: inset(0 0 0 50%); }
+    #divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 3;
+      background: #ffffff; box-shadow: 0 0 4px rgba(0,0,0,.5); cursor: ew-resize; touch-action: none;
+    }
+    #divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: -10px; width: 22px; }  /* easier to grab */
+    #divider .handle {
+      position: absolute; top: 50%; left: -16px; width: 30px; height: 30px; margin-top: -16px;
+      background: #222222; color: #ffffff; border: 2px solid #ffffff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; user-select: none;
+    }
+    #divider .side { position: absolute; top: 12px; white-space: nowrap; font-size: 13px; color: #fff;
+      background: #222222; padding: 3px 9px; border-radius: 3px; user-select: none; }
+    #divider .side.left  { right: 10px; }
+    #divider .side.right { left: 10px; }
+
+    /* ---- Hover box ---- */
+    #tooltip {
+      position: absolute; pointer-events: none; z-index: 2; display: none;
+      background: #fff; color: #000; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 12px; line-height: 1.45;
+      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 320px;
+    }
+    #tooltip b { display: block; margin-bottom: 4px; font-size: 13px; }
+    #tooltip .label { color: #777; font-size: 11px; }
+
+    /* ---- Credits box (bottom right): dark, like the legend ---- */
+    .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: #222222 !important; color: #ffffff; }
+    .maplibregl-ctrl-attrib a { color: #cccccc !important; }
+    .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
+  </style>
+  <style> * { font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important; } </style>
+</head>
+
+<body>
+  <div id="map-left"></div>
+  <div id="map-right"></div>
+  <div id="divider">
+    <div class="side left">&#9664; Poverty (MPI)</div>
+    <div class="handle">&#10094;&#10095;</div>
+    <div class="side right">Public Security (ENUSC) &#9654;</div>
+  </div>
+  <div id="legend"></div>
+  <div id="tooltip"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // I. Settings
+    // ------------------------------------------------------------------
+    const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
+    const REGIONS_URL     = "../data/regions.geojson";                  // 16 regions with "mpi" and "security",
+                                                                         // made by scripts/make_regions_chile.py
+
+    // Area to show at start: mainland Chile (Easter Island and Juan Fernández are off to the west:
+    // zoom out to see them). The map zooms to fit this box.
+    const START_BOUNDS = [[-78, -57], [-64.5, -12]];   // [west, south], [east, north]
+
+    const FLOW_TYPES = [
+      { key: "drugs",   label: "Drugs",   color: "#b22222" },
+      { key: "weapons", label: "Weapons", color: "#ff7a00" },
+      { key: "other",   label: "Other",   color: "#6a1b9a" }   // purple: drug precursors in the Chile data
+    ];
+
+    // The two regional indicators. Five classes each; "breaks" are where a new class starts.
+    // Both: natural breaks (Jenks) of the 16 values, printed by scripts/make_regions_chile.py.
+    //   MPI: Ministerio de Desarrollo Social y Familia, CASEN 2024, multidimensional poverty
+    //        incidence, % of households (higher = poorer)
+    //   Security: INE, ENUSC 2025, public security index (higher = more insecure)
+    // "digits" = decimals shown in the legend and hover box; "unit" is added in the hover box.
+    const INDICATORS = {
+      ipm: { field: "mpi", name: "Poverty (MPI)", title: "Multidimensional<br>Poverty (MPI, % households)",
+             breaks: [8.70, 11.00, 13.42, 15.40], min: 4.09, max: 17.24, digits: 1, unit: "%",
+             colors: ["#f4c7c3", "#e09a95", "#c2737c", "#965a76", "#6b3d66"] },   // light pink -> plum (as Costa Rica)
+      sec: { field: "security", name: "Public Security (ENUSC)", title: "Public Security<br>Index (ENUSC)",
+             breaks: [0.550, 0.606, 0.699, 0.751], min: 0.369, max: 0.751, digits: 3, unit: "",
+             colors: ["#dcd6ec", "#b6a9d6", "#8f7bbd", "#6a4ea3", "#45207f"] }    // light lavender -> deep purple (as Costa Rica)
+    };
+
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      ocean:  css.getPropertyValue("--ocean").trim(),
+      land:   css.getPropertyValue("--land").trim(),
+      border: css.getPropertyValue("--border").trim()
+    };
+
+    // ------------------------------------------------------------------
+    // II. Two identical basemaps (left and right), kept in step
+    // ------------------------------------------------------------------
+    function makeMap(container) {
+      return new maplibregl.Map({
+        container,
+        bounds: START_BOUNDS,
+        renderWorldCopies: false,
+        style: {
+          version: 8,
+          glyphs: FONTS_URL,
+          sources: {
+            countries: {
+              type: "geojson",
+              data: COUNTRIES_URL,
+              attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
+            },
+            labels: { type: "geojson", data: LABELS_URL }
+          },
+          layers: [
+            { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+            { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+            { id: "borders", type: "line", source: "countries",
+              paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
+
+            // Country names: spaced capitals, appear when zoomed in enough (min_zoom from Natural Earth)
+            { id: "country-labels", type: "symbol", source: "labels",
+              filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+              layout: {
+                "text-field": ["get", "name"], "text-font": ["LiberationSans-Bold"],
+                "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
+                "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
+                "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
+              },
+              paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+            },
+
+            // City names: smaller, grey, more appear as you zoom in
+            { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+              filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+              layout: {
+                "text-field": ["get", "name"], "text-font": ["LiberationSans-Regular"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+                "symbol-sort-key": ["get", "rank"]
+              },
+              paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+            }
+          ]
+        }
+      });
+    }
+
+    const left  = makeMap("map-left");
+    const right = makeMap("map-right");
+    [left, right].forEach(m => m.on("load", () => addDetailBasemap(m, COLORS.ocean)));   // detailed basemap when zoomed in
+    const maps  = [left, right];
+
+    // When one map moves, move the other to exactly the same view
+    let syncing = false;
+    maps.forEach(m => m.on("move", () => {
+      if (syncing) return;
+      syncing = true;
+      const other = m === left ? right : left;
+      other.jumpTo({ center: m.getCenter(), zoom: m.getZoom(), bearing: m.getBearing(), pitch: m.getPitch() });
+      syncing = false;
+    }));
+
+    // Controls (zoom, compass, home) on both maps, so they are there whichever side shows
+    class HomeControl {
+      constructor(map) { this.map = map; }
+      onAdd() {
+        const div = document.createElement("div");
+        div.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        div.innerHTML = '<button type="button" title="Back to start" style="font-size:16px">&#8962;</button>';
+        div.querySelector("button").onclick = () => this.map.fitBounds(START_BOUNDS);
+        return div;
+      }
+      onRemove() {}
+    }
+    maps.forEach(m => {
+      m.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+      m.addControl(new HomeControl(m), "top-left");
+    });
+
+    // ------------------------------------------------------------------
+    // III. The divider: drag it to show more of the left or the right map
+    // ------------------------------------------------------------------
+    const divider = document.getElementById("divider");
+    let dividerShare = 0.5;                       // where the divider is, as a share of the width
+    function setDivider(x) {
+      x = Math.max(0, Math.min(window.innerWidth, x));
+      dividerShare = x / window.innerWidth;
+      divider.style.left = x + "px";
+      document.getElementById("map-right").style.clipPath = `inset(0 0 0 ${x}px)`;
+    }
+    divider.addEventListener("pointerdown", e => {
+      divider.setPointerCapture(e.pointerId);
+      const move = ev => setDivider(ev.clientX);
+      divider.addEventListener("pointermove", move);
+      divider.addEventListener("pointerup", () => divider.removeEventListener("pointermove", move), { once: true });
+    });
+    window.addEventListener("resize", () => setDivider(dividerShare * window.innerWidth));
+    setDivider(window.innerWidth / 2);
+
+    // ------------------------------------------------------------------
+    // IV. Geometry helpers: bend each straight line into an arc
+    //      (done in Web Mercator, so arcs look smooth on the flat map)
+    // ------------------------------------------------------------------
+    const R = 6378137;
+    const toMerc = ([lon, lat]) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+
+    function arc(from, to, bend = 0.25, steps = 48) {
+      // Go the short way round: e.g. Tonga (-175) -> Australia (134) heads west across
+      // the Pacific (to -226) instead of east across the whole world
+      to = [to[0] + 360 * Math.round((from[0] - to[0]) / 360), to[1]];
+      const a = toMerc(from), b = toMerc(to);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const c = [mx - dy * bend, my + dx * bend];          // control point, pushed sideways
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+      }
+      // direction of the last bit of the arc = which way the arrowhead points
+      const p = pts[steps - 1], q = pts[steps];
+      const angle = Math.atan2(q[0] - p[0], q[1] - p[1]) * 180 / Math.PI;
+      return { parts: splitAtDateLine(pts.map(toLonLat)), angle };
+    }
+
+    // A line that runs past the edge of the map (longitude beyond +/-180) is cut there
+    // and continues from the opposite edge, so it leaves on one side and comes back on the other
+    function splitAtDateLine(coords) {
+      const world = lon => Math.floor((lon + 180) / 360);            // 0 = the normal -180..180 map
+      const parts = [[]];
+      coords.forEach(([lon, lat], i) => {
+        if (i > 0) {
+          const [plon, plat] = coords[i - 1];
+          const k = world(plon), k2 = world(lon);
+          if (k !== k2) {                                             // crossed the edge
+            const edge = (k2 > k ? 180 : -180) + 360 * k;
+            const y = plat + (edge - plon) / (lon - plon) * (lat - plat);
+            const e = edge - 360 * k;                                 // +180 or -180
+            parts[parts.length - 1].push([e, y]);
+            parts.push([[-e, y]]);
+          }
+        }
+        parts[parts.length - 1].push([lon - 360 * world(lon), lat]);
+      });
+      return parts;
+    }
+
+    function arrowImage() {
+      const s = 24, cv = document.createElement("canvas");
+      cv.width = cv.height = s;
+      const g = cv.getContext("2d");
+      g.fillStyle = "#000";
+      g.beginPath(); g.moveTo(s / 2, 2); g.lineTo(s - 4, s - 3); g.lineTo(4, s - 3); g.closePath(); g.fill();
+      return g.getImageData(0, 0, s, s);
+    }
+
+    // ------------------------------------------------------------------
+    // V. Load regions and flows, and draw them on both maps
+    // ------------------------------------------------------------------
+    const activeFlows = new Set(FLOW_TYPES.map(t => t.key));
+    // Geographic level of each flow ("_level", made by scripts/make_map_data.py):
+    // national = both ends at country level; subnational = all the others (as in map 2)
+    const LEVELS = [
+      { key: "national",    label: "National",    badge: "1" },
+      { key: "subnational", label: "Subnational", badge: "2" }
+    ];
+    const activeLevels = new Set(LEVELS.map(l => l.key));   // both shown at the start
+    const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
+
+    // Colour each region by the class its value falls in
+    function classColor(ind) {
+      const expr = ["step", ["get", ind.field], ind.colors[0]];
+      ind.breaks.forEach((b, i) => expr.push(b, ind.colors[i + 1]));
+      return expr;
+    }
+
+    const loaded = m => new Promise(res => m.loaded() ? res() : m.on("load", res));
+
+    (async () => {
+      const [regions, flows] = await Promise.all([
+        fetch(REGIONS_URL).then(r => r.json()),
+        fetch(CONNECTIONS_URL).then(r => r.json()),
+        loaded(left), loaded(right)
+      ]);
+
+      // Bend each flow into an arc, with an arrowhead at the destination
+      const lines = [], heads = [];
+      flows.features.forEach(f => {
+        const [from, to] = f.geometry.coordinates;
+        const { parts, angle } = arc(from, to);
+        lines.push({ type: "Feature", properties: f.properties, geometry: { type: "MultiLineString", coordinates: parts } });
+        heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
+      });
+
+      [[left, INDICATORS.ipm], [right, INDICATORS.sec]].forEach(([m, ind]) => {
+        m.addSource("regions", { type: "geojson", data: regions,
+          attribution: 'Indicators: <a href="https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Resultados_pobreza_multidimensional_Casen_2024.pdf">CASEN 2024</a>, ' +
+                       '<a href="https://www.ine.gob.cl/estadisticas/sociales/seguridad-publica-y-justicia/seguridad-ciudadana">INE ENUSC 2025</a>' });
+        m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
+        m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+        m.addImage("arrow", arrowImage(), { sdf: true });
+
+        // Regions: coloured by class, thin light outlines, under the borders and names
+        m.addLayer({ id: "regions", type: "fill", source: "regions",
+          paint: { "fill-color": classColor(ind), "fill-opacity": 0.92 } }, "borders");
+        m.addLayer({ id: "region-lines", type: "line", source: "regions",
+          paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
+
+        // Flows (curved, with arrowheads)
+        m.addLayer({ id: "flows", type: "line", source: "flows", layout: { "line-cap": "round" },
+          paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 } });
+        m.addLayer({ id: "heads", type: "symbol", source: "heads",
+          layout: { "icon-image": "arrow", "icon-size": 0.5, "icon-rotate": ["get", "angle"],
+                    "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true },
+          paint: { "icon-color": colorExpr } });
+
+        setupTooltip(m);
+      });
+
+      buildLegend();
+    })();
+
+    // ------------------------------------------------------------------
+    // VI. Legend: the two region indicators, then click-to-hide flows
+    // ------------------------------------------------------------------
+    function applyFilters() {
+      const f = ["all", ["in", ["get", "_type"], ["literal", [...activeFlows]]],
+                        ["in", ["get", "_level"], ["literal", [...activeLevels]]]];
+      maps.forEach(m => {
+        m.setFilter("flows", f);
+        m.setFilter("heads", f);
+      });
+    }
+
+    function legendItem(html, onToggle) {
+      const item = document.createElement("div");
+      item.className = "legend-item";
+      item.innerHTML = html;
+      item.onclick = () => item.classList.toggle("off", !onToggle());
+      return item;
+    }
+
+    // A clickable title (the on/off switch) with its colour bar underneath; both dim when off
+    function toggleTitle(title, barHtml, onToggle) {
+      const h = document.createElement("h4");
+      h.className = "toggle";
+      h.innerHTML = title;
+      const bar = document.createElement("div");
+      bar.innerHTML = barHtml;
+      h.onclick = () => { const on = onToggle(); h.classList.toggle("off", !on); bar.classList.toggle("off", !on); };
+      return [h, bar];
+    }
+
+    // Show / hide the regions colours on one side of the divider (the outlines stay)
+    function toggleFill(m) {
+      const on = m.getLayoutProperty("regions", "visibility") === "none";
+      m.setLayoutProperty("regions", "visibility", on ? "visible" : "none");
+      return on;
+    }
+
+    // A stepped colour bar with the class limits underneath
+    function stepsHtml(ind) {
+      return `<div class="steps">${ind.colors.map(c => `<div style="background:${c}"></div>`).join("")}</div>` +
+             `<div class="ramp-labels">${[ind.min, ...ind.breaks, ind.max].map(v => `<span>${v.toFixed(ind.digits)}</span>`).join("")}</div>`;
+    }
+
+    function buildLegend() {
+      const legend = document.getElementById("legend");
+
+      legend.insertAdjacentHTML("beforeend", "<h4>Illicit flow type</h4>");
+      FLOW_TYPES.forEach(t => {
+        legend.appendChild(legendItem(`<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`, () => {
+          activeFlows.has(t.key) ? activeFlows.delete(t.key) : activeFlows.add(t.key);
+          applyFilters(); return activeFlows.has(t.key);
+        }));
+      });
+
+      // Geographic level of the flows: national / subnational, each switched on and off on its own
+      legend.insertAdjacentHTML("beforeend", "<h4>Geographic level</h4>");
+      LEVELS.forEach(l => {
+        legend.appendChild(legendItem(`<span class="lvl">${l.badge}</span><span>${l.label}</span>`, () => {
+          activeLevels.has(l.key) ? activeLevels.delete(l.key) : activeLevels.add(l.key);
+          applyFilters(); return activeLevels.has(l.key);
+        }));
+      });
+
+      // Each title is the on/off switch for the colours on its side
+      legend.append(
+        ...toggleTitle(`&#9664; Left: ${INDICATORS.ipm.title}`, stepsHtml(INDICATORS.ipm), () => toggleFill(left)),
+        ...toggleTitle(`Right &#9654;: ${INDICATORS.sec.title}`, stepsHtml(INDICATORS.sec), () => toggleFill(right)));
+
+      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Drag the divider to compare<br>Click an item or title to hide / show</div>');
+    }
+
+    // ------------------------------------------------------------------
+    // VII. Hover boxes: flows, and regions (both values)
+    // ------------------------------------------------------------------
+    function setupTooltip(m) {
+      const tip = document.getElementById("tooltip");
+      const row = (label, v) => v ? `<div><span class="label">${label}:</span> ${v}</div>` : "";
+      const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+      const on = (e, layer) => m.queryRenderedFeatures(e.point, { layers: [layer] }).length > 0;
+
+      function show(e, html, pointer = true) {
+        m.getCanvas().style.cursor = pointer ? "pointer" : "";
+        tip.style.display = "block";
+        tip.style.left = (e.point.x + 12) + "px";
+        tip.style.top = (e.point.y + 12) + "px";
+        tip.innerHTML = html;
+      }
+      function hide() { m.getCanvas().style.cursor = ""; tip.style.display = "none"; }
+
+      m.on("mousemove", "flows", e => {
+        const p = e.features[0].properties;
+        show(e, flowInfo(p));
+      });
+
+      m.on("mousemove", "regions", e => {
+        if (on(e, "flows")) return;                 // flows win
+        const p = e.features[0].properties;
+        show(e,
+          `<b>${p.region}</b>` +
+          row(INDICATORS.ipm.name, p.mpi.toFixed(INDICATORS.ipm.digits) + INDICATORS.ipm.unit) +
+          row(INDICATORS.sec.name, p.security.toFixed(INDICATORS.sec.digits)), false);
+      });
+
+      ["flows", "regions"].forEach(l => m.on("mouseleave", l, hide));
+    }
+  </script>
+</body>
+</html>

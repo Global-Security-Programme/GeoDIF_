@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chile: Types of Illicit Flows</title>
+
+  <!-- MapLibre (open source), shared copy in /vendor -->
+  <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
+
+  <style>
+    /* ---- Basemap colours, picked from the Esri version ---- */
+    :root {
+      --ocean: #132f55;   /* deep navy sea (same as map 1) */
+      --land: #90aad8;    /* light blue land (same as shared/js/detail-basemap.js) */
+      --border: #b98a96;  /* muted pink borders */
+    }
+
+    html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--ocean); }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+    /* ---- Legend (bottom left) ---- */
+    #legend {
+      position: absolute; bottom: 30px; left: 12px; z-index: 1;
+      background: #222222;  /* dark legend box */ color: #ffffff;
+      padding: 14px 18px; border-radius: 6px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
+    }
+    #legend h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    #legend h4.toggle { cursor: pointer; user-select: none; }   /* clickable title: hides / shows its layer */
+    #legend h4.toggle:hover { text-decoration: underline; }
+    #legend h4.off, #legend div.off { opacity: .35; }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
+    .legend-item.off { opacity: .35; }
+    .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    #legend h4 + h4, .legend-item + h4 { margin-top: 10px; }
+    .dot { border-radius: 50%; border: 1px solid #7a7a7a; background: #a3a3a3; flex-shrink: 0; }
+    .dot.big { width: 11px; height: 11px; margin: 0 5px; }
+    .dot.small { width: 7px; height: 7px; margin: 0 7px; }
+    .xmark { width: 21px; text-align: center; color: #b0b0b0; font-size: 12px; line-height: 1; flex-shrink: 0; }   /* single-flow site */
+    .star { width: 14px; height: 14px; margin: 0 3px; flex-shrink: 0; display: block; }   /* approximate locations */
+    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .7;   /* matches the heatmap opacity */
+                 background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
+    .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
+    .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
+    .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
+           font-size: 10px; line-height: 16px; text-align: center; color: #ffffff; }   /* level badge: 1 = national, 2 = subnational */
+
+    /* ---- Hover box ---- */
+    #tooltip {
+      position: absolute; pointer-events: none; z-index: 2; display: none;
+      background: #fff; color: #000; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 12px; line-height: 1.45;
+      padding: 10px 12px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: 320px;
+    }
+    #tooltip b { display: block; margin-bottom: 4px; font-size: 13px; }
+    #tooltip .label { color: #777; font-size: 11px; }
+
+    /* ---- Credits box (bottom right): dark, like the legend ---- */
+    .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: #222222 !important; color: #ffffff; }
+    .maplibregl-ctrl-attrib a { color: #cccccc !important; }
+    .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
+  </style>
+  <style> * { font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important; } </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <div id="legend"><h4>Illicit flow type</h4></div>
+  <div id="tooltip"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // I. Settings
+    // ------------------------------------------------------------------
+    const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";   // Natural Earth, public domain
+    const LABELS_URL      = "../../shared/basemap/world-labels.geojson";          // country + city names (Natural Earth)
+    const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label font, stored in the repo
+    const CONNECTIONS_URL = "../data/connections_unique.geojson";       // from Chile_map_unique_connections.csv
+    const LOCATIONS_URL   = "../data/locations.geojson";                // from Chile_map_locations(noStars).csv
+                                                                         // (both made by scripts/make_map_data.py)
+    const CONFLICT_URL    = "../../shared/conflict/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
+                                                                         // grouped into ~25 km cells (events, deaths, weight)
+
+    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
+    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
+
+    const START_VIEW = { center: [-40, 0], zoom: 1.3 };                    // Chile, the Americas and Europe in view
+
+    // Flow types: legend order, colour and label
+    const FLOW_TYPES = [
+      { key: "drugs",   label: "Drugs",   color: "#b22222" },  // red, a bit lighter than the old dark red #8b0000
+      { key: "weapons", label: "Weapons", color: "#ff7a00" },   // orange
+      { key: "other",   label: "Other",   color: "#6a1b9a" }   // purple: drug precursors in the Chile data
+    ];
+
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      ocean:  css.getPropertyValue("--ocean").trim(),
+      land:   css.getPropertyValue("--land").trim(),
+      border: css.getPropertyValue("--border").trim()
+    };
+
+    // ------------------------------------------------------------------
+    // II. Basemap: ocean (background), land (fill), borders (line)
+    // ------------------------------------------------------------------
+    const map = new maplibregl.Map({
+      container: "map",
+      center: START_VIEW.center,
+      zoom: START_VIEW.zoom,
+      renderWorldCopies: false,
+      style: {
+        version: 8,
+        glyphs: FONTS_URL,
+        sources: {
+          countries: {
+            type: "geojson",
+            data: COUNTRIES_URL,
+            attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
+          },
+          labels: { type: "geojson", data: LABELS_URL }
+        },
+        layers: [
+          { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+          { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+          { id: "borders", type: "line", source: "countries",
+            paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
+
+          // Country names: spaced capitals, appear when zoomed in enough (min_zoom from Natural Earth)
+          { id: "country-labels", type: "symbol", source: "labels",
+            filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+            layout: {
+              "text-field": ["get", "name"], "text-font": ["LiberationSans-Bold"],
+              "text-transform": "uppercase", "text-letter-spacing": 0.2, "text-max-width": 8,
+              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 5, 13, 8, 16],
+              "symbol-sort-key": ["get", "rank"]          // bigger countries win when labels collide
+            },
+            paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+          },
+
+          // City names: smaller, grey, more appear as you zoom in
+          { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+            filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+            layout: {
+              "text-field": ["get", "name"], "text-font": ["LiberationSans-Regular"],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+              "symbol-sort-key": ["get", "rank"]
+            },
+            paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+          }
+        ]
+      }
+    });
+
+    // Controls: zoom + compass, and a "home" button
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+    class HomeControl {
+      onAdd(map) {
+        const div = document.createElement("div");
+        div.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        div.innerHTML = '<button type="button" title="Back to start" style="font-size:16px">&#8962;</button>';
+        div.querySelector("button").onclick = () => map.flyTo(START_VIEW);
+        return div;
+      }
+      onRemove() {}
+    }
+    map.addControl(new HomeControl(), "top-left");
+
+    // ------------------------------------------------------------------
+    // III. Geometry helpers: bend each straight line into an arc
+    //      (done in Web Mercator, so arcs look smooth on the flat map)
+    // ------------------------------------------------------------------
+    const R = 6378137;
+    const toMerc = ([lon, lat]) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+
+    function arc(from, to, bend = 0.25, steps = 48) {
+      // Go the short way round: e.g. Tonga (-175) -> Australia (134) heads west across
+      // the Pacific (to -226) instead of east across the whole world
+      to = [to[0] + 360 * Math.round((from[0] - to[0]) / 360), to[1]];
+      const a = toMerc(from), b = toMerc(to);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const c = [mx - dy * bend, my + dx * bend];          // control point, pushed sideways
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+      }
+      // direction of the last bit of the arc = which way the arrowhead points
+      const p = pts[steps - 1], q = pts[steps];
+      const angle = Math.atan2(q[0] - p[0], q[1] - p[1]) * 180 / Math.PI;
+      return { parts: splitAtDateLine(pts.map(toLonLat)), angle };
+    }
+
+    // A line that runs past the edge of the map (longitude beyond +/-180) is cut there
+    // and continues from the opposite edge, so it leaves on one side and comes back on the other
+    function splitAtDateLine(coords) {
+      const world = lon => Math.floor((lon + 180) / 360);            // 0 = the normal -180..180 map
+      const parts = [[]];
+      coords.forEach(([lon, lat], i) => {
+        if (i > 0) {
+          const [plon, plat] = coords[i - 1];
+          const k = world(plon), k2 = world(lon);
+          if (k !== k2) {                                             // crossed the edge
+            const edge = (k2 > k ? 180 : -180) + 360 * k;
+            const y = plat + (edge - plon) / (lon - plon) * (lat - plat);
+            const e = edge - 360 * k;                                 // +180 or -180
+            parts[parts.length - 1].push([e, y]);
+            parts.push([[-e, y]]);
+          }
+        }
+        parts[parts.length - 1].push([lon - 360 * world(lon), lat]);
+      });
+      return parts;
+    }
+
+    // Small triangle used as the arrowhead (drawn in code, coloured per flow type)
+    function arrowImage() {
+      const s = 24, cv = document.createElement("canvas");
+      cv.width = cv.height = s;
+      const g = cv.getContext("2d");
+      g.fillStyle = "#000";
+      g.beginPath(); g.moveTo(s / 2, 2); g.lineTo(s - 4, s - 3); g.lineTo(4, s - 3); g.closePath(); g.fill();
+      return g.getImageData(0, 0, s, s);
+    }
+
+    // Five-point star for approximate locations (drawn in code, grey on the map via "icon-color")
+    function starImage() {
+      const s = 32, cv = document.createElement("canvas");
+      cv.width = cv.height = s;
+      const g = cv.getContext("2d");
+      g.fillStyle = "#000";
+      g.beginPath();
+      for (let i = 0; i < 10; i++) {                       // 10 corners: outer and inner, in turn
+        const r = i % 2 === 0 ? s / 2 - 2 : s / 5;
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        g.lineTo(s / 2 + r * Math.cos(a), s / 2 + 1 + r * Math.sin(a));
+      }
+      g.closePath(); g.fill();
+      return g.getImageData(0, 0, s, s);
+    }
+    const STAR_SVG = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+
+    // ------------------------------------------------------------------
+    // IV. Load the connections, locations and UCDP conflict data, and draw them
+    // ------------------------------------------------------------------
+    // Location types: legend label, dot size, and which "Location type" values belong to each.
+    // Chile has two types not in the Costa Rica data: "route location" (1 point, drawn like a
+    // single-flow site) and "insufficient geographical accuracy" (country/region-level points,
+    // drawn as grey five-point stars so they are not mistaken for precise places).
+    // Chile also has combined types: "trafficking hub; route location" is drawn as a hub,
+    // "single-flow site; route location" as a single-flow site. Points with "insufficient
+    // geographical accuracy" are left out of the drawn table (Chile_map_locations(noStars).csv).
+    const APPROX = "insufficient geographical accuracy";
+    const LOC_TYPES = [
+      { label: "Trafficking hub",      symbol: '<div class="dot big"></div>',   keys: ["trafficking hub", "trafficking hub; route location"] },
+      { label: "Single-flow site",     symbol: '<span class="xmark">X</span>', keys: ["single-flow site", "route location", "single-flow site; route location"] },
+    ];
+    const active = new Set(FLOW_TYPES.map(t => t.key));
+    // Geographic level of each flow ("_level", made by scripts/make_map_data.py):
+    // national = both ends have "insufficient geographical accuracy"; subnational = all the others
+    const LEVELS = [
+      { key: "national",    label: "National",    badge: "1" },
+      { key: "subnational", label: "Subnational", badge: "2" }
+    ];
+    const activeLevels = new Set(LEVELS.map(l => l.key));   // both shown at the start
+    const activeLocTypes = new Set(LOC_TYPES.flatMap(t => t.keys));
+    let showConflict = true;
+    const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
+
+    map.on("load", async () => {
+      addDetailBasemap(map, COLORS.ocean);   // detailed basemap when zoomed in (shared/js/detail-basemap.js)
+      const [data, locations, conflict] = await Promise.all([
+        fetch(CONNECTIONS_URL).then(r => r.json()),
+        fetch(LOCATIONS_URL).then(r => r.json()),
+        fetch(CONFLICT_URL).then(r => r.json())
+      ]);
+
+      const lines = [], heads = [];
+      data.features.forEach(f => {
+        const [from, to] = f.geometry.coordinates;
+        const { parts, angle } = arc(from, to);
+        lines.push({ type: "Feature", properties: f.properties, geometry: { type: "MultiLineString", coordinates: parts } });
+        heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
+      });
+
+      map.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
+      map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+      map.addImage("arrow", arrowImage(), { sdf: true });
+      map.addImage("star", starImage(), { sdf: true });
+      map.addSource("conflict", { type: "geojson", data: conflict,
+        attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
+
+      // UCDP conflict events as a heatmap, under the place names and the flows.
+      // Each ~25 km cell is weighted by its number of events ("events").
+      // (The intensity is scaled so the colours stay readable at every zoom.)
+      map.addLayer({
+        id: "conflict", type: "heatmap", source: "conflict",
+        paint: {
+          "heatmap-weight": ["get", "events"],
+          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
+          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
+          "heatmap-opacity": 0.7,
+          "heatmap-color": [
+            "interpolate", ["linear"], ["heatmap-density"],
+            0,    "rgba(0, 0, 0, 0)",
+            0.1,  CONFLICT_RAMP[0],
+            0.3,  CONFLICT_RAMP[1],
+            0.55, CONFLICT_RAMP[2],
+            0.8,  CONFLICT_RAMP[3],
+            1,    CONFLICT_RAMP[4]
+          ]
+        }
+      }, "country-labels");
+
+
+      map.addLayer({
+        id: "flows", type: "line", source: "flows",
+        layout: { "line-cap": "round" },
+        paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 }
+      });
+      map.addLayer({
+        id: "heads", type: "symbol", source: "heads",
+        layout: {
+          "icon-image": "arrow", "icon-size": 0.45,
+          "icon-rotate": ["get", "angle"], "icon-rotation-alignment": "map",
+          "icon-allow-overlap": true, "icon-ignore-placement": true
+        },
+        paint: { "icon-color": colorExpr }
+      });
+
+      // Locations on top: grey dots with a white ring,
+      // size = location type (trafficking hubs bigger than single-flow sites).
+      // Approximate locations are a separate layer of grey stars (filters set in applyFilter).
+      map.addSource("locations", { type: "geojson", data: locations });
+      map.addLayer({
+        id: "locations-approx", type: "symbol", source: "locations",
+        layout: {
+          "icon-image": "star",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 3, 0.32, 8, 0.55],
+          "icon-allow-overlap": true, "icon-ignore-placement": true
+        },
+        paint: { "icon-color": "#9a9a9a", "icon-halo-color": "#ffffff", "icon-halo-width": 1 }
+      });
+      map.addLayer({
+        id: "locations", type: "circle", source: "locations",
+        paint: {
+          "circle-color": "#a3a3a3",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"],
+            3, ["match", ["get", "Location type"], "trafficking hub", 4, 2.5],
+            8, ["match", ["get", "Location type"], "trafficking hub", 8, 5]],
+          "circle-stroke-color": "#7a7a7a",
+          "circle-stroke-width": 1,
+            "circle-opacity":        ["match", ["get", "Location type"], "trafficking hub", 1, 0],   // only hubs are drawn as dots;
+            "circle-stroke-opacity": ["match", ["get", "Location type"], "trafficking hub", 1, 0]    // single-flow sites get an "X" (below)
+        }
+      });
+      // Single-flow sites: a small grey capital "X", drawn as text over their (invisible) dot,
+      // filtered like the "locations" layer so the legend switches still work
+      map.addLayer({
+        id: "locations-single", type: "symbol", source: "locations",
+        layout: {
+          "text-field": ["match", ["get", "Location type"], ["single-flow site", "route location"], "X", ""],
+          "text-font": ["LiberationSans-Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 3, 9, 8, 13],
+          "text-allow-overlap": true, "text-ignore-placement": true
+        },
+        paint: { "text-color": "#3a3a3a", "text-halo-color": "rgba(255, 255, 255, 0.85)", "text-halo-width": 1 }   // white edge: readable on the coloured cantons/regions
+      });
+
+      buildLegend();
+      applyFilter();
+      setupTooltip();
+    });
+
+    // ------------------------------------------------------------------
+    // V. Legend: click a flow type or location type to hide / show it
+    // ------------------------------------------------------------------
+    function applyFilter() {
+      const f = ["all", ["in", ["get", "_type"], ["literal", [...active]]],
+                        ["in", ["get", "_level"], ["literal", [...activeLevels]]]];
+      map.setFilter("flows", f);
+      map.setFilter("heads", f);
+      const shown = ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]];
+      map.setFilter("locations",        ["all", shown, ["!=", ["get", "Location type"], APPROX]]);   // dots
+      map.setFilter("locations-single", ["all", shown, ["!=", ["get", "Location type"], APPROX]]);
+      map.setFilter("locations-approx", ["all", shown, ["==", ["get", "Location type"], APPROX]]);   // stars
+      map.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
+    }
+
+    // A clickable title (the on/off switch) with its colour bar underneath; both dim when off
+    function toggleTitle(title, barHtml, onToggle) {
+      const h = document.createElement("h4");
+      h.className = "toggle";
+      h.innerHTML = title;
+      const bar = document.createElement("div");
+      bar.innerHTML = barHtml;
+      h.onclick = () => { const on = onToggle(); h.classList.toggle("off", !on); bar.classList.toggle("off", !on); };
+      return [h, bar];
+    }
+
+    function buildLegend() {
+      const legend = document.getElementById("legend");
+      FLOW_TYPES.forEach(t => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<div class="swatch" style="background:${t.color}"></div><span>${t.label}</span>`;
+        item.onclick = () => {
+          active.has(t.key) ? active.delete(t.key) : active.add(t.key);
+          item.classList.toggle("off", !active.has(t.key));
+          applyFilter();
+        };
+        legend.appendChild(item);
+      });
+
+      // Geographic level of the flows: national / subnational, each switched on and off on its own
+      legend.insertAdjacentHTML("beforeend", "<h4>Geographic level</h4>");
+      LEVELS.forEach(l => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="lvl">${l.badge}</span><span>${l.label}</span>`;
+        item.onclick = () => {
+          activeLevels.has(l.key) ? activeLevels.delete(l.key) : activeLevels.add(l.key);
+          item.classList.toggle("off", !activeLevels.has(l.key));
+          applyFilter();
+        };
+        legend.appendChild(item);
+      });
+
+      // Conflict: the title is the on/off switch (the colour bar only explains the colours)
+      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>', () => {
+        showConflict = !showConflict; applyFilter(); return showConflict;
+      }));
+
+      // Locations: one item per location type (dot size, or star)
+      legend.insertAdjacentHTML("beforeend", "<h4>Locations</h4>");
+      LOC_TYPES.forEach(({ label, symbol, keys }) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `${symbol}<span>${label}</span>`;
+        item.onclick = () => {
+          const on = activeLocTypes.has(keys[0]);
+          keys.forEach(k => on ? activeLocTypes.delete(k) : activeLocTypes.add(k));
+          item.classList.toggle("off", on);
+          applyFilter();
+        };
+        legend.appendChild(item);
+      });
+      legend.insertAdjacentHTML("beforeend",
+        '<div class="legend-note">Click an item or title to hide / show</div>');
+    }
+
+    // ------------------------------------------------------------------
+    // VI. Hover boxes: every column of the spreadsheets (see ../shared/info.js)
+    // ------------------------------------------------------------------
+    function setupTooltip() {
+      const tip = document.getElementById("tooltip");
+      const row = (label, v) => v ? `<div><span class="label">${label}:</span> ${v}</div>` : "";
+      const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+
+      ["locations", "locations-approx"].forEach(layer => {
+        map.on("mousemove", layer, e => {
+          const p = e.features[0].properties;
+          map.getCanvas().style.cursor = "pointer";
+          tip.style.display = "block";
+          tip.style.left = (e.point.x + 12) + "px";
+          tip.style.top = (e.point.y + 12) + "px";
+          tip.innerHTML = locationInfo(p);
+        });
+        map.on("mouseleave", layer, () => {
+          map.getCanvas().style.cursor = "";
+          tip.style.display = "none";
+        });
+      });
+
+      map.on("mousemove", "flows", e => {
+        // location dots sit on top: if the mouse is on one, show that instead
+        if (map.queryRenderedFeatures(e.point, { layers: ["locations", "locations-approx"] }).length) return;
+        const p = e.features[0].properties;
+        map.getCanvas().style.cursor = "pointer";
+        tip.style.display = "block";
+        tip.style.left = (e.point.x + 12) + "px";
+        tip.style.top = (e.point.y + 12) + "px";
+        tip.innerHTML = flowInfo(p);
+      });
+      map.on("mouseleave", "flows", () => {
+        map.getCanvas().style.cursor = "";
+        tip.style.display = "none";
+      });
+    }
+
+  </script>
+</body>
+</html>

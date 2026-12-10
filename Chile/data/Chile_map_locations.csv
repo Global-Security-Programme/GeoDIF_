@@ -1,0 +1,165 @@
+﻿"Case","Location","longitude","latitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
+"Chile","Río Grande, Tierra del Fuego, Argentina",-67.7186695,-53.7827838,"Locality","trafficking hub","market"," ","drugs","cocaine; marijuana","no",1,1
+"Chile","Aeropuerto Carlos Ibáñez del Campo, Punta Arenas, Magallanes, Chile",-70.85459,-53.00264,"Locality","single-flow site","transit"," ","drugs","marijuana","no",1,1
+"Chile","Paso Fronterizo Monte Aymond, Magallanes, Chile",-69.5169057,-52.14647065,"Locality","trafficking hub","transit"," ","drugs","cocaine; marijuana","yes",1,1
+"Chile","Puerto Natales, Magallanes, Chile",-72.5013874,-51.7285593,"Locality","single-flow site","market"," ","drugs","marijuana","yes",1,1
+"Chile","Aeródromo Teniente Julio Gallardo, Puerto Natales, Magallanes, Chile",-72.5285619,-51.6661949,"Locality","single-flow site","transit"," ","drugs","marijuana","no",1,1
+"Chile","Cochrane, Aysén, Chile",-72.5695,-47.2557,"Locality","single-flow site","market"," ","drugs","marijuana","yes",1,1
+"Chile","Coyhaique, Aysén, Chile",-72.06619,-45.57524,"Locality","trafficking hub","market; transit"," ","drugs","cocaine; marijuana; THC; MDMA; musshrooms","yes",1,1
+"Chile","Coyhaique, Coyhaique, Aysén del General Carlos Ibáñez del Campo, Chile",-72.0370117,-45.5746234,"Locality","single-flow site","transit",,"drugs","marijuana","no",1,1
+"Chile","Aysén, Chile",-73.5859158,-45.45919491,"State/Province","insufficient geographical accuracy",," ","drugs","marijuana","yes",1,1
+"Chile","Puerto Aysén, Aysén, Chile",-72.69184,-45.40303,"Locality","single-flow site","market"," ","drugs","cocaine","yes",1,1
+"Chile","Puerto Cisnes, Cisnes, Aysén, Chile",-72.6823373,-44.7285663,"Locality","trafficking hub","market; transit"," ","drugs","cocaine; marijuana","yes",1,1
+"Chile","Puerto Raúl Marín Balmaceda, Cisnes, Chile",-72.61214747,-44.02540599,"Locality","single-flow site","market"," ","drugs","cocaine","yes",0,1
+"Chile","La Junta, Aysén, Chile",-72.4001527,-43.9700504,"Locality","trafficking hub; route location","transit"," ","drugs","cocaine; marijuana; ketamine","yes",0,1
+"Chile","Melinka, Aysén, Chile",-73.745590000000007,-43.89696,"Locality","single-flow site; route location","transit"," ","drugs","marijuana","yes",1,1
+"Chile","Futaleufú, Palena, Los Lagos, Chile",-71.866801,-43.184123,"Locality","trafficking hub","market"," ","drugs","mDMA; ketamine; marijuana","yes",1,1
+"Chile","Quellón, Los Lagos, Chile",-73.6168969,-43.1163441,"Locality","trafficking hub","transit",,"drugs","cocaine; marijuana","yes",1,1
+"Chile","Aeródromo Chaitén, Los Lagos, Chile",-72.6991,-42.9328,"Locality","trafficking hub",,,"drugs","mDMA; ketamine; marijuana","no",1,1
+"Chile","Chaitén, Los Lagos, Chile",-72.7058543,-42.9167201,"Locality","trafficking hub","market; transit"," ","drugs","cocaine; marijuana; ketamine","yes",1,1
+"Chile","Puerto de Chaitén, Los Lagos, Chile",-72.7129404,-42.91435977,"Locality","single-flow site","transit",,"drugs","marijuana","yes",1,1
+"Chile","Puerto Las Toninas, Chaitén, Los Lagos, Chile",-72.71952537,-42.90733499,"Locality","single-flow site","transit"," ","drugs","marijuana","no",1,1
+"Chile","Puerto Montt, Los Lagos, Chile",-72.9396722,-41.4717559,"Locality","trafficking hub","supply; transit",,"drugs","cocaine; marijuana","yes",1,1
+"Chile","Complejo Fronterizo Cardenal Samoré, Puyehue, Chile",-72.1269103,-40.6617038,"Locality","route location","transit"," ","weapons","small arms; ammunition","yes",1,1
+"Chile","Valdivia, Los Ríos, Chile",-73.2315214,-39.8253873,"Locality","trafficking hub","supply",,"drugs","cocaine; marijuana","no",1,1
+"Chile","Temuco, Chile",-72.5901605,-38.7399236,"Locality","single-flow site","market",,"drugs","cocaine",,0,1
+"Chile","Melbourne, Victoria, Australia",144.9602554,-37.81505143,"Locality","single-flow site","market"," ","drugs","cocaine","no",1,1
+"Chile","Concepción,Región del Biobío, Chile",-73.04977,-36.82699,"Locality","trafficking hub","market","organization based in Tarapacá + Biobío","drugs","cocaine; marijuana",,1,1
+"Chile","Concepción, Chile",-73.0636257,-36.8173687,"Locality","single-flow site","market",,"drugs","cocaine",,1,1
+"Chile","Puerto San Vicente, Talcahuano, Concepción, Bio-Bío, Chile",-73.1342798,-36.7257658,"Locality","single-flow site","transit"," ","drugs","precursor chemicals (hydrochloric acid)","yes",1,1
+"Chile","Maule, Chile",-71.57065268,-35.58859074,"State/Province","insufficient geographical accuracy","market",,"weapons","small arms",,0,1
+"Chile","Argentina",-65.07154211,-35.49575818,"Country","insufficient geographical accuracy","supply; transit",,"drugs; weapons","cocaine; small arms; ammunition; explosives; synthetic drugs (ecstacy); marijuana","",,
+"Chile","Lolol, O’Higgins, Chile",-71.64842,-34.76839,"Locality","trafficking hub","market","Mexican nationals (link to Cartel Jalisco Nueva Generación (CJNG))","drugs","methamphetamine; drug precursors",,1,1
+"Chile","Buenos Aires, Argentina",-58.3732215,-34.6090264,"Locality","single-flow site","supply",,"weapons","small arms",,1,1
+"Chile","Archipiélago Juan Fernández, Valparaíso, Chile",-78.87703,-33.67064,"Locality","trafficking hub","market"," ","drugs","marijuana; cocaine; MDMA; LSD","no",1,1
+"Chile","Puente Alto, Región Metropolitana, Chile",-70.57577,-33.61169,"Locality","single-flow site","market",,"drugs","kratom",,0,1
+"Chile","Región Metropolitana, Chile",-70.62737984,-33.60413376,"State/Province","insufficient geographical accuracy","market; transit","","drugs","marijuana; cocaine; fentanyl; ketamine; MDMA; cannibas","no",0,1
+"Chile","San Antonio, Chile",-71.6089885,-33.5886474,"Locality","single-flow site","market; transit",,"drugs","syntheric drugs MDMA","yes",1,1
+"Chile","Puerto de San Antonio, Valparaíso, Chile",-71.6153235,-33.5811564,"Locality","trafficking hub","market; transit","Mexican organisation; Dominican nationals; Peruvian nationals; Chilean nationals; Colombian nationals","drugs","marijuana; ecstacy; creepy marijuana","yes",1,1
+"Chile","Maipú, Región Metropolitana, Chile",-70.81234,-33.5066,"Locality","single-flow site","market","Colombian nationals; Chilean nationals","drugs","marijuana creepy",,0,1
+"Chile","Cerrillos,Metropolitan Region, Chile",-70.71742,-33.50027,"Locality","single-flow site","market","Colombian nationals; Chilean nationals","drugs","marijuana creepy",,0,1
+"Chile","Persa Bío Bío, Franklin, Santiago de Chile",-70.64045388,-33.47392379,"Locality","single-flow site","market",,"drugs","marijuana creepy",,0,1
+"Chile","Estación Central, Región Metropolitana, Chile",-70.69858,-33.46453,"Locality","single-flow site","market","Bolivian nationals; Peruvian nationals; Haitian nationals","drugs","marijuana creepy",,0,1
+"Chile","Santiago, Región Metropolitana, Chile",-70.64827,-33.45694,"Locality","trafficking hub","market; supply; transit"," ","drugs","marijuana; cocaine; MDMA; mushrooms; ketamine; kratom","yes",0,1
+"Chile","Santiago, Chile",-70.6670569,-33.4459946,"Locality","single-flow site","market; transit",,"drugs","cocaine","no",0,1
+"Chile","Lo Prado, Región Metropolitana, Chile",-70.72552,-33.4443,"Locality","trafficking hub","market",,"weapons","small arms; ammunition",,0,1
+"Chile","Quinta Normal, Metropolitan Region, Chile",-70.7008,-33.4284,"Locality","single-flow site","market; transit","Colombian nationals","drugs","marijuana creepy",,0,1
+"Chile","Quinta Normal, Santiago, Chile",-70.708275,-33.4277648,"Locality","single-flow site","market","Colombian nationals (ex-members of Colombia’s army)","drugs","marijuana",,0,1
+"Chile","Pudahuel, Región Metropolitana, Chile",-70.85493,-33.42398,"Locality","single-flow site","market"," ","drugs","marijuana","no",0,1
+"Chile","Santiago International Airport, Región Metropolitana, Chile",-70.79380756,-33.39565207,"Locality","trafficking hub; route location","market; supply; transit","Chilean nationals","drugs; weapons","cocaine; ecstacy; MDMA; small arms; ammunition; synthetic drugs; kratom; marijuana; methamphetamine; lSD; dMT (ayahuasca)","no",0,1
+"Chile","Vitacura, Santiago, Región Metropolitana de Santiago, Chile",-70.5658306,-33.3818347,"Locality","single-flow site","transit"," ","drugs","cocaine","no",0,1
+"Chile","Til Til, Chacabuco, Región Metropolitana de Santiago, Chile",-70.9290689,-33.0836817,"Locality","single-flow site","transit",,"drugs","cocaine","no",0,1
+"Chile","Valparaíso, Chile",-71.619421,-33.045557,"Locality","trafficking hub","market; transit","Colombian nationals","drugs","cannibas; marijuana; cocaine; methamphetamine","yes",1,1
+"Chile","Villa Alemana, Valparaíso, Chile",-71.3733717,-33.0442612,"Locality","route location","transit","Chilean nationals; Colombian nationals","drugs","marijuana creepy",,1,1
+"Chile","Zona central, Chile",-71.6473483,-33.0368237,"Locality","single-flow site","market"," ","drugs","marijuana","no",1,1
+"Chile","Puerto de Valparaíso, Chile",-71.6269,-33.0326,"Locality","trafficking hub","market; supply; transit","Cartel Jalisco Nueva Generación (CJNG); Chilean nationals; Colombian nationals","drugs","marijuana; cocaine; MDMA; LSD; marijuana creepy; methamphetamine","yes",1,1
+"Chile","Concón, Valparaiso, Chile",-71.5260937,-32.9328166,"Locality","trafficking hub","transit","Colombian nationals; Chilean nationals","drugs","marijuana; marijuana creepy",,1,1
+"Chile","Sistema Cristo Redentor, Los Andes, Valparaíso, Chile",-70.2489772,-32.9005308,"Locality","single-flow site","transit",,"drugs","ketamine","no",1,1
+"Chile","Mendoza, Argentina",-68.82717,-32.89084,"Locality","trafficking hub","supply; transit",,"drugs; weapons","small arms","yes",0,0
+"Chile","Los Libertadores Border Crossing, Valparaiso, Chile",-71.25765,-32.876811,"Locality","single-flow site","transit",,"drugs","cocaine","yes",1,1
+"Chile","Motel Las Totoras, Llay-Llay, Valparaíso, Chile",-70.9751702,-32.8465788,"Locality","single-flow site","transit",,"drugs","cocaine",,0,1
+"Chile","Complejo Fronterizo Los Libertadores, Los Andes, Chile",-70.12061713,-32.84253699,"Locality","single-flow site","transit"," ","drugs","ketamine","yes",1,1
+"Chile","Complejo Fronterizo Los Libertadores, Los Andes, Valparaíso, Chile",-70.1206239,-32.842511,"Locality","single-flow site","transit",,"drugs","ketamine","yes",1,1
+"Chile","Los Andes, Valparaíso, Chile",-70.5998776,-32.8378727,"Locality","trafficking hub","transit",,"weapons","small arms; ammunition",,0,1
+"Chile","Paso Internacional Jama, Chile Argentina",-70.09327356,-32.82267545,"Locality","single-flow site","transit",,"drugs","fentanyl","yes",1,1
+"Chile","Hijuelas, Valparaíso, Chile",-71.1494,-32.793,"Locality","trafficking hub","market; transit","Bolivian nationals; Colombian nationals","drugs","cannabis; cocaine",,1,1
+"Chile","Puerto de Quintero, Valparaíso, Chile",-71.52716744,-32.77510735,"Locality","single-flow site","transit","Chilean nationals; Colombian nationals","drugs","marijuana creepy",,1,1
+"Chile","Provincia del Choapa, Coquimbo, Chile",-70.99263,-31.7109,"State/Province","insufficient geographical accuracy","transit"," ","drugs","marijuana","no",1,1
+"Chile","Ruta 5 norte, Chile",-71.5592701,-31.4995355,"Locality","route location","transit",,"drugs","cocaine",,1,1
+"Chile","Chile",-71,-30,"Country","insufficient geographical accuracy","market; supply; transit","Chilean nationals; Paraguayan national","drugs; weapons","cocaine; marijuana; chemical precursors; synthetic drugs; ketamine; cannibas; small arms; ammunition","",,
+"Chile","Valle de Elqui, Coquimbo, Chile",-70.9566677,-29.9829855,"Locality","single-flow site","supply",,"drugs","marijuana","no",1,1
+"Chile","Coquimbo, Chile",-71.3170262,-29.9602231,"Locality","trafficking hub","market; transit",,"drugs","marijuana; coccaine","yes",1,1
+"Chile","La Serena, Coquimbo, Chile",-71.2500402,-29.9093532,"Locality","trafficking hub","market; transit"," ","drugs","cocaine; marijuana","yes",1,1
+"Chile","Avenida Pacífico, sector El Faro, La Serena, Coquimbo, Chile",-71.27100448,-29.87482475,"Locality","single-flow site","market",,"drugs","ecstasy/MDMA",,1,1
+"Chile","Vallenar, Atacama, Chile",-70.7585006,-28.5754102,"Locality","trafficking hub","transit"," ","drugs","cocaine; marijuana; ketamine","no",0,1
+"Chile","Copiapó, Atacama, Chile",-70.3229874,-27.3648278,"Locality","single-flow site",," ","drugs","marijuana","no",0,1
+"Chile","Isla de Pascua, Valparaíso, Chile",-109.36667,-27.11667,"Locality","single-flow site","market"," ","drugs","cannabis","no",1,1
+"Chile","Puerto de Chañaral, Atacama, Chile",-70.6216,-26.3494,"Locality","single-flow site","transit",,"drugs","cocaine","yes",1,1
+"Chile","Australia",134.4840312,-25.70993157,"Country","insufficient geographical accuracy","market","Australian nationals","drugs","cocaine","",,
+"Chile","Taltal, Antofagasta, Chile",-70.484284,-25.408105,"Locality","single-flow site","transit",,"drugs","marijuana","no",1,1
+"Chile","Ruta 5, cruce Paposo, Antofagasta, Chile",-70.4647483,-25.0078338,"Locality","route location","transit",,"drugs","cannabis; cocaine",,1,1
+"Chile","La Negra, Antofagasta, Chile",-70.35515,-23.79802,"Locality","trafficking hub; route location","transit","","drugs","marijuana; cocaine","yes",1,1
+"Chile","Puerto de Antofagasta, Chile",-70.40362473,-23.65254928,"Locality","trafficking hub","transit","Mexican nationals (link to Cartel Jalisco Nueva Generación (CJNG))","drugs","methamphetamine; drug precursors",,1,1
+"Chile","Antofagasta, Chile",-70.390128,-23.6266015,"Locality","trafficking hub","market; transit"," ","drugs","cocaine; marijuana","yes",1,1
+"Chile","Salar de Ascotán, Ollagüe, Antofagasta, Chile",-70.39244773,-23.55899247,"Locality","single-flow site","transit"," ","drugs","marijuana","yes",1,1
+"Chile","Paraguay",-58.41066602,-23.2198121,"Country","insufficient geographical accuracy","supply",,"drugs","fentanyl; cannibas; marijuana; cocaine","",,
+"Chile","Mejillones, Antofagasta, Chile",-70.4473935,-23.1006945,"Locality","single-flow site",," ","drugs","cocaine","no",1,1
+"Chile","Ruta internacional 27-CH, km 45, San Pedro de Atacama, Antofagasta, Chile",-67.58584752,-23.08755367,"Locality","route location","transit",,"drugs","marijuana","yes",1,1
+"Chile","Puerto de Mejillones, Antofagasta, Chile",-70.3843871,-23.0790286,"Locality","single-flow site",," ","drugs","cocaine","no",1,1
+"Chile","Paso Fronterizo Hito Cajón, San Pedro de Atacama, Antofagasta, Chile",-67.7980075,-22.9166738,"Locality","trafficking hub","market; transit","Bolivian police officers; Chilean national","drugs","cannabis; marijuana; cocaine","yes",1,1
+"Chile","Avenida Selti, ~100 m from Ruta 23, San Pedro de Atacama, Antofagasta, Chile",-68.1988392,-22.9095289,"Locality","single-flow site","transit","Bolivian nationals","drugs","marijuana",,1,1
+"Chile","El Loa, Chile",-68.20001083,-22.81629585,"State/Province","route location; insufficient geographical accuracy","transit","","drugs","ketamine; marijuana","no",1,1
+"Chile","Sector altiplánico cercano al control Tocorpuri, Termas de Puritama, San Pedro de Atacama, Chile",-68.04459105,-22.72268951,"Locality","route location","transit","Bolivian nationals","drugs","marijuana","yes",1,1
+"Chile","Calama, Antofagasta, Chile",-68.9238,-22.4513,"Locality","trafficking hub","market; transit"," ","drugs","marijuana; ketamine; cocaine","no",0,0
+"Chile","Quillagua, Antofagasta, Chile",-69.53525,-21.660156,"Locality","single-flow site","transit",,"drugs","cocaine","no",0,1
+"Chile","Avanzada Aduanera Quillagua, Ruta 5 Norte, Chile",-69.55058102,-21.62847911,"Locality","trafficking hub; route location","transit","Carabineros of the Quillagua/María Elena units","drugs","cannabis; ketamine; cocaine","no",0,1
+"Chile","Pampa Puno, El Loa, Antofagasta, Chile",-68.80887513,-21.3196796,"Locality","trafficking hub","transit","Bolivian nationals","drugs","marijuana; cocaine","yes",0,1
+"Chile","Ollagüe, Antofagasta, Chile",-68.2641914,-21.2344623,"Locality","trafficking hub; route location","market; transit"," ","drugs","marijuana; cocaine; cannabis","yes",1,1
+"Chile","Control Fronterizo Ollagüe, El Loa, Antofagasta, Chile",-68.24935331,-21.22267394,"Locality","trafficking hub","transit"," ","drugs","cocaine; ketamine","yes",1,1
+"Chile","Caleta Caramucho, Tarapacá, Chile",-70.1845204,-20.6604976,"Locality","route location","transit",,"drugs","cocaine; cannabis; marijuana creepy",,1,1
+"Chile","Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-70.18078376,-20.65830443,"Locality","trafficking hub; route location","market; supply; transit"," ","drugs","cocaine; ketamine; marijuana","yes",1,1
+"Chile","Uyuni, Potosí, Bolivia",-66.8240817,-20.4624733,"Locality","single-flow site","supply",,"drugs","cocaine","no",0,0
+"Chile","Alto Hospicio, Tarapacá, Chile",-70.0991207,-20.2800679,"Locality","trafficking hub","transit","Bolivian nationals; Chilean nationals; Dominican nationals","drugs","marijuana; cocaine; ketamine; cannabis","yes",1,1
+"Chile","Pisiga Carpa, Pozo Almonte, Tarapaca, Chile",-69.78438913,-20.26888564,"Locality","trafficking hub","market; transit",,"drugs","marijuana; cocaine",,1,1
+"Chile","Tarapacá, Chile",-69.50113101,-20.23057263,"State/Province","insufficient geographical accuracy","market; transit","Bolivian nationals; Colombian nationals; Dominican nationals","drugs","marijuana; cocaine","yes",0,1
+"Chile","Iquique, Chile",-70.129565,-20.2097693,"Locality","trafficking hub","market; transit"," ","drugs","MDMA; marijuana; cocaine; ketamine","yes",1,1
+"Chile","Puerto de Iquique, Iquique, Iquique, Tarapacá, Chile",-70.158213,-20.2069663,"Locality","trafficking hub","transit",,"drugs","marijuana; cocaine; ketamine","yes",1,1
+"Chile","Port of Iquique, Tarapacá, Chile",-70.15806,-20.20632,"Locality","trafficking hub","transit","tren de Aragua","drugs; weapons",,"yes",1,1
+"Chile","Puerto de Iquique, Chile",-70.14795,-20.19445,"Locality","trafficking hub","market; transit",,"drugs; weapons","MDMA; small arms","yes",1,1
+"Chile","Huara, Tarapaca, Chile",-69.7712153,-19.9959072,"Locality","trafficking hub","market; transit",,"drugs","marijuana; cocaine",,1,1
+"Chile","Complejo Fronterizo Colchane, Tarapacá, Chile",-68.6231813,-19.2762822,"Locality","trafficking hub; route location","transit"," ","drugs","marijuana; cocaine; ketamine","yes",1,1
+"Chile","Colchane, Tarapacá, Chile",-68.6386721,-19.2761104,"Locality","trafficking hub","market; transit","organization based in Tarapacá + Biobío; tren de Aragua; Chilean nationals; Colombian nationals","drugs","ketamine; cocaine; marijuana; marijuana creepy","yes",1,1
+"Chile","Pisiga, Bolivia",-68.59926,-19.26355,"Locality","single-flow site","supply",,"drugs","ketamine","yes",1,1
+"Chile","Route A-257, near the Chilcaya Police Station, Putre, Arica and Parinacota, Chile",-69.084414,-18.79404,"Locality","route location","transit",,"weapons","explosives","yes",1,1
+"Chile","Caleta Vítor, Chile",-70.34261,-18.75651,"Locality","single-flow site","transit","Chilean nationals; Colombian nationals; Venezuelan nationals","drugs","ketamine","yes",1,1
+"Chile","Arica y Parinacota, Chile",-69.72573807,-18.53264206,"State/Province","insufficient geographical accuracy","market; transit","","drugs","cocaine; marijuana","yes",1,1
+"Chile","Terminal Agropecuario ASOAGRO, Arica, Chile",-70.284819,-18.498439,"Locality","single-flow site","transit",,"drugs","cannabis",,1,1
+"Chile","Arica, Chile",-70.2928276,-18.4853919,"Locality","trafficking hub","market; transit","Los Gallegos"" (cell of Tren de Aragua); Colombian nationals; Ecuadorian nationals","drugs; weapons","ketamine; cocaine; marijuana","yes",1,1
+"Chile","Puerto de Arica, Chile",-70.3211,-18.4757,"Locality","trafficking hub; route location","supply; transit"," ","drugs","cocaine; precursor chemicals","yes",1,1
+"Chile","Playa Las Machas, Arica y Parinacota, Chile",-70.3173,-18.4219,"Locality","single-flow site","market","Chilean nationals; Colombian nationals; Venezuelan nationals","drugs","ketamine",,1,1
+"Chile","Chacalluta, Arica, Chile",-70.2980167,-18.4066528,"Locality","trafficking hub","market; transit",,"drugs","marijuana; cocaine; ketamine","yes",1,1
+"Chile","Chacalluta Airport, Arica y Parinacota, Chile",-70.33874,-18.34853,"Locality","single-flow site","transit","Chilean nationals","drugs","ketamine",,1,1
+"Chile","Complejo Fronterizo, Arica, Arica y Parinacota, Chile",-70.31345597,-18.31469304,"Locality","single-flow site","transit","Chilean nationals","drugs","ketamine","yes",1,1
+"Chile","Control Fronterizo Chacalluta, Ruta 5, Arica, Chile",-70.31469945,-18.30803456,"Locality","trafficking hub; route location","transit"," ","drugs","cocaine; ketamine","yes",1,1
+"Chile","Control Fronterizo Chungará, Ruta 11-CH, Chile",-69.13822099,-18.28105494,"Locality","trafficking hub","transit"," ","drugs","marijuana; cocaine","yes",1,1
+"Chile","Tacna, Peru",-70.2526914,-18.0136587,"Locality","trafficking hub","supply; transit","Los Gallegos"" (cell of Tren de Aragua); Chilean nationals","drugs; weapons","cocaine; ketamine","yes",1,1
+"Chile","Oruro, Bolivia",-67.0932738,-17.9600579,"Locality","trafficking hub","supply; transit",,"drugs","cocaine; marijuana","yes",0,0
+"Chile","Santa Cruz, Bolivia",-63.18117,-17.78629,"Locality","trafficking hub","supply",,"drugs","ketamine; cocaine, marijuana","no",0,0
+"Chile","Visviri, Arica and Parinacota, Chile",-69.4812033,-17.5946596,"Locality","trafficking hub","market; transit",,"drugs","marijuana; cocaine","yes",1,1
+"Chile","Cochabamba, Bolivia",-66.1702864,-17.4038383,"Locality","trafficking hub","supply; transit"," ","drugs","cocaine; marijuana; ketamine","yes",0,0
+"Chile","Bolivia",-64.597494029999993,-16.67085566,"Country","insufficient geographical accuracy","market; supply; transit","tren de Aragua; Bolivian police officers; Dominican nationals; Venezuelan nationals; organization based in Tarapacá + Biobío; Peruvian nationals; Haitian nationals; Ecuadorian nationals; Colombian nationals; los Emisarios del Cauca; Bolivian nationals","drugs; weapons","marijuana; cocaine; ketamine; drug precursors","",,
+"Chile","La Paz, Bolivia",-68.1258403,-16.4977871,"Locality","trafficking hub","supply",,"drugs","marijuana, cocaine, ketamine; cocaine, ketamine; marijuana","no",0,1
+"Chile","Puerto de El Callao, Callao, Perú",-77.15,-12.05,"Locality","single-flow site","supply",,"drugs","precursor chemicals (hydrochloric acid)","yes",1,1
+"Chile","Aeropuerto Internacional Jorge Chávez, Callao, Peru",-77.1161036,-12.0304211,"Locality","single-flow site","supply",,"drugs","cocaine","no",1,1
+"Chile","Brazil",-53.07346689,-10.76994643,"Country","insufficient geographical accuracy","supply",,"drugs","dMT (ayahuasca)","",,
+"Chile","Peru",-76,-10,"Country","insufficient geographical accuracy","supply; transit","Los Costeños","drugs","marijuana; marijuana creepy; cocaine; ketamine; cannabis","",,
+"Chile","Ecuador",-78.77523855,-1.428836291,"Country","insufficient geographical accuracy","market; supply; transit","Colombian nationals; Chilean nationals","drugs; weapons","marijuana; marijuana creepy","",,
+"Chile","Cauca, Colombia",-76.83454668,2.397437924,"State/Province","insufficient geographical accuracy","supply","Colombian nationals","drugs","marijuana",,0,0
+"Chile","Cali, Colombia",-76.5187809,3.4529814,"Locality","trafficking hub","supply","Colombian nationals","drugs","marijuana; marijuana creepy",,0,1
+"Chile","Puerto de Buenaventura, Valle del Cauca, Colombia",-77.06790489,3.8932680858042494,"Locality","trafficking hub","supply; transit","Colombian nationals","drugs","marijuana; marijuana creepy",,1,1
+"Chile","Colombia",-73.07575492,3.901115804,"Country","insufficient geographical accuracy","market; supply","los Emisarios del Cauca","drugs; weapons","marijuana; marijuana creepy; cocaine; cannabis","",,
+"Chile","Panama",-79.97292614,8.93960446,"Country","insufficient geographical accuracy","supply; transit"," ","drugs; weapons","cocaine; drug precursors; small arms","",,
+"Chile","Dominica",-61.35007388,15.43465728,"Country","insufficient geographical accuracy","transit",,"drugs","cocaine","",,
+"Chile","Recinto Portuario de Lázaro Cárdenas, Michoacán, México",-102.167647,17.95761032,"Locality","trafficking hub","supply; transit",,"drugs","marijuana; marijuana creepy","yes",1,1
+"Chile","República Dominicana",-70.49003617,18.89668483,"Country","insufficient geographical accuracy","transit"," ","drugs","marijuana","",,
+"Chile","Manzanillo, México",-104.3261979,19.11043739,"Locality","trafficking hub","supply","Mexican nationals (link to Cartel Jalisco Nueva Generación (CJNG))","drugs","methamphetamine; drug precursors",,1,1
+"Chile","Hong Kong",114.119386,22.35195832,"Country","insufficient geographical accuracy","supply",,"drugs","methamphetamine; drug precursors","",,
+"Chile","United Arab Emirates",54.32685818,23.91486962,"Country","insufficient geographical accuracy","market; supply",,"drugs","kraton; cocaine","",,
+"Chile","Mexico",-102.5483534,23.95282499,"Country","insufficient geographical accuracy","supply","Mexican nationals; Dominican nationals; Peruvian nationals; Chilean nationals","drugs","methamphetamine; marijuana creepy","",,
+"Chile","Israel",34.97921769,31.97771151,"Country","insufficient geographical accuracy","transit",,"weapons","small arms; ammunition","",,
+"Chile","China",103.930027,36.5673484,"Country","insufficient geographical accuracy","market; supply",,"drugs","cocaine; drug precursors; ketamine; marijuana","",,
+"Chile","United States",-99.41461919,39.39870316,"Country","insufficient geographical accuracy","market; supply",,"drugs; weapons","cannabis resin; cocaine","",,
+"Chile","Portugal",-8.51981299,39.59313905,"Country","insufficient geographical accuracy","supply",,"drugs","popper","",,
+"Chile","Spain",-3.646063105,40.22794966,"Country","insufficient geographical accuracy","market; supply"," ","drugs","synthetic drugs; MDMA; cocaine","",,
+"Chile","Aeropuerto de Barajas, Madrid, Comunidad de Madrid, España",-3.568993488,40.46788715,"Locality","single-flow site","market; supply; transit",,"drugs","ecstasy","no",0,0
+"Chile","New York, United States",-74.0072301,40.7130466,"Locality","single-flow site","supply",,"weapons","small arms",,1,1
+"Chile","Barcelona, Spain",2.1699187,41.387917,"Locality","single-flow site","transit","Chilean nationals","drugs","cocaine",,1,1
+"Chile","Grand Port Maritime de Marseille, Marseille, France",5.35613,43.31918,"Locality","single-flow site","market",,"drugs","cocaine","yes",1,1
+"Chile","France",2.550539953,46.55941704,"Country","insufficient geographical accuracy","market","Chilean nationals","drugs","cocaine","",,
+"Chile","Belgium",4.661070427,50.64068294,"Country","insufficient geographical accuracy","supply",,"drugs","MDMA; synthetic drugs; ecstacy","",,
+"Chile","Germany",10.39227793,51.11063105,"Country","insufficient geographical accuracy","supply",,"drugs","mDMA; synthetic drugs (ecstasy)","",,
+"Chile","Port of Antwerp, Belgium",4.30964,51.29286,"Locality","trafficking hub","supply; transit","colombian organization","drugs","MDMA; methamphetamine","yes",1,1
+"Chile","Port of Zeebrugge, Belgium",3.218412,51.328079,"Locality","single-flow site","supply",,"drugs","syntheric drugs MDMA","yes",1,1
+"Chile","Port of Rotterdam, The Netherlands",4.24023,51.91074,"Locality","single-flow site","supply; transit",,"drugs","MDMA","yes",1,1
+"Chile","Rotterdam, The Netherlands",4.493769337,51.9183372,"Locality","single-flow site","market",,"drugs","cocaine","yes",1,1
+"Chile","The Netherlands",5.616126398,52.24937529,"Country","insufficient geographical accuracy","supply","colombian organization","drugs","MDMA; synthetic drugs; ecstacy","",,

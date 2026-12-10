@@ -1,0 +1,114 @@
+﻿"Case","Location","longitude","latitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
+"Chile","Aeropuerto Carlos Ibáñez del Campo, Punta Arenas, Magallanes, Chile",-70.85459,-53.00264,"Locality","route location","supply",,"drugs","amphetamine","no",1,1
+"Chile","Paso Fronterizo Monte Aymond, Magallanes, Chile",-69.5169057,-52.14647065,"Locality","route location","transit",,"drugs","fentanyl; precursor: Cyclohexanone","yes",1,1
+"Chile","Puerto Natales, Magallanes, Chile",-72.5013874,-51.7285593,"Locality","route location",,,"drugs","marijuana","no",1,1
+"Chile","Coyhaique, Aysén, Chile",-72.06619,-45.57524,"Locality","route location","market; supply","Colombian nationals","drugs","cocaine; marijuana; ecstacy; cannabis",,1,1
+"Chile","Puerto Aysén, Aysén, Chile",-72.69184,-45.40303,"Locality","route location","transit",,"drugs","cocaine","yes",1,1
+"Chile","Puerto Raúl Marín Balmaceda, Cisnes, Chile",-72.61214747,-44.02540599,"Locality","route location","transit",,"drugs","cocaine","yes",0,1
+"Chile","Raúl Marín Balmaceda, Cisnes, Aysén, Chile",-72.95471,-43.77402,"Locality","route location","transit",,"drugs","cocaine","no",1,1
+"Chile","Embarcadero de Chaitén, Chaitén, Palena, Los Lagos, Chile",-72.7191,-42.9095,"Locality","route location",,,"drugs","cocaine; marijuana","no",1,1
+"Chile","Liquiñe, Panguipulli, Valdivia, Los Ríos, Chile",-71.857,-39.7448,"Locality","route location","supply",,"weapons","small arms; ammunition",,1,1
+"Chile","Pemuco, Ñuble, Chile",-72.098825,-36.976828,"Locality","route location","supply",,"drugs","cannabis",,0,0
+"Chile","Ñuble, Chile",-72.04530379,-36.61162609,"State/Province","route location",,,"drugs","fentanyl",,0,1
+"Chile","Chillán, Ñuble, Chile",-72.1074063,-36.6057085,"Locality","route location","transit",,"drugs","marijuana","no",0,1
+"Chile","Kilómetro 394, Ruta 5 Sur, Chillán, Ñuble, Chile",-72.09875211,-36.57695131,"Locality","route location","transit",,"drugs","marijuana","no",0,1
+"Chile","Paso Fronterizo Pehuenche, San Clemente, Maule, Chile",-70.55904007,-36.00813815,"Locality","route location","transit",,"drugs","cocaine; marijuana; ketamine","yes",1,1
+"Chile","Quebrada Lo Muñoz, Los Vilos, Chile",-71.91693,-34.77517,"Locality","route location","supply",,"drugs; weapons","cannibas; marijuana; ammunition",,1,1
+"Chile","Rancagua, O’Higgins, Chile",-70.74444,-34.17083,"Locality","route location","market","Colombian nationals; Dominican nationals; Bolivian nationals","drugs","marijuana; cocaine",,0,1
+"Chile","Sector El Escorial, Paine, Región Metropolitana, Chile",-70.63474,-33.85596,"Locality","route location","market","","drugs","cannabis",,0,1
+"Chile","Puerto de San Antonio, Valparaíso, Chile",-71.6153235,-33.5811564,"Locality","route location","market; transit",,"drugs","marijuana","yes",1,1
+"Chile","Maipú, Región Metropolitana, Chile",-70.81234,-33.5066,"Locality","route location","market","Colombian national","drugs","marijuana; cannibas",,0,1
+"Chile","Persa Bío Bío, Franklin, Santiago de Chile",-70.64045388,-33.47392379,"Locality","route location","market",,"drugs","ecstacy; fentanyl; hashish; cocaine; ketamine",,0,1
+"Chile","Santiago, Chile",-70.6670569,-33.4459946,"Locality","route location",,"Peruvian nationals; Colombian nationals (ex-members of Colombia’s army)","drugs","cannibas; marijuana",,0,1
+"Chile","Pudahuel, Región Metropolitana, Chile",-70.85493,-33.42398,"Locality","route location","transit"," ","weapons","ammunition","no",0,1
+"Chile","Recoleta, Región Metropolitana, Chile",-70.63638,-33.40881,"Locality","route location","market; transit","Albanian national; Peruvian national; Bolivian nationals; Colombian national; Ecuadorian national; Chinese nationals","drugs","cocaine; marijuana",,0,1
+"Chile","Santiago International Airport, Región Metropolitana, Chile",-70.7858,-33.39297,"Locality","route location","market; transit",,"drugs","ecstasy; ketamine; MDMA","no",0,1
+"Chile","Vitacura, Región Metropolitana, Chile",-70.57237,-33.37994,"Locality","route location","supply","Bolivian nationals; Ecuadorian national","drugs","cocaine",,0,1
+"Chile","Panamericana Norte km 8.000, Quilicura, Región Metropolitana, Chile",-70.69473496,-33.37896199,"Locality","route location",,"Chilean national; Colombian national","drugs","marijuana",,0,1
+"Chile","Algarrobo, Valparaíso, Chile",-71.669886,-33.364444,"Locality","route location","supply",,"drugs","cannabis plants; Marijuana; cocaine hydrochloride",,1,1
+"Chile","Valparaíso, Chile",-71.619421,-33.045557,"Locality","route location","supply; transit","Peruvian national","drugs; weapons","small arms; ammunition; cannibas; fentanyl","yes",1,1
+"Chile","Cuesta La Dormida, Til Til/Olmué area, Chile",-71.00038051,-33.03747559,"Locality","route location","transit",,"drugs","ketamine; cocaine",,0,1
+"Chile","Coastline of Viña del Mar, Viña del Mar, Valparaíso, Chile",-71.55183,-33.02457,"Locality","route location","transit","Venezuelan nationals","drugs","marijuana; cocaine",,1,1
+"Chile","Km 69 Ruta 5 Norte, Cuesta Las Chilcas, Valparaiso, Chile",-70.84434,-32.86452,"Locality","route location","transit",,"drugs","ketamine",,0,1
+"Chile","Los Andes, Valparaíso, Chile",-70.5998776,-32.8378727,"Locality","route location","market; transit",,"drugs","cocaine",,0,1
+"Chile","Peaje Las Vegas, Llay-Llay, Chile",-70.9936239,-32.8312996,"Locality","route location","transit","tren de Aragua","drugs","cannabis",,0,1
+"Chile","Nogales, Quillota, Valparaíso, Chile",-71.2033498,-32.7318057,"Locality","route location","transit",,"drugs","marijuana","yes",1,1
+"Chile","Zapallar, Valparaíso, Chile",-71.4570664,-32.5499519,"Locality","route location","transit",,"drugs","marijuana","no",1,1
+"Chile","La Ligua, Valparaíso, Chile",-71.230459,-32.449355,"Locality","route location","transit"," ","drugs","marijuana","yes",1,1
+"Chile","Km 156, Ruta 5 Norte, Papudo, Valparaíso, Chile",-71.34036791,-32.4170851,"Locality","route location","transit","Bolivian nationals","drugs","cannabis",,1,1
+"Chile","Longotoma, La Ligua, Valparaíso, Chile",-71.3655,-32.3812,"Locality","route location","supply","organization led by Ramón Luis Pizarro Tapia","drugs","cannabis",,1,1
+"Chile","Petorca, Valparaiso, Chile",-71.00564716,-32.33845383,"State/Province","route location","supply",,"drugs","cannabis",,1,1
+"Chile","Pichidangui, Los Vilos, Coquimbo, Chile",-71.52576932,-32.14055514,"Locality","route location","transit",,"drugs","cocaine","yes",1,1
+"Chile","Ruta 5 Norte, kilómetro 208, Los Vilos, Chile; Km 282 Ruta 5 Norte, Los Vilos, Coquimbo, Chile",-71.51762796,-32.05615015,"Locality","route location","transit",,"drugs","marijuana; cocaine","yes",1,1
+"Chile","Los Vilos, Coquimbo, Chile",-71.510535,-31.91184,"Locality","route location","supply; transit","Venezuelan national","drugs","marijuana; cocaine; cannabis","yes",1,1
+"Chile","Choapa, Coquimbo, Chile",-71.01804349,-31.71275002,"State/Province","route location","supply; transit",,"drugs","marijuana; cannabis","yes",0,1
+"Chile","Coyontagua Sur, Illapel, Coquimbo, Chile",-71.3027,-31.6573,"Locality","route location","supply",,"drugs","cannabis",,1,1
+"Chile","Cerro El Arrayán, Valle de Quilimarí, Coquimbo, Chile",-71.26049242,-31.25915533,"Locality","route location","supply","Chilean national; Venezuelan national","drugs; weapons","cocaine; marijuana; cannabis; small arms; ammunition",,1,1
+"Chile","Mantos de Hornillo, Ovalle, Limarí,  Coquimbo, Chile",-71.5996752,-31.1256614,"Locality","route location","supply","Chilean nationals","drugs","cannabis",,1,1
+"Chile","Sector Las Reyes, Manquehua, Combarbalá, Chile",-71.1879,-30.9471,"Locality","route location","supply",,"drugs","cannabis",,0,1
+"Chile","Punitaqui, Coquimbo, Chile",-71.2581678,-30.8306875,"Locality","route location","supply","","drugs","cannabis; marijuana",,1,1
+"Chile","Limarí, Coquimbo, Chile",-70.96183533,-30.78683149,"State/Province","route location","supply",,"drugs","cannabis",,0,1
+"Chile","Ovalle, Coquimbo, Chile",-71.2002912,-30.5992184,"Locality","route location","transit","tren de Aragua","drugs; weapons","cocaine; marijuana; small arms","yes",0,1
+"Chile","Chacay, Río Hurtado, Coquimbo, Chile",-70.67738,-30.45424,"Locality","route location","transit",,"drugs","marijuana","no",0,1
+"Chile","Sector Maitencillo, La Higuera, Coquimbo, Chile",-71.1082,-30.1727,"Locality","route location","supply",,"drugs; weapons","cannabis; explosives; ammunition",,1,1
+"Chile","Quebrada Potrerillos, Vicuña, Coquimbo, Chile",-70.66328469,-30.04654509,"Locality","route location","supply",,"drugs; weapons","marijuana; small arms; ammunition",,0,1
+"Chile","Valle de Elqui, Coquimbo, Chile",-70.9566677,-29.9829855,"Locality","route location","supply",,"drugs","cannabis",,1,1
+"Chile","Coquimbo, Chile",-71.3170262,-29.9602231,"Locality","route location","supply; transit","tren de Aragua","drugs","cannabis; ketamine; cocaine; marijuana",,1,1
+"Chile","Vallenar, Atacama, Chile",-70.7585006,-28.5754102,"Locality","route location","transit",,"drugs","cocaine","no",0,1
+"Chile","Retén de Carabineros Sacramento, Tierra Amarilla, Atacama, Chile",-70.26458239,-27.49003223,"Locality","route location","transit",,"drugs","cocaine; marijuana; ketamine","no",0,1
+"Chile","Copiapó, Atacama, Chile",-70.3229874,-27.3648278,"Locality","route location","transit",,"drugs","cocaine","no",0,1
+"Chile","Sector Tomas de Andacollo, Copiapó, Chile",-70.3121143,-27.3563725,"Locality","route location","supply","Colombian nationals","drugs","cocaine",,0,1
+"Chile","Puerto Viejo, Copiapó, Atacama, Chile",-70.9381962,-27.3362206,"Locality","route location","transit",,"drugs","marijuana","no",1,1
+"Chile","Caldera, Copiapó, Atacama, Chile",-70.8118657,-27.0664797,"Locality","route location","transit",,"drugs","ketamine","yes",1,1
+"Chile","Ruta 5 Norte, Caldera, Atacama, Chile",-70.80733328,-27.06621637,"Locality","route location",,"Chilean nationals; Bolivian nationals; Venezuelan national","drugs","marijuana",,1,1
+"Chile","Km 752 Ruta 5 Norte, Atacama, Chile",-70.8077107,-27.06304785,"Locality","route location","transit",,"drugs","marijuana; cocaine",,1,1
+"Chile","Km 752 Route 5 North, Atacama, Chile",-70.69364301,-26.42222067,"Locality","route location","transit","Venezuelan nationals","drugs","ketamine",,1,1
+"Chile","Diego de Almagro ,Atacama, Chile",-70.0475261,-26.393001,"Locality","route location","transit",,"drugs","cannabis; cocaine",,0,1
+"Chile","Ruta 5 Norte, Chañaral, Atacama, Chile; Km 890 Ruta 5 Norte,Chañaral, Atacama, Chile; Km 984 Ruta 5 Norte, Chañaral,  Atacama, Chile; Ruta 5 Norte, Atacama, Chile",-70.63319195,-26.3520329,"Locality","route location","supply; transit","Bolivian nationals","drugs","marijuana; ketamine; cocaine",,1,1
+"Chile","Chañaral hospital, Atacama, Chile",-70.61712,-26.34691,"Locality","route location",,,"drugs","cocaine",,1,1
+"Chile","Chañaral, Atacama, Chile",-69.45685539,-26.26183077,"State/Province","route location","transit","Venezuelan nationals","drugs","marijuana; cocaine; ketamine","yes",0,1
+"Chile","Ruta 5 Norte Km 1144 Sector Agua Verde, Taltal, Antofagasta, Chile",-70.15077946,-25.5669287,"Locality","route location","transit",,"drugs","cocaine; marijuana","yes",1,1
+"Chile","Taltal, Antofagasta, Chile",-70.484284,-25.408105,"Locality","route location","transit"," ","drugs","marijuana; cocaine; cannabis; hashish; ketamine","yes",1,1
+"Chile","Cuesta Paposo, Ruta B-710, Taltal, Antofagasta, Chile",-70.44637866,-25.33179709,"Locality","route location",,"Chilean national","drugs","marijuana",,1,1
+"Chile","Acceso Oficinas Avanzada, Calama, Antofagasta, Chile",-69.7444941,-24.1376187,"Locality","route location",,,"drugs","marijuana",,0,1
+"Chile","Ruta B-510, sector El Way, Antofagasta, Chile",-70.32878021,-23.83925876,"Locality","route location","transit",,"drugs","cocaine",,1,1
+"Chile","La Negra, Antofagasta, Chile",-70.35515,-23.79802,"Locality","route location","transit","Bolivian nationals; Colombian nationals","drugs","marijuana; ketamine; cocaine","yes",1,1
+"Chile","Km 1.145, Ruta 5 Norte, Antofagasta, Chile; Km 1.088, Ruta 5 Norte, Antofagasta, Chile; Km 1.364 Ruta 5 Norte, Antofagasta, Chile; Ruta 5 Norte, Antofagasta (region), Chile",-70.2787376,-23.69098609,"Locality","route location","transit","Bolivian nationals; Colombian nationals","drugs; weapons","marijuana; cocaine; cannabis; small arms; ammunition",,1,1
+"Chile","Antofagasta, Chile",-70.390128,-23.6266015,"Locality","route location","transit","Chilean nationals; Colombian nationals; Bolivian nationals","drugs; weapons","cocaine; marijuana; fentanyl; small arms; ammunition","no",1,1
+"Chile","Terminal Rodoviario Carlos Oviedo Cavada, Antofagasta, Chile",-70.38845363,-23.61755357,"Locality","route location","transit",,"drugs","ketamine",,1,1
+"Chile","Campamento Génesis, Antofagasta, Chile",-70.3768,-23.6115,"Locality","route location",,"Ecuadorian criminal organization","drugs; weapons","cannabis; cocaine; small arms; ammunition",,1,1
+"Chile","Baquedano, Antofagasta, Chile",-69.84902,-23.336628,"Locality","route location","transit",,"drugs","cocaine; marijuana","no",0,1
+"Chile","Road adjacent to Route 27 CH, San Pedro de Atacama, Antofagasta, Chile",-67.58584752,-23.08755367,"Locality","route location",,,"drugs","marijuana","yes",1,1
+"Chile","Ruta 23 CH, sector Socaire, San Pedro de Atacama, Antofagasta, Chile",-68.19398159,-22.91368731,"Locality","route location","transit",,"drugs","marijuana","yes",1,1
+"Chile","Sector near Ruta 27 CH, San Pedro de Atacama, Calama area, Antofagasta, Chile; Km 12, Ruta Internacional CH-27, San Pedro de Atacama, Antofagasta, Chile",-68.1988392,-22.9095289,"Locality","route location",,"Bolivian national; Chilean nationals","drugs","marijuana; cocaine: ketamine",,1,1
+"Chile","El Loa, Chile",-68.20001083,-22.81629585,"State/Province","route location","market; transit",,"drugs","marijuana; cocaine","yes",1,1
+"Chile","Terminal Rodoviario de Calama, Antofagasta, Chile",-68.92296269,-22.46106337,"Locality","route location","transit",,"drugs","cocaine","no",0,0
+"Chile","Calama, Antofagasta, Chile",-68.9238,-22.4513,"Locality","route location","market; transit","Bolivian nationals; Colombian nationals; Chilean nationals; Venezuelan nationals","drugs; weapons","marijuana; ketamine; small arms; ammunition","no",0,0
+"Chile","Retén Alemania, Región de Antofagasta, Chile",-68.92773817,-22.43921726,"Locality","route location","transit",,"drugs","marijuana",,0,0
+"Chile","Sector Puerto Seco, Calama, Antofagasta, Chile; Property in the Puerto Seco sector, Calama, Antofagasta, Chile",-68.9012505,-22.4345906,"Locality","route location",,"Chilean nationals; Venezuelan national","drugs; weapons","marijuana; small arms; ammunition",,0,0
+"Chile","María Elena, Tocopilla, Antofagasta, Chile; María Elena, Antofagasta, Chile",-69.663757,-22.340087,"Locality","route location","transit"," ","drugs","marijuana; cocaine","no",0,1
+"Chile","Km 80, Ruta CH-21, Antofagasta, Chile",-69.66653,-22.336446,"Locality","route location","transit","Bolivian nationals","drugs","marijuana; cocaine",,0,1
+"Chile","Tocopilla, Antofagasta, Chile",-70.1948417,-22.0907064,"Locality","route location","transit","tren de Aragua","drugs","cannabis; cocaine",,1,1
+"Chile","Ruta 21 CH, Antofagasta, Chile",-68.59482114,-22.05382732,"Locality","route location",,"Venezuelan nationals","drugs","marijuana",,0,1
+"Chile","Ascotán, Ollagüe, Antofagasta, Chile",-68.27655,-21.72589,"Locality","route location",,"Bolivian national","drugs","marijuana; ketamine",,1,1
+"Chile","Ruta 5 Norte,  María Elena, Antofagasta, Chile; Km 1.630 Ruta 5 Norte, María Elena, Antofagasta, Chile",-69.53775598,-21.68787179,"Locality","route location","transit","Bolivian national; Chilean national","drugs","marijuana; ketamine; cocaine",,0,1
+"Chile","Quillagua, Antofagasta, Chile",-69.53525,-21.660156,"Locality","route location","transit","tren de Aragua","drugs","cannabis; marijuana; cocaine","no",0,1
+"Chile","Avanzada Aduanera Quillagua, Ruta 5 Norte, Chile",-69.55058102,-21.62847911,"Locality","route location","transit",,"drugs","cannabis; marijuana; cocaine","yes",0,1
+"Chile","Quillagua Customs Complex, Antofagasta, Chile",-69.5514,-21.6276,"Locality","route location","transit","Bolivian national","drugs","marijuana; cocaine",,0,1
+"Chile","Pampa Puno, El Loa, Antofagasta, Chile",-68.80887513,-21.3196796,"Locality","route location","transit",,"drugs","marijuana","yes",0,1
+"Chile","Control Fronterizo Ollagüe, El Loa, Antofagasta, Chile",-68.24935331,-21.22267394,"Locality","route location","transit"," ","drugs","cocaine; ketamine","yes",1,1
+"Chile","Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-70.18078376,-20.65830443,"Locality","route location","transit",,"drugs","cocaine; ketamine; marijuana","no",1,1
+"Chile","Alto Hospicio, Tarapacá, Chile",-70.0991207,-20.2800679,"Locality","route location","transit","Chilean nationals; Colombian national; Venezuelan national","drugs","marijuana; ketamine; cocaine","no",1,1
+"Chile","Iquique, Chile",-70.129565,-20.2097693,"Locality","route location","transit","tren de Aragua","drugs","marijuana",,1,1
+"Chile","Port of Iquique, Tarapacá, Chile",-70.15806,-20.20632,"Locality","route location","transit",,"","chemical precursors",,1,1
+"Chile","Ruta CH-15, Tarapacá, Chile",-68.77709764,-19.43843716,"Locality","route location","transit",,"","chemical precursors","yes",1,1
+"Chile","ASOAGRI, Valle de Azapa, Arica, Chile",-70.18703,-18.51544,"Locality","route location",,"Chilean nationals","drugs","cocaine; cannabis",,1,1
+"Chile","Cerro Chuño,  Arica y Parinacota,  Chile",-69.95,-18.5,"Locality","route location","market","los Gallegos cell of the Tren de Aragua","drugs; weapons","small arms; ammunition",,1,1
+"Chile","Service center near Saucache roundabout, Arica y Parinacota, Chile",-70.2837,-18.4906,"Locality","route location",,"Chilean nationals","drugs","cocaine",,1,1
+"Chile","Puerto de Arica, Chile",-70.3211,-18.4757,"Locality","trafficking hub; route location","supply; transit","Colombian nationals; Peruvian nationals","drugs","cannabis; cocaine; marijuana creepy; drugs precursors","yes",1,1
+"Chile","Arica, Arica y Parinacota (region), Chile",-70.29792,-18.4746,"Locality","route location","transit","Chilean nationals; Bolivian nationals","","drug precursors",,1,1
+"Chile","Sector Cerro Chuño, Arica, Arica y Parinacota, Chile",-70.27900901,-18.46693586,"Locality","route location",,"clan “Los Gallegos”","weapons","small arms; explosives",,1,1
+"Chile","Km 64, Ruta 11 CH, Arica y Parinacota, Chile",-69.9269513,-18.43803894,"Locality","route location",,"Chilean nationals","drugs","cocaine",,1,1
+"Chile","Aeropuerto Internacional Chacalluta, Arica, Arica, Arica y Parinacota, Chile",-70.3357062,-18.3492903,"Locality","route location","transit",,"drugs","cocaine","yes",1,1
+"Chile","Control Fronterizo Chacalluta, Ruta 5, Arica, Chile",-70.31469945,-18.30803456,"Locality","route location","transit",,"drugs","cocaine; clonazepam; diazepam; ketamine","yes",1,1
+"Chile","Control Fronterizo Chungará, Ruta 11-CH, Chile",-69.13822099,-18.28105494,"Locality","route location","transit",,"drugs","marijuana","yes",1,1

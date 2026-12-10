@@ -1,0 +1,284 @@
+﻿Case,Flow status,origin,Illicit flow type,Simultaneous Illicit Flows,From,from_latitude,From_longitude,To,to_latitude,to_longitude,Illicit flow description,Mode of transport,Means of transport
+Chile,illicit,Argentina,drugs,no,"Paso Fronterizo Monte Aymond, Magallanes, Chile",-52.14647065,-69.5169057,"Río Grande, Tierra del Fuego, Argentina",-53.7827838,-67.7186695,cocaine; marijuana,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Chaitén, Los Lagos, Chile",-42.9167201,-72.7058543,"La Junta, Aysén, Chile",-43.9700504,-72.4001527,cocaine; marijuana; ketamine,land,vehicles
+Chile,illicit,Paraguay,drugs,,Paraguay,-23.2198121,-58.41066602,"Colchane, Tarapacá, Chile",-19.2761104,-68.6386721,marijuana,land,
+Chile,illicit,Chile,drugs,no,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Puerto Natales, Magallanes, Chile",-51.7285593,-72.5013874,marijuana,,
+Chile,illicit,Chile,drugs,yes,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Región Metropolitana, Chile",-33.60413376,-70.62737984,cocaine; marijuana,land,buses
+Chile,illicit,Chile,drugs,no,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,marijuana; cocaine; ketamine,land,buses; vehicles
+Chile,illicit,Chile,drugs,no,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Zona central, Chile",-33.0368237,-71.6473483,marijuana,land,
+Chile,illicit,Chile,drugs,no,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Vallenar, Atacama, Chile",-28.5754102,-70.7585006,ketamine,land,buses
+Chile,illicit,Chile,drugs,no,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Copiapó, Atacama, Chile",-27.3648278,-70.3229874,marijuana,land,
+Chile,illicit,Chile,drugs,no,"Calama, Antofagasta, Chile",-22.4513,-68.9238,"Antofagasta, Chile",-23.6266015,-70.390128,cocaine; marijuana,land,buses; trucks/vans
+Chile,illicit,Chile,drugs,no,"Avanzada Aduanera Quillagua, Ruta 5 Norte, Chile",-21.62847911,-69.55058102,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,cocaine; ketamine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,,"Ollagüe, Antofagasta, Chile",-21.2344623,-68.2641914,"Ruta 5 norte, Chile",-31.4995355,-71.5592701,cocaine,land,vehicles
+Chile,illicit,Chile,drugs,no,"Puerto Montt, Los Lagos, Chile",-41.4717559,-72.9396722,"Aeródromo Teniente Julio Gallardo, Puerto Natales, Magallanes, Chile",-51.6661949,-72.5285619,marijuana,air,
+Chile,illicit,Chile,drugs,no,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,cocaine,land,
+Chile,illicit,Bolivia,drugs,no,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,"Antofagasta, Chile",-23.6266015,-70.390128,cocaine; ketamine,land,buses
+Chile,illicit,Bolivia,drugs,no,"Uyuni, Potosí, Bolivia",-20.4624733,-66.8240817,"Puerto de Mejillones, Antofagasta, Chile",-23.0790286,-70.3843871,cocaine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,"Concepción,Región del Biobío, Chile",-36.82699,-73.04977,cocaine; marijuana,land,
+Chile,illicit,Chile,drugs,no,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,marijuana; cocaine,land,trucks/vans; vehicles
+Chile,illicit,Chile,drugs,no,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,"Pudahuel, Región Metropolitana, Chile",-33.42398,-70.85493,marijuana,land,
+Chile,illicit,,drugs,yes,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,"Ruta 5, cruce Paposo, Antofagasta, Chile",-25.0078338,-70.4647483,cannabis; cocaine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,yes,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,"Puerto de Iquique, Iquique, Iquique, Tarapacá, Chile",-20.2069663,-70.158213,cocaine; marijuana; ketamine,land,trucks/vans
+Chile,illicit,,drugs,no,"Tarapacá, Chile",-20.23057263,-69.50113101,"Santiago, Chile",-33.4459946,-70.6670569,cocaine,,
+Chile,illicit,,drugs,yes,"Tarapacá, Chile",-20.23057263,-69.50113101,"Hijuelas, Valparaíso, Chile",-32.793,-71.1494,cannabis; cocaine,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Puerto Montt, Los Lagos, Chile",-41.4717559,-72.9396722,"Coyhaique, Aysén, Chile",-45.57524,-72.06619,cocaine; marijuana,land,parcel shipments; vehicles
+Chile,illicit,Bolivia,drugs,no,"Tarapacá, Chile",-20.23057263,-69.50113101,"La Negra, Antofagasta, Chile",-23.79802,-70.35515,cocaine; marijuana,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Iquique, Chile",-20.2097693,-70.129565,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,cocaine; ketamine; marijuana,land,buses
+Chile,illicit,Chile,drugs,no,"Iquique, Chile",-20.2097693,-70.129565,"Valparaíso, Chile",-33.045557,-71.619421,cocaine; marijuana,land,vehicles
+Chile,illicit,Chile,drugs,no,"Iquique, Chile",-20.2097693,-70.129565,"La Serena, Coquimbo, Chile",-29.9093532,-71.2500402,cocaine,land,buses
+Chile,illicit,Chile,drugs,no,"Iquique, Chile",-20.2097693,-70.129565,"El Loa, Chile",-22.81629585,-68.20001083,marijuana,land,on foot
+Chile,illicit,Chile,drugs,no,"Iquique, Chile",-20.2097693,-70.129565,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,cocaine; marijuana; ketamine,land,vehicles; trucks/vans; buses
+Chile,illicit,Bolivia,drugs,yes,"Puerto de Iquique, Iquique, Iquique, Tarapacá, Chile",-20.2069663,-70.158213,China,36.5673484,103.930027,cocaine; marijuana; ketamine,land,trucks/vans
+Chile,illicit,,weapons,no,"Puerto de Iquique, Chile",-20.19445,-70.14795,Ecuador,-1.428836291,-78.77523855,,,
+Chile,illicit,Chile,drugs,no,"Puerto Montt, Los Lagos, Chile",-41.4717559,-72.9396722,"Chaitén, Los Lagos, Chile",-42.9167201,-72.7058543,marijuana,maritime,
+Chile,illicit,,weapons,no,"Puerto de Iquique, Chile",-20.19445,-70.14795,Colombia,3.901115804,-73.07575492,,,
+Chile,illicit,Bolivia,drugs,yes,"Complejo Fronterizo Colchane, Tarapacá, Chile",-19.2762822,-68.6231813,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,cocaine; marijuana; ketamine,land,trucks/vans
+Chile,illicit,,drugs,,"Colchane, Tarapacá, Chile",-19.2761104,-68.6386721,"Puerto de Quintero, Valparaíso, Chile",-32.77510735,-71.52716744,marijuana creepy,maritime,
+Chile,illicit,Bolivia,drugs,,"Colchane, Tarapacá, Chile",-19.2761104,-68.6386721,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,cocaine; marijuana,land,
+Chile,illicit,Bolivia,drugs,no,"Pisiga, Bolivia",-19.26355,-68.59926,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,ketamine,land,
+Chile,illicit,,drugs,no,"Caleta Vítor, Chile",-18.75651,-70.34261,"Arica, Chile",-18.4853919,-70.2928276,ketamine,maritime,dhows/boats
+Chile,illicit,,drugs,,"Caleta Vítor, Chile",-18.75651,-70.34261,"Playa Las Machas, Arica y Parinacota, Chile",-18.4219,-70.3173,ketamine,land,
+Chile,illicit,Chile,drugs,no; yes,"Arica, Chile",-18.4853919,-70.2928276,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,ketamine; cocaine; marijuana,land,buses; luggage; trucks/vans
+Chile,illicit,Chile,drugs,no,"Arica, Chile",-18.4853919,-70.2928276,"Til Til, Chacabuco, Región Metropolitana de Santiago, Chile",-33.0836817,-70.9290689,cocaine,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Arica, Chile",-18.4853919,-70.2928276,"Mejillones, Antofagasta, Chile",-23.1006945,-70.4473935,cocaine,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Puerto Montt, Los Lagos, Chile",-41.4717559,-72.9396722,"Puerto de Chaitén, Los Lagos, Chile",-42.91435977,-72.7129404,marijuana,maritime,barges
+Chile,illicit,Chile,drugs,no,"Arica, Chile",-18.4853919,-70.2928276,"Avanzada Aduanera Quillagua, Ruta 5 Norte, Chile",-21.62847911,-69.55058102,cocaine; ketamine,land,luggage; vehicles
+Chile,illicit,Chile,drugs,no,"Arica, Chile",-18.4853919,-70.2928276,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,ketamine,land,buses
+Chile,illicit,Chile,drugs,no,"Arica, Chile",-18.4853919,-70.2928276,"Iquique, Chile",-20.2097693,-70.129565,ketamine,land,vehicles
+Chile,illicit,China,drugs,no,"Puerto de Arica, Chile",-18.4757,-70.3211,Bolivia,-16.67085566,-64.59749403,drug precursors,land,
+Chile,illicit,Bolivia,drugs,no,"Puerto de Arica, Chile",-18.4757,-70.3211,United Arab Emirates,23.91486962,54.32685818,cocaine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,"Control Fronterizo Chungará, Ruta 11-CH, Chile",-18.28105494,-69.13822099,Colombia,3.901115804,-73.07575492,marijuana,land,trucks/vans
+Chile,illicit,Peru,drugs,no,"Tacna, Peru",-18.0136587,-70.2526914,"Arica, Chile",-18.4853919,-70.2928276,ketamine,land,
+Chile,illicit,,weapons,,"Tacna, Peru",-18.0136587,-70.2526914,"Arica, Chile",-18.4853919,-70.2928276,,,
+Chile,illicit,Chile,drugs,no,"Puerto Montt, Los Lagos, Chile",-41.4717559,-72.9396722,"Puerto Las Toninas, Chaitén, Los Lagos, Chile",-42.90733499,-72.71952537,marijuana,maritime,
+Chile,illicit,Peru,drugs,no,"Tacna, Peru",-18.0136587,-70.2526914,"Chacalluta, Arica, Chile",-18.4066528,-70.2980167,ketamine; cocaine,land,vehicles; buses
+Chile,illicit,"Tacna, Peru",drugs,,"Tacna, Peru",-18.0136587,-70.2526914,"Chacalluta Airport, Arica y Parinacota, Chile",-18.34853,-70.33874,ketamine,land,human couriers
+Chile,illicit,"Tacna, Peru",drugs,,"Tacna, Peru",-18.0136587,-70.2526914,"Complejo Fronterizo, Arica, Arica y Parinacota, Chile",-18.31469304,-70.31345597,ketamine,land,human couriers
+Chile,illicit,Peru,drugs,no,"Tacna, Peru",-18.0136587,-70.2526914,"Control Fronterizo Chacalluta, Ruta 5, Arica, Chile",-18.30803456,-70.31469945,cocaine; ketamine,land,vehicles; human couriers
+Chile,illicit,Bolivia,drugs,no,"Oruro, Bolivia",-17.9600579,-67.0932738,"Calama, Antofagasta, Chile",-22.4513,-68.9238,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,no,"Oruro, Bolivia",-17.9600579,-67.0932738,"Quillagua, Antofagasta, Chile",-21.660156,-69.53525,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,no,"Oruro, Bolivia",-17.9600579,-67.0932738,"Control Fronterizo Ollagüe, El Loa, Antofagasta, Chile",-21.22267394,-68.24935331,cocaine,land,vehicles
+Chile,illicit,Bolivia,drugs,no,"Oruro, Bolivia",-17.9600579,-67.0932738,"Colchane, Tarapacá, Chile",-19.2761104,-68.6386721,cocaine; marijuana,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,"Santa Cruz, Bolivia",-17.78629,-63.18117,"Complejo Fronterizo Colchane, Tarapacá, Chile",-19.2762822,-68.6231813,ketamine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,"Santa Cruz, Bolivia",-17.78629,-63.18117,"Cochabamba, Bolivia",-17.4038383,-66.1702864,cocaine; marijuana,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Valdivia, Los Ríos, Chile",-39.8253873,-73.2315214,"Chaitén, Los Lagos, Chile",-42.9167201,-72.7058543,cocaine; marijuana,maritime,
+Chile,illicit,Bolivia,drugs,no,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,cocaine; marijuana,land,buses; vehicles; on foot
+Chile,illicit,,drugs,yes,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Motel Las Totoras, Llay-Llay, Valparaíso, Chile",-32.8465788,-70.9751702,cocaine,land,human couriers
+Chile,illicit,Bolivia,drugs,no,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Antofagasta, Chile",-23.6266015,-70.390128,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,no,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Calama, Antofagasta, Chile",-22.4513,-68.9238,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,no,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Control Fronterizo Ollagüe, El Loa, Antofagasta, Chile",-21.22267394,-68.24935331,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,no,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,cocaine; ketamine,land,buses
+Chile,illicit,Bolivia,drugs,yes,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Complejo Fronterizo Colchane, Tarapacá, Chile",-19.2762822,-68.6231813,cocaine; marijuana; ketamine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,"Cochabamba, Bolivia",-17.4038383,-66.1702864,"Oruro, Bolivia",-17.9600579,-67.0932738,cocaine; marijuana,land,trucks/vans
+Chile,illicit,,drugs,yes,Bolivia,-16.67085566,-64.59749403,"Región Metropolitana, Chile",-33.60413376,-70.62737984,,,
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Región Metropolitana, Chile",-33.60413376,-70.62737984,cocaine; marijuana,land,trucks/vans
+Chile,illicit,Peru,drugs,no,"Puerto San Vicente, Talcahuano, Concepción, Bio-Bío, Chile",-36.7257658,-73.1342798,Bolivia,-16.67085566,-64.59749403,drug precursors,land,
+Chile,illicit,,drugs,,Bolivia,-16.67085566,-64.59749403,"Estación Central, Región Metropolitana, Chile",-33.46453,-70.69858,marijuana creepy,land,
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Valparaíso, Chile",-33.045557,-71.619421,cocaine; cannabis,land,vehicles
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Zona central, Chile",-33.0368237,-71.6473483,marijuana,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Provincia del Choapa, Coquimbo, Chile",-31.7109,-70.99263,marijuana,land,vehicles
+Chile,illicit,Bolivia; Colombia,drugs,no,Bolivia,-16.67085566,-64.59749403,Chile,-30,-71,cocaine; marijuana; ketamine; cannabis; marijuana creepy,,
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,Chile,-30,-71,cocaine,land,
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"La Negra, Antofagasta, Chile",-23.79802,-70.35515,cocaine; marijuana,land,trucks/vans
+Chile,illicit,Colombia; Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Antofagasta, Chile",-23.6266015,-70.390128,cocaine; marijuana,land,
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Salar de Ascotán, Ollagüe, Antofagasta, Chile",-23.55899247,-70.39244773,marijuana,land,
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Ruta internacional 27-CH, km 45, San Pedro de Atacama, Antofagasta, Chile",-23.08755367,-67.58584752,marijuana,land,on foot
+Chile,illicit,Argentina,drugs,no; yes,Argentina,-35.49575818,-65.07154211,"Paso Fronterizo Monte Aymond, Magallanes, Chile",-52.14647065,-69.5169057,cocaine; marijuana,land,trucks/vans; vehicles
+Chile,illicit,Bolivia,drugs,yes; no,Bolivia,-16.67085566,-64.59749403,"Paso Fronterizo Hito Cajón, San Pedro de Atacama, Antofagasta, Chile",-22.9166738,-67.7980075,cannabis; cocaine; marijuana,land,vehicles; trucks/vans
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Avenida Selti, ~100 m from Ruta 23, San Pedro de Atacama, Antofagasta, Chile",-22.9095289,-68.1988392,marijuana,land,
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Sector altiplánico cercano al control Tocorpuri, Termas de Puritama, San Pedro de Atacama, Chile",-22.72268951,-68.04459105,marijuana,land,on foot
+Chile,illicit,Bolivia,drugs,yes,Bolivia,-16.67085566,-64.59749403,"Calama, Antofagasta, Chile",-22.4513,-68.9238,cocaine; ketamine,land,buses
+Chile,illicit,Bolivia,drugs,yes,Bolivia,-16.67085566,-64.59749403,"Avanzada Aduanera Quillagua, Ruta 5 Norte, Chile",-21.62847911,-69.55058102,cannabis; marijuana; cocaine; ketamine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,yes,Bolivia,-16.67085566,-64.59749403,"Pampa Puno, El Loa, Antofagasta, Chile",-21.3196796,-68.80887513,cocaine; marijuana,land,trucks/vans; vehicles
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Ollagüe, Antofagasta, Chile",-21.2344623,-68.2641914,marijuana; ketamine; cannabis; cocaine,land,
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Control Fronterizo Ollagüe, El Loa, Antofagasta, Chile",-21.22267394,-68.24935331,cocaine; ketamine,land,buses; trucks/vans
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Avanzada Aduanera El Loa, Ruta 1, Iquique, Chile",-20.65830443,-70.18078376,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,yes,Bolivia,-16.67085566,-64.59749403,"Alto Hospicio, Tarapacá, Chile",-20.2800679,-70.0991207,cannabis; cocaine; marijuana,land,vehicles
+Chile,illicit,Argentina,weapons,no,Argentina,-35.49575818,-65.07154211,"Complejo Fronterizo Cardenal Samoré, Puyehue, Chile",-40.6617038,-72.1269103,small arms; ammunition,land,vehicles
+Chile,illicit,,drugs,no,Bolivia,-16.67085566,-64.59749403,"Tarapacá, Chile",-20.23057263,-69.50113101,cocaine,,
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Tarapacá, Chile",-20.23057263,-69.50113101,cocaine; marijuana; cannabis,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Complejo Fronterizo Colchane, Tarapacá, Chile",-19.2762822,-68.6231813,cocaine,land,buses
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Colchane, Tarapacá, Chile",-19.2761104,-68.6386721,marijuana; cocaine; ketamine; marijuana creepy,land,
+Chile,illicit,,weapons,,Bolivia,-16.67085566,-64.59749403,"Route A-257, near the Chilcaya Police Station, Putre, Arica and Parinacota, Chile",-18.79404,-69.084414,explosives,land,vehicles
+Chile,illicit,,drugs,no,Bolivia,-16.67085566,-64.59749403,"Arica y Parinacota, Chile",-18.53264206,-69.72573807,cocaine; marijuana,land,
+Chile,illicit,,drugs,no,Bolivia,-16.67085566,-64.59749403,"Arica, Chile",-18.4853919,-70.2928276,cocaine,,
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Puerto de Arica, Chile",-18.4757,-70.3211,cocaine,land,trucks/vans
+Chile,illicit,,drugs,yes,Bolivia,-16.67085566,-64.59749403,"Puerto de Arica, Chile",-18.4757,-70.3211,cocaine,maritime,shipment container
+Chile,illicit,Bolivia,drugs,no,Bolivia,-16.67085566,-64.59749403,"Control Fronterizo Chungará, Ruta 11-CH, Chile",-18.28105494,-69.13822099,marijuana; cocaine,land,trucks/vans; luggage; shipment container
+Chile,illicit,Chile,drugs,no,"Coyhaique, Aysén, Chile",-45.57524,-72.06619,"Cochrane, Aysén, Chile",-47.2557,-72.5695,marijuana,,
+Chile,illicit,,weapons,,Argentina,-35.49575818,-65.07154211,"Maule, Chile",-35.58859074,-71.57065268,small arms,,
+Chile,illicit,Bolivia,drugs,,Bolivia,-16.67085566,-64.59749403,"Visviri, Arica and Parinacota, Chile",-17.5946596,-69.4812033,cocaine,land,
+Chile,illicit,Bolivia,drugs,no,"La Paz, Bolivia",-16.4977871,-68.1258403,"Calama, Antofagasta, Chile",-22.4513,-68.9238,cocaine; marijuana; ketamine,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,"La Paz, Bolivia",-16.4977871,-68.1258403,"Iquique, Chile",-20.2097693,-70.129565,marijuana,land,buses
+Chile,illicit,Peru,drugs,no,"Puerto de El Callao, Callao, Perú",-12.05,-77.15,"Puerto San Vicente, Talcahuano, Concepción, Bio-Bío, Chile",-36.7257658,-73.1342798,drug precursors,maritime,shipment container
+Chile,illicit,Peru,drugs,no,"Aeropuerto Internacional Jorge Chávez, Callao, Peru",-12.0304211,-77.1161036,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,cocaine,air,airplanes
+Chile,illicit,Brazil,drugs,no,Brazil,-10.76994643,-53.07346689,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,DMT,air,
+Chile,illicit,Peru,drugs,,Peru,-10,-76,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,cocaine,,
+Chile,illicit,Peru,drugs,no,Peru,-10,-76,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,kratom,air,parcel mail
+Chile,illicit,Peru,drugs,no,Peru,-10,-76,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,cocaine; ketamine,land,vehicles; human couriers
+Chile,illicit,Colombia; Peru,drugs,no,Peru,-10,-76,Chile,-30,-71,cocaine; marijuana; ketamine,,
+Chile,illicit,Argentina,drugs,no,Argentina,-35.49575818,-65.07154211,"Los Libertadores Border Crossing, Valparaiso, Chile",-32.876811,-71.25765,cocaine,land,buses
+Chile,illicit,Peru; Perú,drugs,,Peru,-10,-76,Chile,-30,-71,cocaine,land,
+Chile,illicit,,drugs,no,Peru,-10,-76,Chile,-30,-71,marijuana; ketamine,maritime,dhows/boats; cargo
+Chile,illicit,Peru,drugs,no,Peru,-10,-76,"El Loa, Chile",-22.81629585,-68.20001083,ketamine,land,buses
+Chile,illicit,Peru,drugs,yes,Peru,-10,-76,"Caleta Caramucho, Tarapacá, Chile",-20.6604976,-70.1845204,cocaine; cannabis; marijuana creepy,maritime,vessels
+Chile,illicit,,drugs,,Peru,-10,-76,"Caleta Vítor, Chile",-18.75651,-70.34261,ketamine,maritime,dhows/boats
+Chile,illicit,Peru,drugs,yes,Peru,-10,-76,"Arica y Parinacota, Chile",-18.53264206,-69.72573807,cocaine,land,vehicles
+Chile,illicit,Peru,drugs,,Peru,-10,-76,"Terminal Agropecuario ASOAGRO, Arica, Chile",-18.498439,-70.284819,cannabis,land,
+Chile,illicit,Peru,drugs,,Peru,-10,-76,"Arica, Chile",-18.4853919,-70.2928276,ketamine,land,
+Chile,illicit,,drugs,no,Peru,-10,-76,"Puerto de Arica, Chile",-18.4757,-70.3211,marijuana,maritime,dhows/boats
+Chile,illicit,Peru,drugs,,Peru,-10,-76,"Chacalluta, Arica, Chile",-18.4066528,-70.2980167,cocaine,land,
+Chile,illicit,Chile; Paraguay,drugs,no,Argentina,-35.49575818,-65.07154211,"Complejo Fronterizo Los Libertadores, Los Andes, Chile",-32.84253699,-70.12061713,ketamine,land,trucks/vans
+Chile,illicit,Peru; Perú; Chile,drugs,no,Peru,-10,-76,"Control Fronterizo Chacalluta, Ruta 5, Arica, Chile",-18.30803456,-70.31469945,cocaine; ketamine,land,vehicles
+Chile,illicit,Colombia,drugs,,Ecuador,-1.428836291,-78.77523855,"Concón, Valparaiso, Chile",-32.9328166,-71.5260937,marijuana creepy,maritime,
+Chile,illicit,,drugs,no,Ecuador,-1.428836291,-78.77523855,Chile,-30,-71,marijuana,maritime,shipment container; cargo
+Chile,illicit,Colombia,drugs,no,Ecuador,-1.428836291,-78.77523855,Peru,-10,-76,marijuana,,
+Chile,illicit,,weapons,no,Ecuador,-1.428836291,-78.77523855,Colombia,3.901115804,-73.07575492,,land,
+Chile,illicit,"Cauca, Colombia",drugs,,"Cauca, Colombia",2.397437924,-76.83454668,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,marijuana creepy,maritime,shipment container
+Chile,illicit,"Cali, Colombia",drugs,,"Cali, Colombia",3.4529814,-76.5187809,"Persa Bío Bío, Franklin, Santiago de Chile",-33.47392379,-70.64045388,marijuana creepy,,
+Chile,illicit,"Cali, Colombia",drugs,,"Cali, Colombia",3.4529814,-76.5187809,"Valparaíso, Chile",-33.045557,-71.619421,marijuana,maritime,
+Chile,illicit,"Cali, Colombia",drugs,,"Cali, Colombia",3.4529814,-76.5187809,"Puerto de Buenaventura, Valle del Cauca, Colombia",3.893268086,-77.06790489,marijuana creepy,land,
+Chile,illicit,,weapons,,Argentina,-35.49575818,-65.07154211,"Los Andes, Valparaíso, Chile",-32.8378727,-70.5998776,small arms; ammunition,land,
+Chile,illicit,"Cali, Colombia; Buenaventura, Colombia",drugs,,"Puerto de Buenaventura, Valle del Cauca, Colombia",3.893268086,-77.06790489,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,marijuana creepy,maritime,shipment container
+Chile,illicit,,drugs,yes,Colombia,3.901115804,-73.07575492,"Región Metropolitana, Chile",-33.60413376,-70.62737984,,,
+Chile,illicit,Colombia,drugs,,Colombia,3.901115804,-73.07575492,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,cocaine,,
+Chile,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,marijuana; cocaine; marijuana creepy,maritime,shipment container
+Chile,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,cocaine,maritime,maritime cargo
+Chile,illicit,Colombia,drugs,no; yes,Colombia,3.901115804,-73.07575492,Chile,-30,-71,marijuana; cannabis; marijuana creepy,,
+Chile,illicit,,drugs,no,Colombia,3.901115804,-73.07575492,Chile,-30,-71,marijuana,maritime,dhows/boats; cargo
+Chile,illicit,,drugs,no,Colombia,3.901115804,-73.07575492,"Chacalluta, Arica, Chile",-18.4066528,-70.2980167,marijuana,maritime,vessels
+Chile,illicit,Colombia,drugs,,Colombia,3.901115804,-73.07575492,Bolivia,-16.67085566,-64.59749403,cocaine,,
+Chile,illicit,Colombia,drugs,,Colombia,3.901115804,-73.07575492,Peru,-10,-76,cocaine,,
+Chile,illicit,,drugs,no,Argentina,-35.49575818,-65.07154211,Chile,-30,-71,ecstasy,,
+Chile,illicit,Colombia,drugs,no,Colombia,3.901115804,-73.07575492,Ecuador,-1.428836291,-78.77523855,marijuana,,
+Chile,illicit,,other,,Panama,8.93960446,-79.97292614,Chile,-30,-71,drug precursors,maritime,shipment container
+Chile,illicit,"New York, United States",weapons,,Panama,8.93960446,-79.97292614,"Puerto de Iquique, Chile",-20.19445,-70.14795,small arms,maritime,shipment container
+Chile,illicit,China,drugs,no,Panama,8.93960446,-79.97292614,"Puerto de Arica, Chile",-18.4757,-70.3211,drug precursors,maritime,shipment container
+Chile,illicit,México; Mexico,drugs,no,"Recinto Portuario de Lázaro Cárdenas, Michoacán, México",17.95761032,-102.167647,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,marijuana creepy; marijuana,maritime,shipment container; vessels
+Chile,illicit,"Manzanillo, México",drugs,yes,"Manzanillo, México",19.11043739,-104.3261979,"Puerto de Antofagasta, Chile",-23.65254928,-70.40362473,methamphetamine,maritime,
+Chile,illicit,"Manzanillo, México",other,yes,"Manzanillo, México",19.11043739,-104.3261979,"Puerto de Antofagasta, Chile",-23.65254928,-70.40362473,drug precursors,maritime,
+Chile,illicit,,other,,Hong Kong,22.35195832,114.119386,Chile,-30,-71,drug precursors,maritime,shipment container
+Chile,illicit,China; Hong Kong,drugs,no,Hong Kong,22.35195832,114.119386,"Puerto de Arica, Chile",-18.4757,-70.3211,drug precursors,maritime,shipment container; vessels
+Chile,illicit,Hong Kong,other,,Hong Kong,22.35195832,114.119386,"Puerto de Arica, Chile",-18.4757,-70.3211,drug precursors,maritime,shipment container
+Chile,illicit,,drugs,yes,Argentina,-35.49575818,-65.07154211,Chile,-30,-71,,land,
+Chile,illicit,China,drugs,no,Hong Kong,22.35195832,114.119386,Panama,8.93960446,-79.97292614,drug precursors,maritime,shipment container
+Chile,illicit,,drugs,,United Arab Emirates,23.91486962,54.32685818,"Puente Alto, Región Metropolitana, Chile",-33.61169,-70.57577,kratom,air,parcel mail
+Chile,illicit,Southeast Asia,drugs,no,United Arab Emirates,23.91486962,54.32685818,"Santiago airport, Chile",-33.39565207,-70.79380756,kratom,air,airplanes
+Chile,illicit,Mexico,drugs,,Mexico,23.95282499,-102.5483534,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,marijuana creepy,maritime,shipment container
+Chile,illicit,Mexico,drugs,no,Mexico,23.95282499,-102.5483534,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,methamphetamine; LSD,air,parcel mail; parcel shipments
+Chile,illicit,Mexico,drugs,no,Mexico,23.95282499,-102.5483534,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,methamphetamine,air,air cargo
+Chile,illicit,,drugs,,Mexico,23.95282499,-102.5483534,Chile,-30,-71,,maritime,cargo
+Chile,illicit,Israel,weapons,yes,Israel,31.97771151,34.97921769,"Lo Prado, Región Metropolitana, Chile",-33.4443,-70.72552,small arms; ammunition,air,parcel mail
+Chile,illicit,,drugs,,China,36.5673484,103.930027,"Región Metropolitana, Chile",-33.60413376,-70.62737984,popper,air,parcel mail
+Chile,illicit,Bolivia,drugs,no,China,36.5673484,103.930027,"Puerto de Arica, Chile",-18.4757,-70.3211,drug precursors,maritime,vessels
+Chile,illicit,Argentina,weapons,no,Argentina,-35.49575818,-65.07154211,Chile,-30,-71,small arms; explosives,,
+Chile,illicit,China,other,,China,36.5673484,103.930027,"Puerto de Arica, Chile",-18.4757,-70.3211,drug precursors,maritime,shipment container
+Chile,illicit,United States,drugs,no,United States,39.39870316,-99.41461919,"Región Metropolitana, Chile",-33.60413376,-70.62737984,cannabis,,
+Chile,illicit,United States,drugs,no,United States,39.39870316,-99.41461919,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,cannabis,air,
+Chile,illicit,,weapons,no,United States,39.39870316,-99.41461919,Chile,-30,-71,,air,
+Chile,illicit,,weapons,no,United States,39.39870316,-99.41461919,Chile,-30,-71,,maritime,vessels
+Chile,illicit,,weapons,no,United States,39.39870316,-99.41461919,"Puerto de Iquique, Chile",-20.19445,-70.14795,,maritime,vessels
+Chile,illicit,,drugs,,Portugal,39.59313905,-8.51981299,"Región Metropolitana, Chile",-33.60413376,-70.62737984,popper,air,parcel mail
+Chile,illicit,Spain,drugs,no,Spain,40.22794966,-3.646063105,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,MDMA,air,airplanes
+Chile,illicit,,drugs,no,Spain,40.22794966,-3.646063105,"Santiago airport, Chile",-33.39565207,-70.79380756,synthetic drugs,air,airplanes
+Chile,illicit,,drugs,,Spain,40.22794966,-3.646063105,"Santiago International Airport, Región Metropolitana, Chile",-33.39297,-70.7858,synthetic drugs,air,parcel mail
+Chile,illicit,,weapons,yes,Argentina,-35.49575818,-65.07154211,Chile,-30,-71,,land,
+Chile,illicit,Spain,drugs,no,"Aeropuerto de Barajas, Madrid, Comunidad de Madrid, España",40.46788715,-3.568993488,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,ecstasy,air,airplanes
+Chile,illicit,"New York, United States",weapons,,"New York, United States",40.7130466,-74.0072301,Panama,8.93960446,-79.97292614,small arms,maritime,shipment container
+Chile,illicit,,drugs,,"Barcelona, Spain",41.387917,2.1699187,France,46.55941704,2.550539953,cocaine,maritime,
+Chile,illicit,,drugs,no,Belgium,50.64068294,4.661070427,Argentina,-35.49575818,-65.07154211,ecstasy,,
+Chile,illicit,Belgium,drugs,no,Belgium,50.64068294,4.661070427,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,MDMA,,
+Chile,illicit,Belgium,drugs,no,Belgium,50.64068294,4.661070427,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,MDMA,,
+Chile,illicit,,drugs,no,Belgium,50.64068294,4.661070427,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,ecstasy,maritime,vessels
+Chile,illicit,,drugs,no,Germany,51.11063105,10.39227793,Argentina,-35.49575818,-65.07154211,ecstasy,,
+Chile,illicit,Germany,drugs,no,Germany,51.11063105,10.39227793,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,MDMA,air,parcel mail
+Chile,illicit,,drugs,no,"Port of Antwerp, Belgium",51.29286,4.30964,"San Antonio, Chile",-33.5886474,-71.6089885,MDMA,maritime,vessels
+Chile,illicit,,weapons,no,"Buenos Aires, Argentina",-34.6090264,-58.3732215,Chile,-30,-71,small arms,land,buses
+Chile,illicit,Netherlands,drugs,,"Port of Antwerp, Belgium",51.29286,4.30964,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,methamphetamine,maritime,shipment container
+Chile,illicit,,drugs,no,"Port of Antwerp, Belgium",51.29286,4.30964,"Iquique, Chile",-20.2097693,-70.129565,MDMA,maritime,vessels
+Chile,illicit,,drugs,no,"Port of Zeebrugge, Belgium",51.328079,3.218412,"San Antonio, Chile",-33.5886474,-71.6089885,MDMA,maritime,vessels
+Chile,illicit,,drugs,no,"Port of Zeebrugge, Belgium",51.328079,3.218412,"Iquique, Chile",-20.2097693,-70.129565,MDMA,maritime,vessels
+Chile,illicit,,drugs,no,"Port of Rotterdam, The Netherlands",51.91074,4.24023,"San Antonio, Chile",-33.5886474,-71.6089885,MDMA,maritime,vessels
+Chile,illicit,,drugs,,"Port of Rotterdam, The Netherlands",51.91074,4.24023,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,MDMA,maritime,vessels; shipment container
+Chile,illicit,,drugs,,"Port of Rotterdam, The Netherlands",51.91074,4.24023,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,MDMA,maritime,vessels
+Chile,illicit,,drugs,,"Port of Rotterdam, The Netherlands",51.91074,4.24023,"Tarapacá, Chile",-20.23057263,-69.50113101,MDMA,maritime,
+Chile,illicit,,drugs,no,"Port of Rotterdam, The Netherlands",51.91074,4.24023,"Iquique, Chile",-20.2097693,-70.129565,MDMA,maritime,vessels
+Chile,illicit,,drugs,,"Port of Rotterdam, The Netherlands",51.91074,4.24023,"Puerto de Iquique, Chile",-20.19445,-70.14795,MDMA,maritime,vessels; shipment container
+Chile,illicit,Colombia,drugs,no,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,cocaine,land,
+Chile,illicit,Netherlands,drugs,no,The Netherlands,52.24937529,5.616126398,"Región Metropolitana, Chile",-33.60413376,-70.62737984,MDMA,,
+Chile,illicit,Netherlands,drugs,no,The Netherlands,52.24937529,5.616126398,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,MDMA,maritime,vessels
+Chile,illicit,,drugs,no,The Netherlands,52.24937529,5.616126398,"Santiago airport, Chile",-33.39565207,-70.79380756,ecstasy,air,airplanes
+Chile,illicit,Netherlands,drugs,,The Netherlands,52.24937529,5.616126398,"Santiago International Airport, Región Metropolitana, Chile",-33.39297,-70.7858,MDMA,air,parcel shipments
+Chile,illicit,Netherlands,drugs,no,The Netherlands,52.24937529,5.616126398,"Valparaíso, Chile",-33.045557,-71.619421,MDMA,maritime,vessels
+Chile,illicit,Netherlands,drugs,,The Netherlands,52.24937529,5.616126398,"Port of Antwerp, Belgium",51.29286,4.30964,methamphetamine,,
+Chile,illicit,Chile,drugs,no,"La Junta, Aysén, Chile",-43.9700504,-72.4001527,"Coyhaique, Aysén, Chile",-45.57524,-72.06619,cocaine; marijuana,land,vehicles
+Chile,illicit,Netherlands,drugs,no,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,"Iquique, Chile",-20.2097693,-70.129565,MDMA,maritime,vessels
+Chile,illicit,,drugs,,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,"Puerto de Iquique, Chile",-20.19445,-70.14795,MDMA,maritime,shipment container
+Chile,illicit,Colombia,drugs,no,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,República Dominicana,18.89668483,-70.49003617,marijuana,maritime,
+Chile,illicit,Colombia; Peru,drugs,,"Puerto de San Antonio, Valparaíso, Chile",-33.5811564,-71.6153235,United States,39.39870316,-99.41461919,cocaine,maritime,vessels
+Chile,illicit,Chile,drugs,no,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,"Coyhaique, Aysén, Chile",-45.57524,-72.06619,cocaine; marijuana,,
+Chile,illicit,Chile,drugs,no,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,"Coyhaique, Aysén, Chile",-45.57524,-72.06619,marijuana; THC; MDMA; mushrooms,land,parcel shipments
+Chile,illicit,Chile,drugs,no,"Melinka, Aysén, Chile",-43.89696,-73.74559,"Puerto Cisnes, Cisnes, Aysén, Chile",-44.7285663,-72.6823373,marijuana,maritime,barges
+Chile,illicit,Chile,drugs,no,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,"Aysén, Chile",-45.45919491,-73.5859158,marijuana,land,parcel shipments
+Chile,illicit,Chile,drugs,no,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,"Puerto Aysén, Aysén, Chile",-45.40303,-72.69184,cocaine,,parcel shipments
+Chile,illicit,Chile,drugs,no,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,Australia,-25.70993157,134.4840312,cocaine,,
+Chile,illicit,,drugs,,"Santiago, Chile",-33.4459946,-70.6670569,"Temuco, Chile",-38.7399236,-72.5901605,cocaine,,
+Chile,illicit,,drugs,,"Santiago, Chile",-33.4459946,-70.6670569,"Concepción, Chile",-36.8173687,-73.0636257,cocaine,,
+Chile,illicit,,drugs,,"Santiago, Chile",-33.4459946,-70.6670569,"Valparaíso, Chile",-33.045557,-71.619421,cocaine,,
+Chile,illicit,,drugs,,"Santiago, Chile",-33.4459946,-70.6670569,"Coquimbo, Chile",-29.9602231,-71.3170262,cocaine,,
+Chile,illicit,,drugs,no,"Santiago, Chile",-33.4459946,-70.6670569,"Iquique, Chile",-20.2097693,-70.129565,cocaine,,
+Chile,illicit,,drugs,no,"Santiago, Chile",-33.4459946,-70.6670569,"Arica, Chile",-18.4853919,-70.2928276,cocaine,,
+Chile,illicit,Chile,drugs,no,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,"Aeropuerto Carlos Ibáñez del Campo, Punta Arenas, Magallanes, Chile",-53.00264,-70.85459,marijuana,air,
+Chile,illicit,Chile,drugs,no,"Quellón, Los Lagos, Chile",-43.1163441,-73.6168969,"Puerto Cisnes, Cisnes, Aysén, Chile",-44.7285663,-72.6823373,cocaine; marijuana,maritime,barges
+Chile,illicit,Chile,drugs,no,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,"Melbourne, Victoria, Australia",-37.81505143,144.9602554,cocaine,air,
+Chile,illicit,Chile,drugs,no,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,"Vitacura, Santiago, Región Metropolitana de Santiago, Chile",-33.3818347,-70.5658306,cocaine,,
+Chile,illicit,Mexico,drugs,no,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,"Valparaíso, Chile",-33.045557,-71.619421,methamphetamine,air,parcel mail
+Chile,illicit,Colombia; Chile,drugs,no,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,Australia,-25.70993157,134.4840312,cocaine,air,parcel mail
+Chile,illicit,Netherlands,drugs,,"Santiago International Airport, Región Metropolitana, Chile",-33.39297,-70.7858,"Avenida Pacífico, sector El Faro, La Serena, Coquimbo, Chile",-29.87482475,-71.27100448,MDMA,land,
+Chile,illicit,Colombia,drugs,,"Santiago International Airport, Región Metropolitana, Chile",-33.39297,-70.7858,Australia,-25.70993157,134.4840312,cocaine,air,air cargo
+Chile,illicit,Chile,drugs,no,"Vitacura, Santiago, Región Metropolitana de Santiago, Chile",-33.3818347,-70.5658306,Australia,-25.70993157,134.4840312,cocaine,,
+Chile,illicit,"Cali, Colombia",drugs,,"Valparaíso, Chile",-33.045557,-71.619421,"Quinta Normal, Santiago, Chile",-33.4277648,-70.708275,marijuana,land,
+Chile,illicit,Chile,drugs,no,"Valparaíso, Chile",-33.045557,-71.619421,"Isla de Pascua, Valparaíso, Chile",-27.11667,-109.36667,cannabis,maritime,maritime cargo
+Chile,illicit,"Manzanillo, México",drugs,yes,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Lolol, O’Higgins, Chile",-34.76839,-71.64842,methamphetamine,land,
+Chile,illicit,Chile,drugs,no,"Quellón, Los Lagos, Chile",-43.1163441,-73.6168969,"Puerto Raúl Marín Balmaceda, Cisnes, Chile",-44.02540599,-72.61214747,cocaine,maritime,
+Chile,illicit,"Manzanillo, México",other,yes,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Lolol, O’Higgins, Chile",-34.76839,-71.64842,drug precursors,land,
+Chile,illicit,Chile,drugs,no,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Archipiélago Juan Fernández, Valparaíso, Chile",-33.67064,-78.87703,cocaine; marijuana; MDMA; LSD,maritime,
+Chile,illicit,"Buenaventura, Colombia",drugs,,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Quinta Normal, Metropolitan Region, Chile",-33.4284,-70.7008,marijuana creepy,land,
+Chile,illicit,Colombia,drugs,no,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Santiago International Airport, Región Metropolitana, Chile",-33.39565207,-70.79380756,cocaine,land,
+Chile,illicit,Colombia,drugs,,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Santiago International Airport, Región Metropolitana, Chile",-33.39297,-70.7858,cocaine,land,
+Chile,illicit,Chile,drugs,no,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,Spain,40.22794966,-3.646063105,cocaine,maritime,shipment container
+Chile,illicit,,drugs,,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,"Barcelona, Spain",41.387917,2.1699187,cocaine,maritime,
+Chile,illicit,Chile,drugs,no,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,France,46.55941704,2.550539953,cocaine,maritime,shipment container
+Chile,illicit,Chile,drugs,no,"Quellón, Los Lagos, Chile",-43.1163441,-73.6168969,"Melinka, Aysén, Chile",-43.89696,-73.74559,marijuana,maritime,barges
+Chile,illicit,Colombia,drugs,,"Concón, Valparaiso, Chile",-32.9328166,-71.5260937,"Maipú, Región Metropolitana, Chile",-33.5066,-70.81234,marijuana creepy,land,
+Chile,illicit,Colombia,drugs,,"Concón, Valparaiso, Chile",-32.9328166,-71.5260937,"Cerrillos,Metropolitan Region, Chile",-33.50027,-70.71742,marijuana creepy,land,
+Chile,illicit,,drugs,no,"Mendoza, Argentina",-32.89084,-68.82717,Chile,-30,-71,,land,
+Chile,illicit,,weapons,no,"Mendoza, Argentina",-32.89084,-68.82717,Chile,-30,-71,small arms,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Complejo Fronterizo Los Libertadores, Los Andes, Valparaíso, Chile",-32.842511,-70.1206239,"Región Metropolitana, Chile",-33.60413376,-70.62737984,ketamine,land,trucks/vans
+Chile,illicit,Paraguay,drugs,,"Paso Internacional Jama, Chile Argentina",-32.82267545,-70.09327356,"Región Metropolitana, Chile",-33.60413376,-70.62737984,fentanyl,land,
+Chile,illicit,,drugs,,"Puerto de Quintero, Valparaíso, Chile",-32.77510735,-71.52716744,"Villa Alemana, Valparaíso, Chile",-33.0442612,-71.3733717,marijuana creepy,land,trucks/vans
+Chile,illicit,,weapons,no,Chile,-30,-71,Ecuador,-1.428836291,-78.77523855,,land,
+Chile,illicit,,drugs,no,Chile,-30,-71,Panama,8.93960446,-79.97292614,cocaine,maritime,vessels
+Chile,illicit,,drugs,no,Chile,-30,-71,Dominica,15.43465728,-61.35007388,cocaine,maritime,vessels
+Chile,illicit,Chile,drugs,no,"Aeródromo Chaitén, Los Lagos, Chile",-42.9328,-72.6991,"Futaleufú, Palena, Los Lagos, Chile",-43.184123,-71.866801,MDMA; ketamine; marijuana,air,
+Chile,illicit,,drugs,no,Chile,-30,-71,"Grand Port Maritime de Marseille, Marseille, France",43.31918,5.35613,cocaine,maritime,vessels
+Chile,illicit,,drugs,no,Chile,-30,-71,"Rotterdam, The Netherlands",51.9183372,4.493769337,cocaine,maritime,
+Chile,illicit,Chile,drugs,no,"Valle de Elqui, Coquimbo, Chile",-29.9829855,-70.9566677,"La Serena, Coquimbo, Chile",-29.9093532,-71.2500402,marijuana,land,vehicles
+Chile,illicit,Chile,drugs,no,"Coquimbo, Chile",-29.9602231,-71.3170262,"Puerto Montt, Los Lagos, Chile",-41.4717559,-72.9396722,marijuana,land,on foot
+Chile,illicit,Chile,drugs,no,"La Serena, Coquimbo, Chile",-29.9093532,-71.2500402,"Vallenar, Atacama, Chile",-28.5754102,-70.7585006,cocaine; marijuana,land,buses
+Chile,illicit,Chile,drugs,no,"Puerto de Chañaral, Atacama, Chile",-26.3494,-70.6216,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,cocaine,land,buses
+Chile,illicit,Chile,drugs,no,"Taltal, Antofagasta, Chile",-25.408105,-70.484284,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,marijuana,land,
+Chile,illicit,"Manzanillo, México",drugs,yes,"Puerto de Antofagasta, Chile",-23.65254928,-70.40362473,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,methamphetamine,maritime,
+Chile,illicit,"Manzanillo, México",other,yes,"Puerto de Antofagasta, Chile",-23.65254928,-70.40362473,"Puerto de Valparaíso, Chile",-33.0326,-71.6269,drug precursors,maritime,
+Chile,illicit,Chile,drugs,no,"Chaitén, Los Lagos, Chile",-42.9167201,-72.7058543,"Coyhaique, Coyhaique, Aysén del General Carlos Ibáñez del Campo, Chile",-45.5746234,-72.0370117,marijuana,land,
+Chile,illicit,Chile,drugs,no,"Antofagasta, Chile",-23.6266015,-70.390128,"Región Metropolitana, Chile",-33.60413376,-70.62737984,marijuana,land,trucks/vans
+Chile,illicit,Chile,drugs,no,"Antofagasta, Chile",-23.6266015,-70.390128,"Santiago, Región Metropolitana, Chile",-33.45694,-70.64827,marijuana,land,buses
+Chile,illicit,Chile,drugs,no,"Antofagasta, Chile",-23.6266015,-70.390128,"Zona central, Chile",-33.0368237,-71.6473483,marijuana,land,trucks/vans
+Chile,illicit,Bolivia,drugs,no,"Salar de Ascotán, Ollagüe, Antofagasta, Chile",-23.55899247,-70.39244773,"Calama, Antofagasta, Chile",-22.4513,-68.9238,marijuana,land,
+Chile,illicit,Paraguay,drugs,,Paraguay,-23.2198121,-58.41066602,Argentina,-35.49575818,-65.07154211,ketamine,land,
+Chile,illicit,Paraguay,drugs,no,Paraguay,-23.2198121,-58.41066602,"Sistema Cristo Redentor, Los Andes, Valparaíso, Chile",-32.9005308,-70.2489772,ketamine,land,trucks/vans
+Chile,illicit,Paraguay,drugs,no,Paraguay,-23.2198121,-58.41066602,"Complejo Fronterizo Los Libertadores, Los Andes, Chile",-32.84253699,-70.12061713,ketamine,land,trucks/vans
+Chile,illicit,Paraguay,drugs,,Paraguay,-23.2198121,-58.41066602,"Paso Internacional Jama, Chile Argentina",-32.82267545,-70.09327356,fentanyl,land,
+Chile,illicit,Paraguay,drugs,,Paraguay,-23.2198121,-58.41066602,Chile,-30,-71,ketamine; cannabis; marijuana,,
+Chile,illicit,Paraguay,drugs,,Paraguay,-23.2198121,-58.41066602,Chile,-30,-71,fentanyl,land,trucks/vans
