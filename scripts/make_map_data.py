@@ -9,6 +9,8 @@ Every column is kept for the hover boxes, with the spreadsheet's own column
 names, except the coordinates (they become the position on the map).
 Extra fields, for the maps only (not shown in the hover boxes):
   "_type"  = the flow type in lower case: the maps colour by it.
+             A flow with two types ("weapons, drugs" or "drugs; weapons") becomes
+             one line per type, so each is coloured and filtered with its own type.
   "_level" (flows only) = "national" if BOTH ends of the flow are places with
              "insufficient geographical accuracy", otherwise "subnational"
              (two precise places, or one precise place and one imprecise).
@@ -24,6 +26,7 @@ Run from the repo root, naming the country folder:
     python scripts/make_map_data.py costarica
     python scripts/make_map_data.py colombia
     python scripts/make_map_data.py chile
+    python scripts/make_map_data.py jamaica
 Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
 
 To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
@@ -46,6 +49,10 @@ COUNTRIES = {
                   "locations":   "Chile_map_locations(noStars).csv",      # drawn on the maps
                   "levels":      "Chile_map_locations.csv",               # all locations, for "_level"
                   "seizures":    "Chile_map_seizures.csv"},
+    "Jamaica":   {"connections": "Jamaica_map_unique_connections.csv",
+                  "locations":   "Jamaica_map_locations(noStars).csv",    # drawn on the maps
+                  "levels":      "Jamaica_map_locations.csv",             # all locations, for "_level"
+                  "seizures":    "Jamaica_map_seizures.csv"},
 }
 
 # II. Helpers ----------------------------------------------------------------
@@ -163,11 +170,12 @@ def connections(src, out, levels=None):
         if None in a or None in b:
             skipped.append(f'{clean("", row["From"])} -> {clean("", row["To"])}'); continue
         props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
-        props["_type"] = props["Illicit flow type"].lower()
         if levels:
             props["_level"] = "national" if levels.national(props) else "subnational"
-        features.append({"type": "Feature", "properties": props,
-                         "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
+        types = [t.strip() for t in props["Illicit flow type"].lower().replace(";", ",").split(",") if t.strip()]
+        for t in types or [""]:                          # one line per flow type
+            features.append({"type": "Feature", "properties": {**props, "_type": t},
+                             "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
     write(features, out)
     if levels:
         n = [f["properties"]["_level"] for f in features]
