@@ -17,7 +17,6 @@ CostaRica/
 
 Colombia/                  same layout than CR (department boundaries in data/src/)
 Chile/                     same layout (region boundaries + indicators in data/)
-Jamaica/                   same layout (parish boundaries + indicators in data/)
 
 shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
@@ -31,7 +30,6 @@ scripts/
   make_cantons_costarica.py     Costa Rica cantons + indicators (maps 4 and 5)
   make_departments_colombia.py  Colombia departments + indicators (maps 4 and 5)
   make_regions_chile.py         Chile regions + indicators (maps 4 and 5)
-  make_parishes_jamaica.py      Jamaica parishes + indicators (maps 4 and 5)
   download_ucdp_ged.R           builds shared/conflict/ucdp_grid_2015_2025.geojson
 ```
 
