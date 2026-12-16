@@ -2,7 +2,7 @@
 
 library(dplyr)
 
-dta <- read.csv('data/Jamaica_map_locations.csv', check.names = FALSE)
+dta <- read.csv('data/Jamaica_map_locations.csv', check.names = FALSE, fileEncoding = 'UTF-8-BOM')
 dim(dta)
 
 dta <- dta |>

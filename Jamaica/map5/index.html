@@ -92,7 +92,7 @@
   <div id="divider">
     <div class="side left">&#9664; Poverty (MPI)</div>
     <div class="handle">&#10094;&#10095;</div>
-    <div class="side right">Insecurity &#9654;</div>
+    <div class="side right">Feeling Unsafe &#9654;</div>
   </div>
   <div id="legend"></div>
   <div id="tooltip"></div>
@@ -127,16 +127,16 @@
 
     // The two regional indicators. Five classes each; "breaks" are where a new class starts.
     // Both: natural breaks (Jenks) of the 14 parish values, printed by scripts/make_parishes_jamaica.py.
-    //   MPI: multidimensional poverty, % (Jamaica_department_socioeco_data.csv; SOURCE TO CONFIRM)
+    //   MPI: PIOJ (2025), National Multidimensional Poverty Index: % of the population poor, by parish, 2018
     //        incidence, % of households (higher = poorer)
-    //   Security: security indicator by parish (higher = more insecure; SOURCE TO CONFIRM)
+    //   Security: STATIN (2021), JNCVS 2019: % who feel unsafe walking alone at night (higher = more insecure)
     // "digits" = decimals shown in the legend and hover box; "unit" is added in the hover box.
     const INDICATORS = {
-      ipm: { field: "mpi", name: "Poverty (MPI)", title: "Multidimensional<br>Poverty (MPI, %)",
+      ipm: { field: "mpi", name: "Poverty (MPI)", title: "Multidimensional<br>Poverty (MPI, % population)",
              breaks: [8.6, 11.2, 14.3, 17.8], min: 4.0, max: 20.5, digits: 1, unit: "%",
              colors: ["#f4c7c3", "#e09a95", "#c2737c", "#965a76", "#6b3d66"] },   // light pink -> plum (as Costa Rica)
-      sec: { field: "security", name: "Insecurity", title: "Insecurity<br>(security indicator)",
-             breaks: [20.7, 26.6, 31.3, 35.7], min: 15.2, max: 37.4, digits: 1, unit: "",
+      sec: { field: "security", name: "Feeling Unsafe at Night", title: "Feeling Unsafe<br>at Night (% people)",
+             breaks: [20.7, 26.6, 31.3, 35.7], min: 15.2, max: 37.4, digits: 1, unit: "%",
              colors: ["#dcd6ec", "#b6a9d6", "#8f7bbd", "#6a4ea3", "#45207f"] }    // light lavender -> deep purple (as Costa Rica)
     };
 
@@ -401,7 +401,7 @@
 
       [[left, INDICATORS.ipm], [right, INDICATORS.sec]].forEach(([m, ind]) => {
         m.addSource("regions", { type: "geojson", data: regions,
-          attribution: 'Indicators: Jamaica parish data' });
+          attribution: 'Indicators: PIOJ National MPI (2018), STATIN JNCVS 2019' });
         m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
         m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
         m.addSource("seizures", { type: "geojson", data: seizures });
@@ -639,7 +639,7 @@
         show(e,
           `<b>${p.region}</b>` +
           row(INDICATORS.ipm.name, p.mpi.toFixed(INDICATORS.ipm.digits) + INDICATORS.ipm.unit) +
-          row(INDICATORS.sec.name, p.security.toFixed(INDICATORS.sec.digits)), false);
+          row(INDICATORS.sec.name, p.security.toFixed(INDICATORS.sec.digits) + INDICATORS.sec.unit), false);
       });
 
       ["seizures", "locations", "locations-approx", "flows", "regions"].forEach(l => m.on("mouseleave", l, hide));

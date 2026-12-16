@@ -1,34 +1,34 @@
-﻿"Case","Location","latitude","longitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
-"Jamaica","Amazonas, Venezuela",3.369318096416,-65.948971334987,"State/Province","insufficient geographical accuracy","supply","","drugs","cocaine","yes",0,0
-"Jamaica","Colombia",3.901115804,-73.075754924,"Country","insufficient geographical accuracy","supply; transit","","drugs","cocaine","",0,0
-"Jamaica","Guyana",4.79642268,-58.975386575,"Country","insufficient geographical accuracy","supply","","drugs","cocaine","",,
-"Jamaica","Venezuela",7.1207338,-66.162820289,"Country","insufficient geographical accuracy","supply; transit","","drugs","cocaine","",,
-"Jamaica","Apure, Venezuela",7.13212476081,-68.813099827892,"State/Province","insufficient geographical accuracy","supply","","drugs","cocaine","yes",0,0
-"Jamaica","Barbados",13.172221979,-59.556424478,"Country","insufficient geographical accuracy","transit","","drugs","cocaine; cannabis","",,
-"Jamaica","Thailand",15.116802787,101.012239206,"Country","insufficient geographical accuracy","market","","drugs","cocaine","",,
-"Jamaica","Portland Ridge, Clarendon, Jamaica",17.75,-77.18333,"Locality","single-flow site","market","","drugs","cocaine","yes",1,1
-"Jamaica","Rocky Point, Jamaica",17.774,-77.26107,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"Jamaica","Old Harbour Bay, Jamaica",17.9070657,-77.0948014,"Locality","single-flow site","transit","","drugs","cocaine","yes",1,1
-"Jamaica","Norman Manley International Airport, Jamaica",17.93642,-76.78193,"Locality","single-flow site","market","","drugs","marijuana","no",1,1
-"Jamaica","Portmore, Jamaica",17.95032,-76.88215,"Locality","single-flow site","supply","","drugs","","yes",1,1
-"Jamaica","Kingston, Jamaica",17.9733754,-76.7586656,"Locality","trafficking hub","market; supply","Jamaican nationals","drugs; weapons","small arms; ammunition","yes",1,1
-"Jamaica","Port of Kingston, Jamaica",17.982810648969796,-76.83814573411883,"Locality","trafficking hub","market; transit","","drugs; weapons","cocaine","yes",1,1
-"Jamaica","Newport West, Jamaica",17.98333,-76.83333,"Locality","trafficking hub","transit","","weapons","small arms; ammunition","yes",1,1
-"Jamaica","Saint Catherine, Jamaica",18.0041868,-76.9726131,"Locality","single-flow site","supply","","drugs","","yes",1,1
-"Jamaica","Jamaica",18.157695292,-77.311106405,"Country","insufficient geographical accuracy","market; supply; transit","Jamaican gangs; Jamaican police officer","drugs; weapons; other","cocaine; cannabis; marijuana; heroin; synthetic drugs; MDMA; ecstacy; small arms; ammunition","",,
-"Jamaica","Westmoreland, Jamaica",18.2252525,-78.1321775,"Locality","single-flow site","supply","Jamaican national","drugs","cannabis","yes",1,1
-"Jamaica","Portbury Dock, Bristol, Jamaica",18.28333,-77.53333,"Locality","single-flow site","market; transit","","drugs","cocaine","yes",1,1
-"Jamaica","Saint James, Jamaica",18.4632949,-77.8869028,"Locality","single-flow site","supply","","drugs","","yes",1,1
-"Jamaica","Port-au-Prince, Haiti",18.54349,-72.33881,"Locality","single-flow site","market","","drugs","","yes",1,1
-"Jamaica","Dominican Republic",18.896684834,-70.490036171,"Country","insufficient geographical accuracy","market; transit","","drugs","cocaine; cannabis","",,
-"Jamaica","Haiti",19,-72.41667,"Country","insufficient geographical accuracy","market; supply; transit","Haitian criminal gangs","drugs; weapons; other","cocaine; cannabis; marijuana; charcoal; small arms; ammunition","",,
-"Jamaica","Cayman Islands",19.318423295,-81.243220393,"Country","insufficient geographical accuracy","market","","drugs","cannabis","",,
-"Jamaica","Mexico",23.95282499,-102.548353419,"Country","insufficient geographical accuracy","supply","","drugs","cocaine","",,
-"Jamaica","The Bahamas",25.04082,-77.37122,"Country","insufficient geographical accuracy","market; transit","","drugs","cannabis; marijuana","",,
-"Jamaica","PortMiami, Miami, Florida, USA",25.774523,-80.170746,"Locality","trafficking hub","supply","","drugs; weapons","","yes",1,1
-"Jamaica","Florida, United States",28.566044895,-81.68864879,"State/Province","insufficient geographical accuracy","market; supply; transit","Jamaican polic officer","drugs; weapons","marijuana; small arms; cocaine","yes",0,1
-"Jamaica","United States",39.398703156,-99.41461919,"Country","insufficient geographical accuracy","market; supply; transit","Jamaican nationals","drugs; weapons","small arms; ammunition; cocaine; cannabis; marijuana; MDMA","",,
-"Jamaica","France",46.559417044,2.550539953,"Country","insufficient geographical accuracy","market","","drugs","cocaine","",,
-"Jamaica","The Netherlands",52.249375293,5.616126398,"Country","insufficient geographical accuracy","market; supply; transit","","drugs","metrolyn dexamphetamine; mDMA (ecstasy/molly); cocaine","",,
-"Jamaica","United Kingdom",53.408386605,-1.969559544,"Country","insufficient geographical accuracy","market; transit","","drugs","cocaine; cannabis","",,
-"Jamaica","Canada",60.10867,-113.64258,"Country","insufficient geographical accuracy","market","","drugs","cocaine; cannabis; marijuana","",,
+﻿Case,Location,latitude,longitude,Geographic level,Location type,Role in illicit flows,Actors,Illicit flow type,Illicit flow description,Border proximity,Within 50 km of a border,Within 100 km of a border
+Jamaica,"Amazonas, Venezuela",3.369318096,-65.94897133,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,yes,0,0
+Jamaica,Colombia,3.901115804,-73.07575492,Country,insufficient geographical accuracy,supply; transit,,drugs,cocaine,,0,0
+Jamaica,Guyana,4.79642268,-58.97538658,Country,insufficient geographical accuracy,supply,,drugs,cocaine,,,
+Jamaica,Venezuela,7.1207338,-66.16282029,Country,insufficient geographical accuracy,supply; transit,,drugs,cocaine,,,
+Jamaica,"Apure, Venezuela",7.132124761,-68.81309983,State/Province,insufficient geographical accuracy,supply,,drugs,cocaine,yes,0,0
+Jamaica,Barbados,13.17222198,-59.55642448,Country,insufficient geographical accuracy,transit,,drugs,cocaine; cannabis,,,
+Jamaica,Thailand,15.11680279,101.0122392,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Jamaica,"Portland Ridge, Clarendon, Jamaica",17.75,-77.18333,Locality,single-flow site,market,,drugs,cocaine,yes,1,1
+Jamaica,"Rocky Point, Jamaica",17.774,-77.26107,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Jamaica,"Old Harbour Bay, Jamaica",17.9070657,-77.0948014,Locality,single-flow site,transit,,drugs,cocaine,yes,1,1
+Jamaica,"Norman Manley International Airport, Jamaica",17.93642,-76.78193,Locality,single-flow site,market,,drugs,marijuana,no,1,1
+Jamaica,"Portmore, Jamaica",17.95032,-76.88215,Locality,single-flow site,supply,,drugs,,yes,1,1
+Jamaica,"Kingston, Jamaica",17.9733754,-76.7586656,Locality,trafficking hub,market; supply,Jamaican nationals,drugs; weapons,small arms; ammunition,yes,1,1
+Jamaica,"Port of Kingston, Jamaica",17.98281065,-76.83814573,Locality,trafficking hub,market; transit,,drugs; weapons,cocaine,yes,1,1
+Jamaica,"Newport West, Jamaica",17.98333,-76.83333,Locality,trafficking hub,transit,,weapons,small arms; ammunition,yes,1,1
+Jamaica,"Saint Catherine, Jamaica",18.0041868,-76.9726131,Locality,single-flow site,supply,,drugs,,yes,1,1
+Jamaica,Jamaica,18.15769529,-77.31110641,Country,insufficient geographical accuracy,market; supply; transit,Jamaican gangs; Jamaican police officer,drugs; weapons; other,cocaine; cannabis; marijuana; heroin; synthetic drugs; MDMA; ecstacy; small arms; ammunition,,,
+Jamaica,"Westmoreland, Jamaica",18.2252525,-78.1321775,Locality,single-flow site,supply,Jamaican national,drugs,cannabis,yes,1,1
+Jamaica,"Portbury Dock, Bristol, United Kingdom",51.4946059,-2.71821495,Locality,single-flow site,market; transit,,drugs,cocaine,yes,1,1
+Jamaica,"Saint James, Jamaica",18.4632949,-77.8869028,Locality,single-flow site,supply,,drugs,,yes,1,1
+Jamaica,"Port-au-Prince, Haiti",18.54349,-72.33881,Locality,single-flow site,market,,drugs,,yes,1,1
+Jamaica,Dominican Republic,18.89668483,-70.49003617,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine; cannabis,,,
+Jamaica,Haiti,19,-72.41667,Country,insufficient geographical accuracy,market; supply; transit,Haitian criminal gangs,drugs; weapons; other,cocaine; cannabis; marijuana; charcoal; small arms; ammunition,,,
+Jamaica,Cayman Islands,19.3184233,-81.24322039,Country,insufficient geographical accuracy,market,,drugs,cannabis,,,
+Jamaica,Mexico,23.95282499,-102.5483534,Country,insufficient geographical accuracy,supply,,drugs,cocaine,,,
+Jamaica,The Bahamas,25.04082,-77.37122,Country,insufficient geographical accuracy,market; transit,,drugs,cannabis; marijuana,,,
+Jamaica,"PortMiami, Miami, Florida, USA",25.774523,-80.170746,Locality,trafficking hub,supply,,drugs; weapons,,yes,1,1
+Jamaica,"Florida, United States",28.5660449,-81.68864879,State/Province,insufficient geographical accuracy,market; supply; transit,Jamaican polic officer,drugs; weapons,marijuana; small arms; cocaine,yes,0,1
+Jamaica,United States,39.39870316,-99.41461919,Country,insufficient geographical accuracy,market; supply; transit,Jamaican nationals,drugs; weapons,small arms; ammunition; cocaine; cannabis; marijuana; MDMA,,,
+Jamaica,France,46.55941704,2.550539953,Country,insufficient geographical accuracy,market,,drugs,cocaine,,,
+Jamaica,The Netherlands,52.24937529,5.616126398,Country,insufficient geographical accuracy,market; supply; transit,,drugs,metrolyn dexamphetamine; mDMA (ecstasy/molly); cocaine,,,
+Jamaica,United Kingdom,53.40838661,-1.969559544,Country,insufficient geographical accuracy,market; transit,,drugs,cocaine; cannabis,,,
+Jamaica,Canada,60.10867,-113.64258,Country,insufficient geographical accuracy,market,,drugs,cocaine; cannabis; marijuana,,,
