@@ -10,6 +10,7 @@
   <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
   <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
   <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
+  <script src="../../shared/js/flow-highlight.js"></script>   <!-- white glow on the flow under the mouse -->
 
   <style>
     /* ---- Basemap colours (same as maps 2 and 3) ---- */
@@ -402,8 +403,8 @@
       [[left, INDICATORS.ipm], [right, INDICATORS.sec]].forEach(([m, ind]) => {
         m.addSource("regions", { type: "geojson", data: regions,
           attribution: 'Indicators: PIOJ National MPI (2018), STATIN JNCVS 2019' });
-        m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
-        m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+        m.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines }, generateId: true });
+        m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads }, generateId: true });
         m.addSource("seizures", { type: "geojson", data: seizures });
         m.addSource("locations", { type: "geojson", data: locations });
         m.addSource("conflict", { type: "geojson", data: conflict,
@@ -443,6 +444,7 @@
         // Flows (curved, with arrowheads), then locations, then seizures on top
         m.addLayer({ id: "flows", type: "line", source: "flows", layout: { "line-cap": "round" },
           paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 } });
+        addFlowHighlight(m);   // white glow on hover, on both sides of the divider (../../shared/js/flow-highlight.js)
         m.addLayer({ id: "heads", type: "symbol", source: "heads",
           layout: { "icon-image": "arrow", "icon-size": 0.5, "icon-rotate": ["get", "angle"],
                     "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true },
@@ -628,7 +630,8 @@
       const onLocation = e => on(e, "locations") || on(e, "locations-approx");
 
       m.on("mousemove", "flows", e => {
-        if (on(e, "seizures") || onLocation(e)) return;   // dots sit on top
+        if (on(e, "seizures") || onLocation(e)) return setFlowHover(null);   // dots sit on top
+        setFlowHover(e.features[0].id);
         const p = e.features[0].properties;
         show(e, flowInfo(p));
       });
@@ -643,6 +646,7 @@
       });
 
       ["seizures", "locations", "locations-approx", "flows", "regions"].forEach(l => m.on("mouseleave", l, hide));
+      m.on("mouseleave", "flows", () => setFlowHover(null));
     }
   </script>
 </body>

@@ -10,6 +10,7 @@
   <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
   <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
   <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
+  <script src="../../shared/js/flow-highlight.js"></script>   <!-- white glow on the flow under the mouse -->
 
   <style>
     /* ---- Basemap colours, picked from the Esri version ---- */
@@ -287,8 +288,8 @@
         heads.push({ type: "Feature", properties: { ...f.properties, angle }, geometry: { type: "Point", coordinates: to } });
       });
 
-      map.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines } });
-      map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
+      map.addSource("flows", { type: "geojson", data: { type: "FeatureCollection", features: lines }, generateId: true });
+      map.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads }, generateId: true });
       map.addImage("arrow", arrowImage(), { sdf: true });
       map.addImage("star", starImage(), { sdf: true });
       map.addSource("conflict", { type: "geojson", data: conflict,
@@ -322,6 +323,7 @@
         layout: { "line-cap": "round" },
         paint: { "line-color": colorExpr, "line-width": 1.6, "line-opacity": 0.9 }
       });
+      addFlowHighlight(map);   // white glow on hover (../../shared/js/flow-highlight.js)
       map.addLayer({
         id: "heads", type: "symbol", source: "heads",
         layout: {
@@ -478,7 +480,8 @@
 
       map.on("mousemove", "flows", e => {
         // location dots sit on top: if the mouse is on one, show that instead
-        if (map.queryRenderedFeatures(e.point, { layers: ["locations", "locations-approx"] }).length) return;
+        if (map.queryRenderedFeatures(e.point, { layers: ["locations", "locations-approx"] }).length) return setFlowHover(null);
+        setFlowHover(e.features[0].id);
         const p = e.features[0].properties;
         map.getCanvas().style.cursor = "pointer";
         tip.style.display = "block";
@@ -487,6 +490,7 @@
         tip.innerHTML = flowInfo(p);
       });
       map.on("mouseleave", "flows", () => {
+        setFlowHover(null);
         map.getCanvas().style.cursor = "";
         tip.style.display = "none";
       });

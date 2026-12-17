@@ -1,26 +1,26 @@
-﻿"Case","Location","latitude","longitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
-"Jamaica","Church Street, Morant Bay, St. Thomas, Jamaica",17.88145,-76.40927,"Locality","route location","transit","","drugs","cannabis","",1,1
-"Jamaica","Port Morant, Jamaica",17.896011879771827,-76.33159167397166,"Locality","route location","transit","","drugs","cannabis","",1,1
-"Jamaica","Norman Manley International Airport, Jamaica",17.93642,-76.78193,"Locality","route location","supply; transit","British national","drugs; weapons","cocaine; small arms","yes",1,1
-"Jamaica","10 West Street, Old Harbour, St. Catherine, Jamaica",17.939062662826526,-77.11458307467578,"Locality","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","Warminster Community, St. Elizabeth, Jamaica",17.95806,-77.67124,"Locality","route location","transit","","drugs","cocaine; cannabis","",1,1
-"Jamaica","Bow Lane, Kingston, Jamaica",17.96635461937781,-76.7819926323473,"Locality","route location","transit","","drugs","cannabis","",1,1
-"Jamaica","Marcus Garvey Drive, Kingston, Jamaica",17.968073914752,-76.803916284521,"Locality","route location","transit","","weapons","small arms; ammunition","",1,1
-"Jamaica","Kingston, Jamaica",17.9733754,-76.7586656,"Locality","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","Denham Town, Jamaica",17.97812,-76.79984,"State/Province","route location","transit","","weapons","small arms","",1,1
-"Jamaica","Jamaica - Port of Kingston",17.982810648969796,-76.83814573411883,"Locality","route location","transit","","drugs","cannabis","yes",1,1
-"Jamaica","Newport West, Jamaica",17.98333,-76.83333,"Locality","route location","transit","","weapons","small arms","",1,1
-"Jamaica","Kingston Wharves, Kingston, Jamaica",17.984052676159354,-76.82575243234679,"Locality","route location","transit","Jamaican nationals","drugs","cannabis","yes",1,1
-"Jamaica","Fullerswood main road, St. Elizabeth, Jamaica",17.996213264819435,-77.80904892864211,"State/Province","route location","transit","Jamaican national","drugs","cannabis","",1,1
-"Jamaica","Saint Catherine, Jamaica",18.0041868,-76.9726131,"Locality","route location","transit","Jamaican nationals","weapons","small arms; ammunition","",1,1
-"Jamaica","Deeside Ave, Kingston, Jamaica",18.027682534172676,-76.803829088166,"Locality","route location","transit","","weapons","small arms; ammunition","",1,1
-"Jamaica","Charlton Court, St. Andrew, Jamaica",18.03333,-76.8,"Locality","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","southern parish, St. Andrew, Jamaica",18.06667,-76.75,"State/Province","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","Whitehouse, Westmoreland, Jamaica",18.0903298,-77.9631195,"Locality","route location","transit","","weapons; other","ammunition; wildlife","yes",1,1
-"Jamaica","Middle Quarters, St. Elizabeth, Jamaica",18.11455,-77.83808,"State/Province","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","Toms River, Jamaica",18.1568529,-76.8219613,"Locality","route location","transit","","drugs","cannabis","",1,1
-"Jamaica","Ian Fleming International Airport, Jamaica",18.40411,-76.96949,"Locality","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","Montego Bay, St. James, Jamaica",18.45997668169199,-77.94072046124353,"Locality","route location","transit","","weapons","small arms","",1,1
-"Jamaica","Saint James, Jamaica",18.4632949,-77.8869028,"Locality","route location","transit","","drugs","cocaine","",1,1
-"Jamaica","Sangster International Airport, Jamaica",18.4976619,-77.9162677,"Locality","route location","transit","British national","drugs; weapons","cocaine; small arms","",1,1
-"Jamaica","Coral Gardens, St. James, Jamaica",18.50791,-77.88034,"State/Province","route location","transit","Jamaican national","drugs","cocaine","",1,1
+﻿Case,Location,latitude,longitude,Geographic level,Location type,Role in illicit flows,Actors,Illicit flow type,Illicit flow description,Border proximity,Within 50 km of a border,Within 100 km of a border
+Jamaica,"Church Street, Morant Bay, St. Thomas, Jamaica",17.88145,-76.40927,Locality,route location,transit,,drugs,cannabis,,1,1
+Jamaica,"Port Morant, Jamaica",17.89601188,-76.33159167,Locality,route location,transit,,drugs,cannabis,,1,1
+Jamaica,"Norman Manley International Airport, Jamaica",17.93642,-76.78193,Locality,route location,supply; transit,British national,drugs; weapons,cocaine; small arms,yes,1,1
+Jamaica,"10 West Street, Old Harbour, St. Catherine, Jamaica",17.93906266,-77.11458307,Locality,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"Warminster Community, St. Elizabeth, Jamaica",17.95806,-77.67124,Locality,route location,transit,,drugs,cocaine; cannabis,,1,1
+Jamaica,"Bow Lane, Kingston, Jamaica",17.96635462,-76.78199263,Locality,route location,transit,,drugs,cannabis,,1,1
+Jamaica,"Marcus Garvey Drive, Kingston, Jamaica",17.96807391,-76.80391628,Locality,route location,transit,,weapons,small arms; ammunition,,1,1
+Jamaica,"Kingston, Jamaica",17.9733754,-76.7586656,Locality,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"Denham Town, Jamaica",17.97812,-76.79984,State/Province,route location,transit,,weapons,small arms,,1,1
+Jamaica,"Port of Kingston, Jamaica",17.98281065,-76.83814573,Locality,route location,transit,,drugs,cannabis,yes,1,1
+Jamaica,"Newport West, Jamaica",17.98333,-76.83333,Locality,route location,transit,,weapons,small arms,,1,1
+Jamaica,"Kingston Wharves, Kingston, Jamaica",17.98405268,-76.82575243,Locality,route location,transit,Jamaican nationals,drugs,cannabis,yes,1,1
+Jamaica,"Fullerswood main road, St. Elizabeth, Jamaica",17.99621326,-77.80904893,State/Province,route location,transit,Jamaican national,drugs,cannabis,,1,1
+Jamaica,"Saint Catherine, Jamaica",18.0041868,-76.9726131,Locality,route location,transit,Jamaican nationals,weapons,small arms; ammunition,,1,1
+Jamaica,"Deeside Ave, Kingston, Jamaica",18.02768253,-76.80382909,Locality,route location,transit,,weapons,small arms; ammunition,,1,1
+Jamaica,"Charlton Court, St. Andrew, Jamaica",18.03333,-76.8,Locality,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"southern parish, St. Andrew, Jamaica",18.06667,-76.75,State/Province,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"Whitehouse, Westmoreland, Jamaica",18.0903298,-77.9631195,Locality,route location,transit,,weapons; other,ammunition; wildlife,yes,1,1
+Jamaica,"Middle Quarters, St. Elizabeth, Jamaica",18.11455,-77.83808,State/Province,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"Toms River, Jamaica",18.1568529,-76.8219613,Locality,route location,transit,,drugs,cannabis,,1,1
+Jamaica,"Ian Fleming International Airport, Jamaica",18.40411,-76.96949,Locality,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"Montego Bay, St. James, Jamaica",18.45997668,-77.94072046,Locality,route location,transit,,weapons,small arms,,1,1
+Jamaica,"Saint James, Jamaica",18.4632949,-77.8869028,Locality,route location,transit,,drugs,cocaine,,1,1
+Jamaica,"Sangster International Airport, Jamaica",18.4976619,-77.9162677,Locality,route location,transit,British national,drugs; weapons,cocaine; small arms,,1,1
+Jamaica,"Coral Gardens, St. James, Jamaica",18.50791,-77.88034,State/Province,route location,transit,Jamaican national,drugs,cocaine,,1,1

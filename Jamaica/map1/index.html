@@ -212,6 +212,7 @@
 
     function applyFilter() {
       if (map.getLayer("animated-line")) map.setFilter("animated-line", buildLineFilter());
+      if (map.getLayer("flow-highlight")) map.setFilter("flow-highlight", buildLineFilter());   // hidden flows can't light up
     }
 
     const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -260,14 +261,31 @@
         activeTypes.add(t);
       });
 
-      map.addSource("connections", { type: "geojson", data: data });
+      // generateId: gives each flow a number, so the one under the mouse can be marked "hover"
+      map.addSource("connections", { type: "geojson", data: data, generateId: true });
+
+      // Hover highlight: a light-cyan glow under the flow the mouse is on
+      // (invisible for every other flow; switched on with feature-state "hover", see tooltips below)
+      const lit = (on, off = 0) => ["case", ["boolean", ["feature-state", "hover"], false], on, off];
+      map.addLayer({
+        id: "flow-highlight",
+        type: "line",
+        source: "connections",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": "#8ff3ff",      // light cyan
+          "line-width": lit(5),
+          "line-blur": 1.5,
+          "line-opacity": lit(0.95)
+        }
+      });
 
       map.addLayer({
         id: "animated-line",
         type: "line",
         source: "connections",
         paint: {
-          "line-width": 1.2,
+          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2, 1.2],   // hovered flow a bit thicker
           "line-dasharray": [0, 4, 3],
           "line-color": buildLineColorExpression(),
           "line-opacity": 1
@@ -282,8 +300,16 @@
       const row = (label, value) =>
         value ? `<div class="row"><span class="label">${label}:</span> ${value}</div>` : "";
 
+      let hovered = null;   // id of the flow under the mouse
+      const setHover = id => {
+        if (hovered !== null) map.setFeatureState({ source: "connections", id: hovered }, { hover: false });
+        hovered = id;
+        if (id !== null) map.setFeatureState({ source: "connections", id }, { hover: true });
+      };
+
       map.on("mousemove", "animated-line", (e) => {
         if (!e.features.length) return;
+        if (e.features[0].id !== hovered) setHover(e.features[0].id);
         const p = e.features[0].properties;
         map.getCanvas().style.cursor = "pointer";
         tooltip.style.display = "block";
@@ -292,6 +318,7 @@
         tooltip.innerHTML = flowInfo(p);
       });
       map.on("mouseleave", "animated-line", () => {
+        setHover(null);
         map.getCanvas().style.cursor = "";
         tooltip.style.display = "none";
       });
