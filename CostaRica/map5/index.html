@@ -10,6 +10,8 @@
   <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
   <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
   <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
+  <script src="../../shared/vendor/pmtiles-4.5.0/pmtiles.js"></script>   <!-- reads the conflict tiles (.pmtiles) -->
+  <script src="../../shared/js/conflict-layer.js"></script>   <!-- UCDP conflict clusters, shared by maps 2 and 5 -->
 
   <style>
     /* ---- Basemap colours (same as maps 2 and 3) ---- */
@@ -44,8 +46,8 @@
     .ldot.big { width: 11px; height: 11px; margin: 0 5px; }
     .ldot.small { width: 7px; height: 7px; margin: 0 7px; }
     .xmark { width: 21px; text-align: center; color: #b0b0b0; font-size: 12px; line-height: 1; flex-shrink: 0; }   /* single-flow site */
-    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .7;   /* matches the heatmap opacity */
-                 background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
+    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .85;   /* matches the conflict circles */
+                 background: linear-gradient(to right, #f1dfc0 0 20%, #d8ab72 20% 40%, #a86b32 40% 60%, #6e3d17 60% 80%, #3b1d0a 80%); }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
     .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
@@ -106,8 +108,8 @@
     const CONNECTIONS_URL = "../data/connections_unique.geojson";       // flows (map 2)
     const SEIZURES_URL    = "../data/seizures.geojson";                 // seizures (map 3)
     const LOCATIONS_URL   = "../data/locations.geojson";                // locations (map 2)
-    const CONFLICT_URL    = "../../shared/conflict/ucdp_grid_2015_2025.geojson";      // UCDP GED 26.1, worldwide, 2015-2025,
-                                                                         // grouped into ~25 km cells (events, deaths, weight)
+    const CONFLICT_URL    = "../../shared/conflict/ucdp_events_2015_2025.pmtiles";      // UCDP GED 26.1, worldwide, 2015-2025,
+                                                                         // one point per event, grouped into clusters by zoom
     const CANTONS_URL     = "../data/cantons.geojson";                  // 84 cantons with "ipm" and "pub",
                                                                          // made by scripts/make_cantons_costarica.py
 
@@ -349,12 +351,11 @@
     const loaded = m => new Promise(res => m.loaded() ? res() : m.on("load", res));
 
     (async () => {
-      const [cantons, flows, seizures, locations, conflict] = await Promise.all([
+      const [cantons, flows, seizures, locations] = await Promise.all([
         fetch(CANTONS_URL).then(r => r.json()),
         fetch(CONNECTIONS_URL).then(r => r.json()),
         fetch(SEIZURES_URL).then(r => r.json()),
         fetch(LOCATIONS_URL).then(r => r.json()),
-        fetch(CONFLICT_URL).then(r => r.json()),
         loaded(left), loaded(right)
       ]);
 
@@ -374,8 +375,6 @@
         m.addSource("heads", { type: "geojson", data: { type: "FeatureCollection", features: heads } });
         m.addSource("seizures", { type: "geojson", data: seizures });
         m.addSource("locations", { type: "geojson", data: locations });
-        m.addSource("conflict", { type: "geojson", data: conflict,
-          attribution: 'Conflict: <a href="https://ucdp.uu.se/">UCDP GED 26.1</a>' });
         m.addImage("arrow", arrowImage(), { sdf: true });
         m.addImage("seizure-star", seizureStarImage(), { pixelRatio: 2 });
 
@@ -385,27 +384,9 @@
         m.addLayer({ id: "canton-lines", type: "line", source: "cantons",
           paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.6 } }, "borders");
 
-        // UCDP conflict events as a heatmap, under the place names and the flows.
-        // Each ~25 km cell is weighted by its number of events ("events").
-        // (The intensity is scaled so the colours stay readable at every zoom.)
-        m.addLayer({
-          id: "conflict", type: "heatmap", source: "conflict",
-          paint: {
-            "heatmap-weight": ["get", "events"],
-            "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.24, 8, 0.8],
-            "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 2, 4, 5, 12, 9, 28],
-            "heatmap-opacity": 0.7,
-            "heatmap-color": [
-              "interpolate", ["linear"], ["heatmap-density"],
-              0,    "rgba(0, 0, 0, 0)",
-              0.1,  CONFLICT_RAMP[0],
-              0.3,  CONFLICT_RAMP[1],
-              0.55, CONFLICT_RAMP[2],
-              0.8,  CONFLICT_RAMP[3],
-              1,    CONFLICT_RAMP[4]
-            ]
-          }
-        }, "country-labels");
+        // UCDP conflict events, grouped into clusters that split as you zoom in,
+        // under the place names and the flows (shared/js/conflict-layer.js)
+        addConflictLayer(m, CONFLICT_URL, CONFLICT_RAMP, "country-labels");
 
         // Flows (curved, with arrowheads), then locations, then seizures on top
         m.addLayer({ id: "flows", type: "line", source: "flows", layout: { "line-cap": "round" },
@@ -467,7 +448,7 @@
         m.setFilter("flows", f);
         m.setFilter("heads", f);
         m.setLayoutProperty("seizures", "visibility", showSeizures ? "visible" : "none");
-        m.setLayoutProperty("conflict", "visibility", showConflict ? "visible" : "none");
+        setConflictVisibility(m, showConflict);
         m.setFilter("locations", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
         m.setFilter("locations-single", ["in", ["get", "Location type"], ["literal", [...activeLocTypes]]]);
       });
@@ -540,7 +521,7 @@
       }));
 
       // Conflict: the title is the on/off switch (the colour bar only explains the colours)
-      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Less</span><span>More</span></div>', () => {
+      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Few events</span><span>Many</span></div><div class="legend-note">Numbers: events grouped together; zoom in to split them</div>', () => {
         showConflict = !showConflict; applyFilters(); return showConflict;
       }));
 

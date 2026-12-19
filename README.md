@@ -21,18 +21,21 @@ Jamaica/                   same layout (parish boundaries + indicators in data/)
 
 shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
-  conflict/                UCDP GED 26.1 conflict grid, 2015–2025, worldwide
+  conflict/                UCDP GED 26.1 conflict events, 2015–2025, worldwide (clustered tiles, .pmtiles)
   fonts/                   label fonts for the maps
   images/                  logos
   js/info.js               hover-box text
-  vendor/                  MapLibre GL JS
+  js/conflict-layer.js     conflict clusters that split as you zoom in (maps 2 and 5)
+  vendor/                  MapLibre GL JS, PMTiles reader
 scripts/
   make_map_data.py              tables -> .geojson, for any country
   make_cantons_costarica.py     Costa Rica cantons + indicators (maps 4 and 5)
   make_departments_colombia.py  Colombia departments + indicators (maps 4 and 5)
   make_regions_chile.py         Chile regions + indicators (maps 4 and 5)
   make_parishes_jamaica.py      Jamaica parishes + indicators (maps 4 and 5)
-  download_ucdp_ged.R           builds shared/conflict/ucdp_grid_2015_2025.geojson
+  download_ucdp_ged.R           downloads UCDP GED 26.1 and keeps 2015–2025
+  make_ucdp_events.R            one row per event -> ucdp_events_2015_2025.csv
+  make_ucdp_tiles.py            csv -> shared/conflict/ucdp_events_2015_2025.pmtiles (needs tippecanoe)
 ```
 
 Addresses: `global-security-programme.github.io/GeoDIF_/<Country>/`, and each map on its own at

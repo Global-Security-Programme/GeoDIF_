@@ -1,0 +1,4 @@
+pmtiles 4.5.0 (JavaScript reader), https://github.com/protomaps/PMTiles
+Copyright (c) Brandon Liu / Protomaps LLC
+Licence: BSD-3-Clause, https://opensource.org/license/bsd-3-clause
+Downloaded from npm (package "pmtiles", file dist/pmtiles.js), unchanged.
