@@ -45,8 +45,8 @@
     .dot.small { width: 7px; height: 7px; margin: 0 7px; }
     .xmark { width: 21px; text-align: center; color: #b0b0b0; font-size: 12px; line-height: 1; flex-shrink: 0; }   /* single-flow site */
     .star { width: 14px; height: 14px; margin: 0 3px; flex-shrink: 0; display: block; }   /* approximate locations */
-    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .85;   /* matches the conflict circles */
-                 background: linear-gradient(to right, #f1dfc0 0 20%, #d8ab72 20% 40%, #a86b32 40% 60%, #6e3d17 60% 80%, #3b1d0a 80%); }
+    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .95;   /* matches the conflict heatmap */
+                 background: linear-gradient(to right, #a8a8a8, #ab9e92, #b49c84, #b4876a, #ffffff); }
     .ramp-labels { display: flex; justify-content: space-between; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
     .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
@@ -87,8 +87,8 @@
     const CONFLICT_URL    = "../../shared/conflict/ucdp_events_2015_2025.pmtiles";      // UCDP GED 26.1, worldwide, 2015-2025,
                                                                          // one point per event, grouped into clusters by zoom
 
-    // Brown ramp for conflict events: light (fewer events) -> dark (more events)
-    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
+    // Conflict heatmap colours, as in the Esri maps: grey (few events) -> tan -> brown -> white (hotspots)
+    const CONFLICT_RAMP = ["#a8a8a8", "#ab9e92", "#b49c84", "#b4876a", "#ffffff"];
 
     const START_VIEW = { center: [-40, 22], zoom: 1.3 };                   // Jamaica, the Americas and Europe in view
 
@@ -414,7 +414,7 @@
       });
 
       // Conflict: the title is the on/off switch (the colour bar only explains the colours)
-      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Few events</span><span>Many</span></div><div class="legend-note">Numbers: events grouped together; zoom in to split them</div>', () => {
+      legend.append(...toggleTitle("Conflict events<br>UCDP (2015–2025)", '<div class="ramp-wide"></div><div class="ramp-labels"><span>Fewer events</span><span>Hotspots</span></div>', () => {
         showConflict = !showConflict; applyFilter(); return showConflict;
       }));
 

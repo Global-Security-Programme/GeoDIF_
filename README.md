@@ -21,11 +21,11 @@ Jamaica/                   same layout (parish boundaries + indicators in data/)
 
 shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
-  conflict/                UCDP GED 26.1 conflict events, 2015–2025, worldwide (clustered tiles, .pmtiles)
+  conflict/                UCDP GED 26.1 conflict events, 2015–2025, worldwide (tiles, .pmtiles)
   fonts/                   label fonts for the maps
   images/                  logos
   js/info.js               hover-box text
-  js/conflict-layer.js     conflict clusters that split as you zoom in (maps 2 and 5)
+  js/conflict-layer.js     conflict heatmap of every event (maps 2 and 5)
   vendor/                  MapLibre GL JS, PMTiles reader
 scripts/
   make_map_data.py              tables -> .geojson, for any country
