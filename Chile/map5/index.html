@@ -47,8 +47,8 @@
     .ldot.big { width: 11px; height: 11px; margin: 0 5px; }
     .ldot.small { width: 7px; height: 7px; margin: 0 7px; }
     .xmark { width: 21px; text-align: center; color: #b0b0b0; font-size: 12px; line-height: 1; flex-shrink: 0; }   /* single-flow site */
-    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .95;   /* matches the conflict heatmap */
-                 background: linear-gradient(to right, #a8a8a8, #ab9e92, #b49c84, #b4876a, #ffffff); }
+    .ramp-wide { width: 100%; height: 8px; border-radius: 2px; margin: 2px 0 2px; opacity: .8;   /* matches the conflict heatmap */
+                 background: linear-gradient(to right, #f1dfc0, #d8ab72, #a86b32, #6e3d17, #3b1d0a); }
     .ramp-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #cccccc; margin-bottom: 6px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
     .lvl { width: 16px; height: 16px; margin: 0 3px; border: 1px solid #cccccc; border-radius: 3px; flex-shrink: 0;
@@ -118,8 +118,8 @@
     // The map zooms to fit this box, whatever the size of the panel.
     const START_BOUNDS = [[-100, -57], [-42, -12]];   // [west, south], [east, north]
 
-    // Conflict heatmap colours, as in the Esri maps: grey (few events) -> tan -> brown -> white (hotspots)
-    const CONFLICT_RAMP = ["#a8a8a8", "#ab9e92", "#b49c84", "#b4876a", "#ffffff"];
+    // Brown ramp for conflict events: light (fewer events) -> dark (hotspots)
+    const CONFLICT_RAMP = ["#f1dfc0", "#d8ab72", "#a86b32", "#6e3d17", "#3b1d0a"];
 
     const FLOW_TYPES = [
       { key: "drugs",   label: "Drugs",   color: "#b22222" },

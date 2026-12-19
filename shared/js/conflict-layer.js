@@ -2,8 +2,8 @@
 // UCDP conflict layer, shared by maps 2 and 5
 //
 // A heatmap of every UCDP event, like the Esri maps: each event adds a soft
-// blob, and where blobs overlap the colour goes from grey to tan, brown and
-// finally white (hotspots). It is recomputed at every zoom: zoomed out, blobs
+// blob, and where blobs overlap the colour goes from light sand to dark brown
+// (hotspots). It is recomputed at every zoom: zoomed out, blobs
 // merge into large areas; zoomed in, they split into single events.
 // Data: shared/conflict/ucdp_events_2015_2025.pmtiles (one file, read in pieces
 // by the browser, no server), made by scripts/make_ucdp_tiles.py.
@@ -19,7 +19,7 @@
     window.__pmtilesReady = true;
   }
 
-  // ramp: 5 colours, from few events to hotspots, e.g. grey, grey-tan, tan, brown, white
+  // ramp: 5 colours, from few events to hotspots (light sand -> dark brown)
   window.addConflictLayer = function (map, url, ramp, before) {
     map.addSource("conflict", {
       type: "vector",
@@ -37,16 +37,16 @@
         // How quickly overlapping blobs reach the hotspot colours (less when zoomed out,
         // where many more events fall on each pixel)
         "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 2, 0.025, 5, 0.05, 9, 0.2],
-        "heatmap-opacity": 0.95,
+        "heatmap-opacity": 0.8,
         "heatmap-color": [
           "interpolate", ["linear"], ["heatmap-density"],
-          0,    "rgba(168, 168, 168, 0)",
-          0.015, "rgba(168, 168, 168, 0.45)",
-          0.06,  ramp[0],      // grey: few events
-          0.3,  ramp[1],
-          0.55, ramp[2],      // tan
-          0.8,  ramp[3],      // brown
-          1,    ramp[4]       // white: hotspots
+          0,     "rgba(241, 223, 192, 0)",
+          0.015, "rgba(241, 223, 192, 0.5)",
+          0.06,  ramp[0],     // light sand: few events
+          0.3,   ramp[1],
+          0.55,  ramp[2],
+          0.8,   ramp[3],
+          1,     ramp[4]      // dark brown: hotspots
         ]
       }
     }, before);
