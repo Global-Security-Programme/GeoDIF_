@@ -92,7 +92,7 @@
     // ------------------------------------------------------------------
     const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from Chile_map_unique_connections.csv
     const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
-    const FOCUS_ISO3      = "CHL";                                        // country to outline
+    const OUTLINE_URL     = "../data/outline.geojson";                    // country border to outline in white, detailed (scripts/make_outline.py)
     const LABELS_URL      = "../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
     const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
 
@@ -135,15 +135,15 @@
           data: COUNTRIES_URL,
           attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
         },
-        labels: { type: "geojson", data: LABELS_URL }
+        labels: { type: "geojson", data: LABELS_URL },
+        outline: { type: "geojson", data: OUTLINE_URL }
       },
       layers: [
         { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
         { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
         { id: "borders", type: "line", source: "countries",
           paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
-        { id: "focus-outline", type: "line", source: "countries",
-          filter: ["==", ["get", "iso_a3"], FOCUS_ISO3],
+        { id: "focus-outline", type: "line", source: "outline",
           paint: { "line-color": "#ffffff", "line-width": 3 } },
 
         // ---- Labels (all appear gradually as you zoom in) ----

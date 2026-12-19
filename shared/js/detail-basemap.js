@@ -1,19 +1,17 @@
 // ------------------------------------------------------------------
-// Detailed basemap for zoomed-in views, shared by all maps
+// Detailed basemap, shared by all maps
 //
 // The Natural Earth countries file (1:50m) is too rough when zoomed in:
 // coastlines become straight lines and ports end up "in the sea". So this
-// script replaces its land and borders with OpenStreetMap data from
-// OpenFreeMap (free, no API key), at every zoom: coastline, wetlands, rivers,
-// roads, borders and, from zoom FROM-TO, town names.
+// script replaces its land, borders and city names with OpenStreetMap data
+// from OpenFreeMap (free, no API key), at every zoom: one basemap throughout,
+// no switch from Natural Earth to OpenStreetMap while zooming.
+// Wetlands, rivers, roads and smaller towns are added as you zoom in.
 //
 // Use, once a map has loaded:   addDetailBasemap(map, COLORS.ocean);
 // Other colours for one map:     addDetailBasemap(map, COLORS.ocean, { land: COLORS.land });
 // ------------------------------------------------------------------
 (function () {
-  const FROM = 5.5;   // zoom where Natural Earth city names start fading into OpenStreetMap ones
-  const TO   = 6.5;   // zoom where only OpenStreetMap names are left
-
   // Basemap colours (light blue land, as in the Esri maps)
   const DEFAULT = {
     land:    "#90aad8",
@@ -28,10 +26,6 @@
   const ATTRIBUTION = '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' +
                       'Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
-  // Opacity that goes 0 -> max (fade in) or max -> 0 (fade out) between FROM and TO
-  const fadeIn  = (max = 1) => ["interpolate", ["linear"], ["zoom"], FROM, 0, TO, max];
-  const fadeOut = (max = 1) => ["interpolate", ["linear"], ["zoom"], FROM, max, TO, 0];
-
   window.addDetailBasemap = function (map, oceanColor, colors = {}) {
     const has = id => !!map.getLayer(id);
     const DETAIL = { ...DEFAULT, ...colors };   // default colours, unless the map gives its own
@@ -42,11 +36,10 @@
     if (has("land"))    map.setLayoutProperty("land", "visibility", "none");
     if (has("borders")) map.setLayoutProperty("borders", "visibility", "none");
 
-    // Natural Earth names and the country outline stay for the zoomed-out view,
-    // and fade out when zooming in (OpenStreetMap town names take over)
-    if (has("focus-outline")) map.setPaintProperty("focus-outline", "line-opacity", fadeOut());
-    if (has("city-labels"))   map.setPaintProperty("city-labels", "text-opacity", fadeOut());
-    if (has("city-dots"))     map.setPaintProperty("city-dots", "circle-opacity", fadeOut());
+    //    Natural Earth city names are hidden too: OpenStreetMap names are used at every zoom.
+    //    (Natural Earth country and sea names stay: they are just labels, with no shapes.)
+    if (has("city-labels")) map.setLayoutProperty("city-labels", "visibility", "none");
+    if (has("city-dots"))   map.setLayoutProperty("city-dots", "visibility", "none");
 
     // II. Add the OpenStreetMap layers, under the country names
     map.addSource("osm", { type: "vector", url: TILES_URL, attribution: ATTRIBUTION });
@@ -76,12 +69,22 @@
           paint: { "line-color": DETAIL.border,
                    "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 8, 1.2] } });
 
-    add({ id: "osm-places", type: "symbol", "source-layer": "place", minzoom: FROM,
-          filter: ["match", ["get", "class"], ["city", "town", "village"], true, false],
+    // Place names at every zoom: cities first, towns from zoom 5, villages from zoom 8
+    add({ id: "osm-places", type: "symbol", "source-layer": "place",
+          filter: ["any", ["==", ["get", "class"], "city"],
+                          ["all", ["==", ["get", "class"], "town"],    [">=", ["zoom"], 5]],
+                          ["all", ["==", ["get", "class"], "village"], [">=", ["zoom"], 8]]],
           layout: { "text-field": ["coalesce", ["get", "name:latin"], ["get", "name"]],
                     "text-font": ["LiberationSans-Regular"],                  // font stored in the repo
-                    "text-size": ["match", ["get", "class"], "city", 14, "town", 12, 11] },
-          paint: { "text-color": DETAIL.text, "text-halo-color": DETAIL.halo, "text-halo-width": 1,
-                   "text-opacity": fadeIn() } });
+                    "text-size": ["match", ["get", "class"], "city", 13, "town", 12, 11],
+                    "symbol-sort-key": ["coalesce", ["get", "rank"], 99] },   // bigger places first
+          paint: { "text-color": DETAIL.text, "text-halo-color": DETAIL.halo, "text-halo-width": 1 } });
+
+    // III. The white outline of the focus countries (globe maps) goes on top of the
+    //      OpenStreetMap sea, so the coast is outlined too. It is kept at every zoom:
+    //      the outline file is detailed (dissolved from the admin units), not Natural Earth.
+    if (has("focus-outline")) map.moveLayer("focus-outline", before);
+    //      Sea names likewise go above the OpenStreetMap sea, so they are not hidden under it.
+    if (has("sea-labels"))    map.moveLayer("sea-labels", before);
   };
 })();
