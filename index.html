@@ -39,6 +39,9 @@ h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;margin:0 0 .3em}
 
 footer{max-width:1100px;margin:0 auto;padding:32px 24px 80px;border-top:1px solid var(--border);color:var(--text-muted)}
 footer p{margin:0 0 .6em}
+/* How to cite (footer): small caps label, then the reference with a hanging indent */
+footer .cite-label{margin:1.6em 0 .4em;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#f2f2f2}
+footer .citation{padding-left:2em;text-indent:-2em}
 @media (max-width:860px){ :root{--header-h:56px} .site-header img{height:32px} }
 </style>
 </head>
@@ -73,6 +76,8 @@ footer p{margin:0 0 .6em}
 
 <footer>
   <p>This material is based upon work supported by CAF – the Development Bank for Latin America and the Caribbean through the technical cooperation “Illicit Flows and Security in Latin America and the Caribbean”.</p>
+  <p class="cite-label">Citation</p>
+  <p class="citation">Idler, A., Samper, J., Saleh, L., &amp; Manrique, H. (2026). <i>Introducing the Georeferenced Dataset of Illicit Flows in Latin America and the Caribbean (GeoDIF-LAC)</i>. Working paper. Global Security Programme, University of Oxford.</p>
 </footer>
 
 </body>
