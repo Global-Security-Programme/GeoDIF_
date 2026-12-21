@@ -10,6 +10,9 @@
 //
 // Use, once a map has loaded:   addDetailBasemap(map, COLORS.ocean);
 // Other colours for one map:     addDetailBasemap(map, COLORS.ocean, { land: COLORS.land });
+// With regions as thin lines:    addDetailBasemap(map, COLORS.ocean, { regions: true });
+//   (admin level 1: departamentos, provinces, states...; used on maps 2-5,
+//    while the globe, map 1, shows national borders only)
 // ------------------------------------------------------------------
 (function () {
   // Basemap colours (light blue land, as in the Esri maps)
@@ -17,7 +20,9 @@
     land:    "#90aad8",
     wetland: "#7f98c6",
     road:    "rgba(255, 255, 255, 0.6)",
-    border:  "#b98a96",
+    border:  "#ffffff",   // national borders (admin level 0): white, as in the Esri maps
+    region:  "#dfe0dd",   // regions (admin level 1): light warm grey, as in the Esri maps
+                          // (the globes, map 1, pass their own pink border: border: COLORS.border)
     text:    "#4a5a78",
     halo:    "rgba(255, 255, 255, 0.5)"
   };
@@ -26,7 +31,8 @@
   const ATTRIBUTION = '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' +
                       'Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
-  window.addDetailBasemap = function (map, oceanColor, colors = {}) {
+  window.addDetailBasemap = function (map, oceanColor, options = {}) {
+    const { regions = false, ...colors } = options;   // "regions" turns the admin-1 lines on; the rest are colours
     const has = id => !!map.getLayer(id);
     const DETAIL = { ...DEFAULT, ...colors };   // default colours, unless the map gives its own
 
@@ -64,10 +70,23 @@
           paint: { "line-color": DETAIL.road,
                    "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 13, 1.5] } });
 
+    // Regions (OpenStreetMap admin level 4: Colombia's departamentos, Chile's regiones,
+    // Brazil's and Mexico's states...), thin and light, under the national borders.
+    // Land borders only (no sea limits), as for the countries.
+    if (regions) {
+      add({ id: "osm-regions", type: "line", "source-layer": "boundary",
+            filter: ["all", ["==", ["get", "admin_level"], 4], ["==", ["get", "maritime"], 0]],
+            layout: { "line-join": "round" },
+            paint: { "line-color": DETAIL.region,
+                     "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.5, 6, 1.1, 10, 1.5] } });
+    }
+
+    // National borders: a crisp line, a little thicker than the regions
     add({ id: "osm-borders", type: "line", "source-layer": "boundary",
           filter: ["all", ["==", ["get", "admin_level"], 2], ["==", ["get", "maritime"], 0]],
+          layout: { "line-join": "round" },
           paint: { "line-color": DETAIL.border,
-                   "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 8, 1.2] } });
+                   "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.9, 6, 1.4, 10, 2.0] } });
 
     // Place names at every zoom: cities first, towns from zoom 5, villages from zoom 8
     add({ id: "osm-places", type: "symbol", "source-layer": "place",

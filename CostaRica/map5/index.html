@@ -198,7 +198,7 @@
 
     const left  = makeMap("map-left");
     const right = makeMap("map-right");
-    [left, right].forEach(m => m.on("load", () => addDetailBasemap(m, COLORS.ocean)));   // detailed basemap when zoomed in
+    [left, right].forEach(m => m.on("load", () => addDetailBasemap(m, COLORS.ocean, { regions: true })));   // detailed basemap when zoomed in
     const maps  = [left, right];
 
     // When one map moves, move the other to exactly the same view

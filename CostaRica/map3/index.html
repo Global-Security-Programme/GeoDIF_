@@ -246,7 +246,7 @@
     const colorExpr = ["match", ["get", "_type"], ...FLOW_TYPES.flatMap(t => [t.key, t.color]), "#ffffff"];
 
     map.on("load", async () => {
-      addDetailBasemap(map, COLORS.ocean);   // detailed basemap when zoomed in (shared/js/detail-basemap.js)
+      addDetailBasemap(map, COLORS.ocean, { regions: true });   // detailed basemap when zoomed in (shared/js/detail-basemap.js)
       const [flows, seizures] = await Promise.all([
         fetch(CONNECTIONS_URL).then(r => r.json()),
         fetch(SEIZURES_URL).then(r => r.json())
