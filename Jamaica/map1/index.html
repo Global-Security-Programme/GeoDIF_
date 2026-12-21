@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jamaica Illicit Flow Map</title>
+  <title>GeoDIF: Global Connections (Colombia, Costa Rica, Chile, Jamaica)</title>
 
   <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
        A copy lives in this repo under /vendor, so the page needs no CDN,
@@ -48,6 +48,9 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    .ctry { width: 10px; height: 10px; border: 1.5px solid #ffffff; border-radius: 2px; margin: 0 6px; flex-shrink: 0; }
+    #legend h4 + .legend-item { margin-top: 0; }
+    #legend .legend-item + h4 { margin-top: 12px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
     #tooltip {
@@ -83,25 +86,28 @@
 
 <body>
   <div id="map"></div>
-  <div id="legend"><h4>Illicit Flow Type</h4></div>
+  <div id="legend"></div>
   <div id="tooltip"></div>
 
   <script>
     // ------------------------------------------------------------------
     // I. Data files (all in this repo, no external services)
     // ------------------------------------------------------------------
-    const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from Jamaica_map_unique_connections.csv
+    // The four country folders of this site: each flow and outline is read from its own
+    // country's data/ folder and tagged with "_country", so this map always shows the
+    // same data as the country pages (same map as GeoDIF_Slides/2026-12-GeoDIF-LAC/map1).
+    const CASE_FOLDERS = { "Colombia": "Colombia", "Costa Rica": "CostaRica", "Chile": "Chile", "Jamaica": "Jamaica" };
+    const caseUrl = (folder, file) => `../../${folder}/data/${file}`;   // e.g. ../../Chile/data/outline.geojson
     const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
-    const OUTLINE_URL     = "../data/outline.geojson";                    // country border to outline in white, detailed (scripts/make_outline.py)
     const LABELS_URL      = "../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
     const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
 
     // Legend order / colours, kept consistent with the rest of the series
-    const ORDER = ["drugs", "weapons", "people", "other"];
+    const ORDER = ["people", "weapons", "drugs", "other"];
     const COLOR_BY_TYPE = {
       "drugs":   "#b22222",  // red, a bit lighter than the old dark red #8b0000 (same as map 2)
       "weapons": "#ff7a00",  // orange     (same as map 2)
-      "people":  "#ffff00",  // yellow     (not in the Jamaica data)
+      "people":  "#ffd400",  // yellow     (a little deeper than #ffff00)
       "other":   "#6a1b9a"   // purple     (same as map 2)
     };
 
@@ -136,7 +142,7 @@
           attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
         },
         labels: { type: "geojson", data: LABELS_URL },
-        outline: { type: "geojson", data: OUTLINE_URL }
+        outline: { type: "geojson", data: { type: "FeatureCollection", features: [] } }   // filled in on load (IV)
       },
       layers: [
         { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
@@ -187,13 +193,33 @@
     const map = new maplibregl.Map({
       container: "map",
       style: style,
-      center: [-77.3, 18.1],
-      zoom: 2
+      center: [-62, -8],      // South America, with Central America and the Atlantic in view
+      zoom: 1.9
     });
 
     // ------------------------------------------------------------------
     // III. Legend and filtering (unchanged from the Mapbox version)
     // ------------------------------------------------------------------
+    // Countries in the dataset (each flow and location carries "_country"); click to hide / show
+    const COUNTRIES = ["Colombia", "Costa Rica", "Chile", "Jamaica"];
+    const activeCountries = new Set(COUNTRIES);
+    const countryFilter = () => ["in", ["get", "_country"], ["literal", [...activeCountries]]];
+    // One "Country" block in the legend: a small white square + name per country
+    function countryLegend(legend, onChange) {
+      legend.insertAdjacentHTML("beforeend", "<h4>Country</h4>");
+      COUNTRIES.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<div class="ctry"></div><span>${c}</span>`;
+        item.onclick = () => {
+          activeCountries.has(c) ? activeCountries.delete(c) : activeCountries.add(c);
+          item.classList.toggle("off", !activeCountries.has(c));
+          onChange();
+        };
+        legend.appendChild(item);
+      });
+    }
+
     let activeTypes = new Set();
     let colorMap = {};
     let allTypes = [];
@@ -206,21 +232,22 @@
     }
 
     function buildLineFilter() {
-      if (activeTypes.size === 0) return ["==", "1", "0"];
-      if (activeTypes.size === allTypes.length) return null;
-      return ["in", ["get", "_type"], ["literal", [...activeTypes]]];
+      return ["all", ["in", ["get", "_type"], ["literal", [...activeTypes]]], countryFilter()];
     }
 
     function applyFilter() {
       if (map.getLayer("animated-line")) map.setFilter("animated-line", buildLineFilter());
       if (map.getLayer("flow-highlight")) map.setFilter("flow-highlight", buildLineFilter());   // hidden flows can't light up
+      if (map.getLayer("focus-outline")) map.setFilter("focus-outline", countryFilter());   // outline only the countries shown
     }
 
     const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
 
     function buildLegend() {
       const legend = document.getElementById("legend");
-      legend.querySelectorAll(".legend-item, .legend-note").forEach(el => el.remove());
+      legend.innerHTML = "";
+      countryLegend(legend, applyFilter);
+      legend.insertAdjacentHTML("beforeend", "<h4>Illicit Flow Type</h4>");
 
       allTypes.forEach(type => {
         const item = document.createElement("div");
@@ -249,8 +276,20 @@
     // ------------------------------------------------------------------
     map.on("load", async () => {
       // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours
-      addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
-      const data = await fetch(CONNECTIONS_URL).then(r => r.json());
+      addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, border: COLORS.border, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
+
+      // The four countries' files, joined into one collection; each feature gets "_country"
+      // (the country of the folder it came from), used by the legend's country filter
+      async function loadCases(file) {
+        const parts = await Promise.all(Object.entries(CASE_FOLDERS).map(async ([country, folder]) => {
+          const fc = await fetch(caseUrl(folder, file)).then(r => r.json());
+          fc.features.forEach(f => { f.properties = { ...f.properties, _country: country }; });
+          return fc.features;
+        }));
+        return { type: "FeatureCollection", features: parts.flat() };
+      }
+      const [data, outline] = await Promise.all([loadCases("connections_unique.geojson"), loadCases("outline.geojson")]);
+      map.getSource("outline").setData(outline);   // the four countries' borders, outlined in white, detailed (scripts/make_outline.py)
 
       // Flow types present in the data, sorted by ORDER
       const typesSet = new Set();

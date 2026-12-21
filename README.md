@@ -19,6 +19,10 @@ Colombia/                  same layout than CR (department boundaries in data/sr
 Chile/                     same layout (region boundaries + indicators in data/)
 Jamaica/                   same layout (parish boundaries + indicators in data/)
 
+map1/ is the same in every country: the four-country globe (Global Connections), which reads
+the flows and outlines of all four countries from Colombia/, CostaRica/, Chile/ and Jamaica/ data/.
+A new country needs adding to CASE_FOLDERS in each map1/index.html.
+
 shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
   conflict/                UCDP GED 26.1 conflict events, 2015–2025, worldwide (tiles, .pmtiles)
