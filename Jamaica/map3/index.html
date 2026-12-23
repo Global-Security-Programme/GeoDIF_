@@ -9,6 +9,7 @@
   <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
   <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
   <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/js/legend-toggle.js"></script>   <!-- minimize / expand button of the legend -->
   <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
   <script src="../../shared/js/flow-highlight.js"></script>   <!-- white glow on the flow under the mouse -->
 
@@ -296,6 +297,7 @@
       });
 
       buildLegend();
+      addLegendToggle();   // minimize / expand button (shared/js/legend-toggle.js)
       setupTooltip();
     });
 

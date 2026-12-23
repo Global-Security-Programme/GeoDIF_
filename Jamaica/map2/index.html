@@ -9,6 +9,7 @@
   <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
   <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
   <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/js/legend-toggle.js"></script>   <!-- minimize / expand button of the legend -->
   <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
   <script src="../../shared/vendor/pmtiles-4.5.0/pmtiles.js"></script>   <!-- reads the conflict tiles (.pmtiles) -->
   <script src="../../shared/js/conflict-layer.js"></script>   <!-- UCDP conflict clusters, shared by maps 2 and 5 -->
@@ -355,6 +356,7 @@
       });
 
       buildLegend();
+      addLegendToggle();   // minimize / expand button (shared/js/legend-toggle.js)
       applyFilter();
       setupTooltip();
     });
